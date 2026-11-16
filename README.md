@@ -3,24 +3,17 @@
 <br>
 <p align="center"><img src="ShareY_Screenshot.png" alt="ShareY Screenshot"/></p>
 
+Ever since the questionable UI of ShareX 22, I forked it to keep the UI while backporting QoL, security and bugfixes.  
+I changed some things to suit me, but this will remain close to the original.  
+I put my focus on backporting upstream and making it fast. Feel free to open issues.  
+This is your alternative to staying on ShareX 21 with disabled automatic updates or praying that ShareX 22 will be fixed.
+
 ## Links
-* Official website: https://getsharex.com
+* Official upstream website: https://getsharex.com
 * GitHub: https://github.com/maksw2/ShareY
 * Privacy policy: https://getsharex.com/privacy-policy
 
 ## Documents
-* Image effects: https://getsharex.com/image-effects
-* Actions: https://getsharex.com/actions
-* Dev builds: https://getsharex.com/docs/dev-builds
-* Keybinds: https://getsharex.com/docs/keybinds
-* Scrolling screenshot: https://getsharex.com/docs/scrolling-screenshot
-* Command line arguments: https://getsharex.com/docs/command-line-arguments
-* Translation: https://getsharex.com/docs/translation
-* OCR: https://getsharex.com/docs/ocr
-* Custom uploader: https://getsharex.com/docs/custom-uploader
-* Amazon S3 guide: https://getsharex.com/docs/amazon-s3
-* Google Cloud Storage guide: https://getsharex.com/docs/google-cloud-storage
-* Cloudflare R2 guide: https://getsharex.com/docs/cloudflare-r2
 * Brand assets: https://getsharex.com/brand-assets
 
 ## Star History
