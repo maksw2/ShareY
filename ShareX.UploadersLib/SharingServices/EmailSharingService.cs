@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -24,6 +24,7 @@
 #endregion License Information (GPL v3)
 
 using ShareX.UploadersLib.FileUploaders;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.SharingServices
@@ -42,6 +43,7 @@ namespace ShareX.UploadersLib.SharingServices
             return new EmailSharer(config);
         }
 
+
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpEmail;
     }
 
@@ -54,8 +56,9 @@ namespace ShareX.UploadersLib.SharingServices
             this.config = config;
         }
 
-        public override UploadResult ShareURL(string url)
+        protected override Task<UploadResult> ShareURLCoreAsync(string url, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             UploadResult result = new UploadResult { URL = url, IsURLExpected = false };
 
             if (config.EmailAutomaticSend && !string.IsNullOrEmpty(config.EmailAutomaticSendTo))
@@ -102,7 +105,7 @@ namespace ShareX.UploadersLib.SharingServices
 
             //URLHelpers.OpenURL("mailto:?body=" + URLHelpers.URLEncode(url));
 
-            return result;
+            return Task.FromResult(result);
         }
     }
 }
