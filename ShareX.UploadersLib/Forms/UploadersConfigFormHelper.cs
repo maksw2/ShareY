@@ -48,7 +48,7 @@ namespace ShareX.UploadersLib
 
                 if (OAuth2Info.CheckOAuth(Config.ImgurOAuth2Info))
                 {
-                    Config.ImgurAlbumList = new Imgur(Config.ImgurOAuth2Info).GetAlbums();
+                    Config.ImgurAlbumList = new Imgur(Config.ImgurOAuth2Info).GetAlbumsAsync().GetAwaiter().GetResult();
                     ImgurFillAlbumList();
                     lvImgurAlbumList.Focus();
                 }
@@ -86,7 +86,7 @@ namespace ShareX.UploadersLib
             {
                 OAuthInfo oauth = new OAuthInfo(APIKeys.FlickrKey, APIKeys.FlickrSecret);
 
-                string url = new FlickrUploader(oauth).GetAuthorizationURL();
+                string url = new FlickrUploader(oauth).GetAuthorizationURLAsync().GetAwaiter().GetResult();
 
                 if (!string.IsNullOrEmpty(url))
                 {
@@ -111,7 +111,7 @@ namespace ShareX.UploadersLib
             {
                 if (!string.IsNullOrEmpty(code) && Config.FlickrOAuthInfo != null)
                 {
-                    bool result = new FlickrUploader(Config.FlickrOAuthInfo).GetAccessToken(code);
+                    bool result = new FlickrUploader(Config.FlickrOAuthInfo).GetAccessTokenAsync(code).GetAwaiter().GetResult();
 
                     if (result)
                     {
@@ -141,7 +141,7 @@ namespace ShareX.UploadersLib
             {
                 OAuthInfo oauth = new OAuthInfo(APIKeys.PhotobucketConsumerKey, APIKeys.PhotobucketConsumerSecret);
 
-                string url = new Photobucket(oauth).GetAuthorizationURL();
+                string url = new Photobucket(oauth).GetAuthorizationURLAsync().GetAwaiter().GetResult();
 
                 if (!string.IsNullOrEmpty(url))
                 {
@@ -165,7 +165,7 @@ namespace ShareX.UploadersLib
                     !string.IsNullOrEmpty(Config.PhotobucketOAuthInfo.AuthToken) && !string.IsNullOrEmpty(Config.PhotobucketOAuthInfo.AuthSecret))
                 {
                     Photobucket pb = new Photobucket(Config.PhotobucketOAuthInfo);
-                    bool result = pb.GetAccessToken(verification);
+                    bool result = pb.GetAccessTokenAsync(verification).GetAwaiter().GetResult();
 
                     if (result)
                     {
@@ -193,7 +193,7 @@ namespace ShareX.UploadersLib
         public void PhotobucketCreateAlbum()
         {
             Photobucket pb = new Photobucket(Config.PhotobucketOAuthInfo, Config.PhotobucketAccountInfo);
-            if (pb.CreateAlbum(txtPhotobucketParentAlbumPath.Text, txtPhotobucketNewAlbumName.Text))
+            if (pb.CreateAlbumAsync(txtPhotobucketParentAlbumPath.Text, txtPhotobucketNewAlbumName.Text).GetAwaiter().GetResult())
             {
                 string albumPath = txtPhotobucketParentAlbumPath.Text + "/" + txtPhotobucketNewAlbumName.Text;
                 Config.PhotobucketAccountInfo.AlbumList.Add(albumPath);
@@ -281,7 +281,7 @@ namespace ShareX.UploadersLib
 
                 if (OAuth2Info.CheckOAuth(Config.GoogleDriveOAuth2Info))
                 {
-                    List<GoogleDriveFile> folders = new GoogleDrive(Config.GoogleDriveOAuth2Info).GetFolders(Config.GoogleDriveSelectedDrive.id);
+                    List<GoogleDriveFile> folders = new GoogleDrive(Config.GoogleDriveOAuth2Info).GetFoldersAsync(Config.GoogleDriveSelectedDrive.id).GetAwaiter().GetResult();
 
                     if (folders != null)
                     {
@@ -307,7 +307,7 @@ namespace ShareX.UploadersLib
             {
                 if (OAuth2Info.CheckOAuth(Config.GoogleDriveOAuth2Info))
                 {
-                    List<GoogleDriveSharedDrive> drives = new GoogleDrive(Config.GoogleDriveOAuth2Info).GetDrives();
+                    List<GoogleDriveSharedDrive> drives = new GoogleDrive(Config.GoogleDriveOAuth2Info).GetDrivesAsync().GetAwaiter().GetResult();
 
                     if (drives != null)
                     {
@@ -358,7 +358,7 @@ namespace ShareX.UploadersLib
             else
             {
                 Box box = new Box(Config.BoxOAuth2Info);
-                BoxFileInfo files = box.GetFiles(fileEntry);
+                BoxFileInfo files = box.GetFilesAsync(fileEntry).GetAwaiter().GetResult();
                 if (files != null && files.entries != null && files.entries.Length > 0)
                 {
                     foreach (BoxFileEntry folder in files.entries.Where(x => x.type == "folder"))
@@ -384,7 +384,7 @@ namespace ShareX.UploadersLib
         {
             Application.DoEvents();
             OneDrive oneDrive = new OneDrive(Config.OneDriveV2OAuth2Info);
-            OneDriveFileList oneDrivePathInfo = oneDrive.GetPathInfo(fileEntry.id);
+            OneDriveFileList oneDrivePathInfo = oneDrive.GetPathInfoAsync(fileEntry.id).GetAwaiter().GetResult();
             tnParent.Nodes.Clear();
             foreach (OneDriveFileInfo folder in oneDrivePathInfo.value)
             {
@@ -665,7 +665,7 @@ namespace ShareX.UploadersLib
             if (upb.ShowDialog() == DialogResult.OK)
             {
                 SendSpace sendSpace = new SendSpace(APIKeys.SendSpaceKey);
-                upb.Success = sendSpace.AuthRegister(upb.UserName, upb.FullName, upb.Email, upb.Password);
+                upb.Success = sendSpace.AuthRegisterAsync(upb.UserName, upb.FullName, upb.Email, upb.Password).GetAwaiter().GetResult();
 
                 if (!upb.Success && sendSpace.Errors.Count > 0)
                 {
@@ -688,7 +688,7 @@ namespace ShareX.UploadersLib
                 {
                     Pastebin pastebin = new Pastebin(APIKeys.PastebinKey, Config.PastebinSettings);
 
-                    if (pastebin.Login())
+                    if (pastebin.LoginAsync().GetAwaiter().GetResult())
                     {
                         UpdatePastebinStatus();
                         MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -728,7 +728,7 @@ namespace ShareX.UploadersLib
             cbPushbulletDevices.ResetText();
 
             Pushbullet pushbullet = new Pushbullet(Config.PushbulletSettings);
-            Config.PushbulletSettings.DeviceList = pushbullet.GetDeviceList();
+            Config.PushbulletSettings.DeviceList = pushbullet.GetDeviceListAsync().GetAwaiter().GetResult();
 
             if (Config.PushbulletSettings.DeviceList.Count > 0)
             {
@@ -827,7 +827,7 @@ namespace ShareX.UploadersLib
         {
             try
             {
-                string url = uploader.GetAuthorizationURL();
+                string url = uploader.GetAuthorizationURLAsync().GetAwaiter().GetResult();
 
                 if (!string.IsNullOrEmpty(url))
                 {
@@ -854,7 +854,7 @@ namespace ShareX.UploadersLib
             {
                 if (!string.IsNullOrEmpty(code) && uploader.AuthInfo != null)
                 {
-                    bool result = uploader.GetAccessToken(code);
+                    bool result = uploader.GetAccessTokenAsync(code).GetAwaiter().GetResult();
                     ConfigureOAuthStatus(control, result);
                     return result;
                 }
@@ -873,7 +873,7 @@ namespace ShareX.UploadersLib
             {
                 if (OAuth2Info.CheckOAuth(uploader.AuthInfo))
                 {
-                    bool result = uploader.RefreshAccessToken();
+                    bool result = uploader.RefreshAccessTokenAsync().GetAwaiter().GetResult();
                     ConfigureOAuthStatus(oauth2, result);
                     return result;
                 }

@@ -77,7 +77,7 @@ namespace ShareX.UploadersLib
                     if (result)
                     {
                         OAuth2Info = listener.OAuth.AuthInfo;
-                        UserInfo = await Task.Run(() => oauth.GetUserInfo());
+                        UserInfo = await oauth.GetUserInfoAsync();
 
                         return true;
                     }

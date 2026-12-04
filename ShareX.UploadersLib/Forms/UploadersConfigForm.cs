@@ -839,7 +839,7 @@ namespace ShareX.UploadersLib
 
             try
             {
-                if (imageShackUploader.GetAccessToken())
+                if (imageShackUploader.GetAccessTokenAsync().GetAwaiter().GetResult())
                 {
                     MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
@@ -1704,7 +1704,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             {
                 txtPuushAPIKey.Text = "";
 
-                string apiKey = new Puush().Login(txtPuushEmail.Text, txtPuushPassword.Text);
+                string apiKey = new Puush().LoginAsync(txtPuushEmail.Text, txtPuushPassword.Text).GetAwaiter().GetResult();
 
                 if (!string.IsNullOrEmpty(apiKey))
                 {
@@ -2222,7 +2222,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             }
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, null, null);
-            bool checkReturned = sf.CheckAPIURL();
+            bool checkReturned = sf.CheckAPIURLAsync().GetAwaiter().GetResult();
 
             if (checkReturned)
             {
@@ -2247,7 +2247,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             }
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, txtSeafileAuthToken.Text, null);
-            bool checkReturned = sf.CheckAuthToken();
+            bool checkReturned = sf.CheckAuthTokenAsync().GetAwaiter().GetResult();
 
             if (checkReturned)
             {
@@ -2277,7 +2277,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
                 try
                 {
                     Seafile sf = new Seafile(cbSeafileAPIURL.Text, null, null);
-                    string authToken = sf.GetAuthToken(username, password);
+                    string authToken = sf.GetAuthTokenAsync(username, password).GetAwaiter().GetResult();
 
                     if (!string.IsNullOrEmpty(authToken))
                     {
@@ -2286,7 +2286,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
                         Config.SeafileAuthToken = authToken;
                         txtSeafileAuthToken.Text = authToken;
                         btnRefreshSeafileAccInfo.PerformClick();
-                        Config.SeafileRepoID = sf.GetOrMakeDefaultLibrary(authToken);
+                        Config.SeafileRepoID = sf.GetOrMakeDefaultLibraryAsync(authToken).GetAwaiter().GetResult();
                         txtSeafileUploadLocationRefresh.PerformClick();
                         MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
@@ -2322,7 +2322,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             }
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, txtSeafileAuthToken.Text, null);
-            SeafileCheckAccInfoResponse SeafileCheckAccInfoResponse = sf.GetAccountInfo();
+            SeafileCheckAccInfoResponse SeafileCheckAccInfoResponse = sf.GetAccountInfoAsync().GetAwaiter().GetResult();
 
             if (SeafileCheckAccInfoResponse == null)
             {
@@ -2342,7 +2342,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             lvSeafileLibraries.Items.Clear();
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, txtSeafileAuthToken.Text, null);
-            List<SeafileLibraryObj> SeafileLibraries = sf.GetLibraries();
+            List<SeafileLibraryObj> SeafileLibraries = sf.GetLibrariesAsync().GetAwaiter().GetResult();
 
             foreach (SeafileLibraryObj SeafileLibrary in SeafileLibraries)
             {
@@ -2402,7 +2402,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             }
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, txtSeafileAuthToken.Text, Config.SeafileRepoID);
-            bool checkReturned = sf.ValidatePath(txtSeafileDirectoryPath.Text);
+            bool checkReturned = sf.ValidatePathAsync(txtSeafileDirectoryPath.Text).GetAwaiter().GetResult();
 
             if (checkReturned)
             {
@@ -2430,7 +2430,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             }
 
             Seafile sf = new Seafile(cbSeafileAPIURL.Text, txtSeafileAuthToken.Text, Config.SeafileRepoID);
-            bool checkReturned = sf.DecryptLibrary(txtSeafileLibraryPassword.Text);
+            bool checkReturned = sf.DecryptLibraryAsync(txtSeafileLibraryPassword.Text).GetAwaiter().GetResult();
 
             if (checkReturned)
             {
@@ -2501,7 +2501,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
                 Cursor = Cursors.WaitCursor;
 
                 LobFile lobFile = new LobFile();
-                string apiKey = lobFile.FetchAPIKey(txtLithiioEmail.Text, txtLithiioPassword.Text);
+                string apiKey = lobFile.FetchAPIKeyAsync(txtLithiioEmail.Text, txtLithiioPassword.Text).GetAwaiter().GetResult();
                 txtLithiioApiKey.Text = apiKey ?? "";
             }
             catch (Exception ex)
