@@ -78,7 +78,7 @@ namespace ShareX.UploadersLib
         {
             if (ValidationCheck())
             {
-                APIKey = new Puush().Login(txtEmail.Text, txtPassword.Text);
+                APIKey = new Puush().LoginAsync(txtEmail.Text, txtPassword.Text).GetAwaiter().GetResult();
 
                 if (!string.IsNullOrEmpty(APIKey))
                 {

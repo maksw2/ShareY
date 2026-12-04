@@ -627,7 +627,7 @@ namespace ShareX.UploadersLib
                             using (Stream stream = ShareXResources.Logo.GetStream())
                             {
                                 CustomImageUploader imageUploader = new CustomImageUploader(item);
-                                result = imageUploader.Upload(stream, "Test.png");
+                                result = imageUploader.UploadAsync(stream, "Test.png").GetAwaiter().GetResult();
                                 result.Errors.Add(imageUploader.Errors);
                             }
                             break;
@@ -641,7 +641,7 @@ namespace ShareX.UploadersLib
 
                                     if (!string.IsNullOrEmpty(text))
                                     {
-                                        result = textUploader.UploadText(text, "Test.txt");
+                                        result = textUploader.UploadTextAsync(text, "Test.txt").GetAwaiter().GetResult();
                                         result.Errors.Add(textUploader.Errors);
                                     }
                                 }
@@ -651,18 +651,18 @@ namespace ShareX.UploadersLib
                             using (Stream stream = ShareXResources.Logo.GetStream())
                             {
                                 CustomFileUploader fileUploader = new CustomFileUploader(item);
-                                result = fileUploader.Upload(stream, "Test.png");
+                                result = fileUploader.UploadAsync(stream, "Test.png").GetAwaiter().GetResult();
                                 result.Errors.Add(fileUploader.Errors);
                             }
                             break;
                         case CustomUploaderDestinationType.URLShortener:
                             CustomURLShortener urlShortener = new CustomURLShortener(item);
-                            result = urlShortener.ShortenURL(Links.Website);
+                            result = urlShortener.ShortenURLAsync(Links.Website).GetAwaiter().GetResult();
                             result.Errors.Add(urlShortener.Errors);
                             break;
                         case CustomUploaderDestinationType.URLSharingService:
                             CustomURLSharer urlSharer = new CustomURLSharer(item);
-                            result = urlSharer.ShareURL(Links.Website);
+                            result = urlSharer.ShareURLAsync(Links.Website).GetAwaiter().GetResult();
                             result.Errors.Add(urlSharer.Errors);
                             break;
                     }

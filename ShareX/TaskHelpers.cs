@@ -1581,12 +1581,12 @@ namespace ShareX
 
         public static void SearchImageUsingGoogleLens(string url)
         {
-            new GoogleLensSharingService().CreateSharer(null, null).ShareURL(url);
+            new GoogleLensSharingService().CreateSharer(null, null).ShareURLAsync(url).GetAwaiter().GetResult();
         }
 
         public static void SearchImageUsingBing(string url)
         {
-            new BingVisualSearchSharingService().CreateSharer(null, null).ShareURL(url);
+            new BingVisualSearchSharingService().CreateSharer(null, null).ShareURLAsync(url).GetAwaiter().GetResult();
         }
 
         public static void AnalyzeImage(TaskSettings taskSettings = null)
