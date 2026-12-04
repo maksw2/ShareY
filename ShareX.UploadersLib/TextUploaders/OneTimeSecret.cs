@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -25,10 +25,9 @@
 
 using Newtonsoft.Json;
 using ShareX.HelpersLib;
-using ShareX.UploadersLib.Properties;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Drawing;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.TextUploaders
@@ -36,8 +35,6 @@ namespace ShareX.UploadersLib.TextUploaders
     public class OneTimeSecretTextUploaderService : TextUploaderService
     {
         public override TextDestination EnumValue { get; } = TextDestination.OneTimeSecret;
-
-        public override Icon ServiceIcon => Resources.OneTimeSecret;
 
         public override bool CheckConfig(UploadersConfig config) => true;
 
@@ -50,6 +47,7 @@ namespace ShareX.UploadersLib.TextUploaders
             };
         }
 
+
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpOneTimeSecret;
     }
 
@@ -60,7 +58,7 @@ namespace ShareX.UploadersLib.TextUploaders
         public string API_KEY { get; set; }
         public string API_USERNAME { get; set; }
 
-        public override UploadResult UploadText(string text, string fileName)
+        protected override async Task<UploadResult> UploadTextCoreAsync(string text, string fileName, CancellationToken cancellationToken)
         {
             UploadResult result = new UploadResult();
 
@@ -76,7 +74,8 @@ namespace ShareX.UploadersLib.TextUploaders
                     headers = RequestHelpers.CreateAuthenticationHeader(API_USERNAME, API_KEY);
                 }
 
-                result.Response = SendRequestMultiPart(API_ENDPOINT, args, headers);
+                result.Response = await SendRequestMultiPartAsync(API_ENDPOINT, args, headers,
+                    cancellationToken: cancellationToken).ConfigureAwait(false);
 
                 if (!string.IsNullOrEmpty(result.Response))
                 {
