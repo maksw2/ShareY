@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -25,10 +25,9 @@
 
 using Newtonsoft.Json.Linq;
 using ShareX.HelpersLib;
-using ShareX.UploadersLib.Properties;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.FileUploaders
@@ -36,8 +35,6 @@ namespace ShareX.UploadersLib.FileUploaders
     public class SulFileUploaderService : FileUploaderService
     {
         public override FileDestination EnumValue { get; } = FileDestination.Sul;
-
-        public override Image ServiceImage => Resources.Sul;
 
         public override bool CheckConfig(UploadersConfig config)
         {
@@ -48,6 +45,7 @@ namespace ShareX.UploadersLib.FileUploaders
         {
             return new SulUploader(config.SulAPIKey);
         }
+
 
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpSul;
     }
@@ -61,7 +59,7 @@ namespace ShareX.UploadersLib.FileUploaders
             APIKey = apiKey;
         }
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
             Dictionary<string, string> args = new Dictionary<string, string>();
             args.Add("wizard", "true");
@@ -71,7 +69,8 @@ namespace ShareX.UploadersLib.FileUploaders
             string url = "https://s-ul.eu";
             string upload_url = URLHelpers.CombineURL(url, "api/v1/upload");
 
-            UploadResult result = SendRequestFile(upload_url, stream, fileName, "file", args);
+            UploadResult result = await SendRequestFileAsync(upload_url, stream, fileName, "file", args,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
 
             if (result.IsSuccess)
             {
@@ -96,7 +95,7 @@ namespace ShareX.UploadersLib.FileUploaders
                 {
                     if (string.IsNullOrEmpty(error))
                     {
-                        Errors.Add("Generic error occurred, please contact support@s-ul.eu");
+                        Errors.Add(Localization.Strings.Sul_Generic_error_contact_support);
                     }
                     else
                     {

@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -23,11 +23,10 @@
 
 #endregion License Information (GPL v3)
 
-using ShareX.UploadersLib.Properties;
-using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Net.Mail;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.FileUploaders
@@ -35,8 +34,6 @@ namespace ShareX.UploadersLib.FileUploaders
     public class EmailFileUploaderService : FileUploaderService
     {
         public override FileDestination EnumValue { get; } = FileDestination.Email;
-
-        public override Image ServiceImage => Resources.mail;
 
         public override bool CheckConfig(UploadersConfig config)
         {
@@ -80,15 +77,14 @@ namespace ShareX.UploadersLib.FileUploaders
                             Body = emailForm.Body
                         };
                     }
-                    else
-                    {
-                        taskInfo.StopRequested = true;
-                    }
+
+                    taskInfo.StopRequested = true;
                 }
             }
 
             return null;
         }
+
 
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpEmail;
     }
@@ -142,10 +138,11 @@ namespace ShareX.UploadersLib.FileUploaders
             }
         }
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             Send(ToEmail, Subject, Body, stream, fileName);
-            return new UploadResult { IsURLExpected = false };
+            return Task.FromResult(new UploadResult { IsURLExpected = false });
         }
     }
 }

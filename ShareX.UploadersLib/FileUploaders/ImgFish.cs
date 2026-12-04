@@ -28,9 +28,11 @@ using ShareX.HelpersLib;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
-using System.ComponentModel;
-using System.Windows.Forms;
 using System.IO;
+
+using System.Windows.Forms;
+
+using System.ComponentModel;
 
 namespace ShareX.UploadersLib.FileUploaders
 {
@@ -49,6 +51,7 @@ namespace ShareX.UploadersLib.FileUploaders
         {
             return new ImgFish(config.ImgFishSettings);
         }
+
 
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpImgFish;
     }
@@ -76,7 +79,7 @@ namespace ShareX.UploadersLib.FileUploaders
             Settings = settings;
         }
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
             Dictionary<string, string> args = new Dictionary<string, string>
             {
@@ -92,7 +95,8 @@ namespace ShareX.UploadersLib.FileUploaders
                 headers["x-api-key"] = Settings.APIKey;
             }
 
-            UploadResult result = SendRequestFile(UploadURL, stream, fileName, "file", args, headers);
+            UploadResult result = await SendRequestFileAsync(UploadURL, stream, fileName, "file", args, headers,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
 
             if (result.IsSuccess)
             {
@@ -107,7 +111,7 @@ namespace ShareX.UploadersLib.FileUploaders
                     }
                     else if (string.IsNullOrEmpty(response?.link))
                     {
-                        Errors.Add("Unknown error");
+                        Errors.Add(Localization.Strings.Common_Unknown_error);
                         result.IsSuccess = false;
                     }
                     else
@@ -118,7 +122,7 @@ namespace ShareX.UploadersLib.FileUploaders
                 }
                 catch (JsonException)
                 {
-                    Errors.Add("Unknown error");
+                    Errors.Add(Localization.Strings.Common_Unknown_error);
                     result.IsSuccess = false;
                 }
             }

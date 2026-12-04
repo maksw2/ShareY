@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -25,10 +25,9 @@
 
 using Newtonsoft.Json;
 using ShareX.HelpersLib;
-using ShareX.UploadersLib.Properties;
 using System.Collections.Generic;
-using System.Drawing;
 using System.IO;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.FileUploaders
@@ -36,8 +35,6 @@ namespace ShareX.UploadersLib.FileUploaders
     public class LambdaFileUploaderService : FileUploaderService
     {
         public override FileDestination EnumValue { get; } = FileDestination.Lambda;
-
-        public override Icon ServiceIcon => Resources.Lambda;
 
         public override bool CheckConfig(UploadersConfig config)
         {
@@ -55,6 +52,7 @@ namespace ShareX.UploadersLib.FileUploaders
             return new Lambda(config.LambdaSettings);
         }
 
+
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpLambda;
     }
 
@@ -71,15 +69,16 @@ namespace ShareX.UploadersLib.FileUploaders
 
         public static string[] UploadURLs = new string[] { "https://lbda.net/", "https://lambda.sx/" };
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
             Dictionary<string, string> arguments = new Dictionary<string, string>();
             arguments.Add("api_key", Config.UserAPIKey);
-            UploadResult result = SendRequestFile(uploadUrl, stream, fileName, "file", arguments, method: HttpMethod.PUT);
+            UploadResult result = await SendRequestFileAsync(uploadUrl, stream, fileName, "file", arguments, method: HttpMethod.PUT,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
 
             if (result.Response == null)
             {
-                Errors.Add("Upload failed for unknown reason. Check your API key.");
+                Errors.Add(Localization.Strings.Lambda_Upload_failed_check_API_key);
                 return result;
             }
 
