@@ -29,19 +29,11 @@ namespace ShareX.UploadersLib
 {
     public abstract class GenericUploader : Uploader
     {
-        public virtual UploadResult Upload(Stream stream, string fileName)
-        {
-            return UploadAsync(stream, fileName).GetAwaiter().GetResult();
-        }
-
         public Task<UploadResult> UploadAsync(Stream stream, string fileName, CancellationToken cancellationToken = default)
         {
             return RunOperationAsync(token => UploadCoreAsync(stream, fileName, token), cancellationToken);
         }
 
-        protected virtual Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
-        {
-            return Task.FromResult(Upload(stream, fileName));
-        }
+        protected abstract Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken);
     }
 }

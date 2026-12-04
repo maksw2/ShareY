@@ -23,24 +23,14 @@
 
 #endregion License Information (GPL v3)
 
-using System.Drawing;
-using System.IO;
-using SkiaSharp;
 using ShareX.HelpersLib;
+using SkiaSharp;
+using System.IO;
 
 namespace ShareX.UploadersLib
 {
     public abstract class ImageUploader : FileUploader
     {
-        public UploadResult UploadImage(Image image, string fileName)
-        {
-            using (MemoryStream stream = new MemoryStream())
-            {
-                image.Save(stream, image.RawFormat);
-
-                return Upload(stream, fileName);
-            }
-        }
         public async Task<UploadResult> UploadImageAsync(SKBitmap image, string fileName, CancellationToken cancellationToken = default)
         {
             using MemoryStream stream = new MemoryStream();

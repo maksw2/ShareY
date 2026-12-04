@@ -27,19 +27,11 @@ namespace ShareX.UploadersLib
 {
     public abstract class URLShortener : Uploader
     {
-        public virtual UploadResult ShortenURL(string url)
-        {
-            return ShortenURLAsync(url).GetAwaiter().GetResult();
-        }
-
         public Task<UploadResult> ShortenURLAsync(string url, CancellationToken cancellationToken = default)
         {
             return RunOperationAsync(token => ShortenURLCoreAsync(url, token), cancellationToken);
         }
 
-        protected virtual Task<UploadResult> ShortenURLCoreAsync(string url, CancellationToken cancellationToken)
-        {
-            return Task.FromResult(ShortenURL(url));
-        }
+        protected abstract Task<UploadResult> ShortenURLCoreAsync(string url, CancellationToken cancellationToken);
     }
 }

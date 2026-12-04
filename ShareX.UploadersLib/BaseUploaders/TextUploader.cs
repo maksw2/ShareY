@@ -30,17 +30,11 @@ namespace ShareX.UploadersLib
 {
     public abstract class TextUploader : GenericUploader
     {
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected sealed override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
-            using (StreamReader sr = new StreamReader(stream, Encoding.UTF8))
-            {
-                return UploadText(sr.ReadToEnd(), fileName);
-            }
-        }
-
-        public virtual UploadResult UploadText(string text, string fileName)
-        {
-            return UploadTextAsync(text, fileName).GetAwaiter().GetResult();
+            using StreamReader reader = new StreamReader(stream, Encoding.UTF8, true, BufferSize, true);
+            string text = await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+            return await UploadTextCoreAsync(text, fileName, cancellationToken).ConfigureAwait(false);
         }
 
         public Task<UploadResult> UploadTextAsync(string text, string fileName, CancellationToken cancellationToken = default)
@@ -48,30 +42,8 @@ namespace ShareX.UploadersLib
             return RunOperationAsync(token => UploadTextCoreAsync(text, fileName, token), cancellationToken);
         }
 
-        protected virtual Task<UploadResult> UploadTextCoreAsync(string text, string fileName, CancellationToken cancellationToken)
-        {
-            return Task.FromResult(UploadText(text, fileName));
-        }
+        protected abstract Task<UploadResult> UploadTextCoreAsync(string text, string fileName, CancellationToken cancellationToken);
 
-        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
-        {
-            using StreamReader reader = new StreamReader(stream, Encoding.UTF8, true, BufferSize, true);
-            string text = await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
-            return await UploadTextCoreAsync(text, fileName, cancellationToken).ConfigureAwait(false);
-        }
-
-        public UploadResult UploadTextFile(string filePath)
-        {
-            if (File.Exists(filePath))
-            {
-                using (FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    return Upload(stream, Path.GetFileName(filePath));
-                }
-            }
-
-            return null;
-        }
         public async Task<UploadResult> UploadTextFileAsync(string filePath, CancellationToken cancellationToken = default)
         {
             if (File.Exists(filePath))

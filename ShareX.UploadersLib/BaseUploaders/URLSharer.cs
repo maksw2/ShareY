@@ -27,19 +27,11 @@ namespace ShareX.UploadersLib
 {
     public abstract class URLSharer : Uploader
     {
-        public virtual UploadResult ShareURL(string url)
-        {
-            return ShareURLAsync(url).GetAwaiter().GetResult();
-        }
-
         public Task<UploadResult> ShareURLAsync(string url, CancellationToken cancellationToken = default)
         {
             return RunOperationAsync(token => ShareURLCoreAsync(url, token), cancellationToken);
         }
 
-        protected virtual Task<UploadResult> ShareURLCoreAsync(string url, CancellationToken cancellationToken)
-        {
-            return Task.FromResult(ShareURL(url));
-        }
+        protected abstract Task<UploadResult> ShareURLCoreAsync(string url, CancellationToken cancellationToken);
     }
 }
