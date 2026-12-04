@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -37,6 +37,17 @@ namespace ShareX.UploadersLib
                 {
                     return Upload(stream, Path.GetFileName(filePath));
                 }
+            }
+
+            return null;
+        }
+        public async Task<UploadResult> UploadFileAsync(string filePath, CancellationToken cancellationToken = default)
+        {
+            if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
+            {
+                await using FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read,
+                    BufferSize, FileOptions.Asynchronous | FileOptions.SequentialScan);
+                return await UploadAsync(stream, Path.GetFileName(filePath), cancellationToken).ConfigureAwait(false);
             }
 
             return null;

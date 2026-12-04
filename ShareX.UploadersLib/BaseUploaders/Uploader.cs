@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -33,7 +33,7 @@ using System.Text;
 
 namespace ShareX.UploadersLib
 {
-    public class Uploader
+    public partial class Uploader
     {
         public delegate void ProgressEventHandler(ProgressManager progress);
         public event ProgressEventHandler ProgressChanged;
@@ -81,6 +81,7 @@ namespace ShareX.UploadersLib
             if (IsUploading)
             {
                 StopUploadRequested = true;
+                operationCancellation?.Cancel();
 
                 if (currentWebRequest != null)
                 {

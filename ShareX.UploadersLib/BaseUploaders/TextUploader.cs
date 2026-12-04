@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -38,7 +38,27 @@ namespace ShareX.UploadersLib
             }
         }
 
-        public abstract UploadResult UploadText(string text, string fileName);
+        public virtual UploadResult UploadText(string text, string fileName)
+        {
+            return UploadTextAsync(text, fileName).GetAwaiter().GetResult();
+        }
+
+        public Task<UploadResult> UploadTextAsync(string text, string fileName, CancellationToken cancellationToken = default)
+        {
+            return RunOperationAsync(token => UploadTextCoreAsync(text, fileName, token), cancellationToken);
+        }
+
+        protected virtual Task<UploadResult> UploadTextCoreAsync(string text, string fileName, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(UploadText(text, fileName));
+        }
+
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
+        {
+            using StreamReader reader = new StreamReader(stream, Encoding.UTF8, true, BufferSize, true);
+            string text = await reader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+            return await UploadTextCoreAsync(text, fileName, cancellationToken).ConfigureAwait(false);
+        }
 
         public UploadResult UploadTextFile(string filePath)
         {
@@ -48,6 +68,17 @@ namespace ShareX.UploadersLib
                 {
                     return Upload(stream, Path.GetFileName(filePath));
                 }
+            }
+
+            return null;
+        }
+        public async Task<UploadResult> UploadTextFileAsync(string filePath, CancellationToken cancellationToken = default)
+        {
+            if (File.Exists(filePath))
+            {
+                await using FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read,
+                    BufferSize, FileOptions.Asynchronous | FileOptions.SequentialScan);
+                return await UploadAsync(stream, Path.GetFileName(filePath), cancellationToken).ConfigureAwait(false);
             }
 
             return null;

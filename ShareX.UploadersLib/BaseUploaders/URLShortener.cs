@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -27,6 +27,19 @@ namespace ShareX.UploadersLib
 {
     public abstract class URLShortener : Uploader
     {
-        public abstract UploadResult ShortenURL(string url);
+        public virtual UploadResult ShortenURL(string url)
+        {
+            return ShortenURLAsync(url).GetAwaiter().GetResult();
+        }
+
+        public Task<UploadResult> ShortenURLAsync(string url, CancellationToken cancellationToken = default)
+        {
+            return RunOperationAsync(token => ShortenURLCoreAsync(url, token), cancellationToken);
+        }
+
+        protected virtual Task<UploadResult> ShortenURLCoreAsync(string url, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(ShortenURL(url));
+        }
     }
 }
