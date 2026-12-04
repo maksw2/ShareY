@@ -30,6 +30,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
 using System.ComponentModel;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.FileUploaders
@@ -45,8 +46,6 @@ namespace ShareX.UploadersLib.FileUploaders
                 !string.IsNullOrWhiteSpace(config.ImmichSettings.APIKey);
         }
 
-        public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpImmich;
-
         public override GenericUploader CreateUploader(UploadersConfig config, TaskReferenceHelper taskInfo)
         {
             return new Immich(config.ImmichSettings.URL, config.ImmichSettings.APIKey)
@@ -55,6 +54,9 @@ namespace ShareX.UploadersLib.FileUploaders
                 ShowMetadata = config.ImmichSettings.ShowMetadata
             };
         }
+
+
+        public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpImmich;
     }
 
     public sealed class ImmichSettings
@@ -64,7 +66,7 @@ namespace ShareX.UploadersLib.FileUploaders
         [PasswordPropertyText(true)]
         public string APIKey { get; set; } = "";
         public bool AutoCreateShareableLink { get; set; } = true;
-        public bool ShowMetadata { get; set; } = false;
+        public bool ShowMetadata { get; set; }
     }
 
     public sealed class Immich : FileUploader
@@ -80,7 +82,7 @@ namespace ShareX.UploadersLib.FileUploaders
             APIKey = apiKey;
         }
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
             string timestamp = DateTimeOffset.UtcNow.ToString("O");
             Dictionary<string, string> arguments = new Dictionary<string, string>
@@ -98,7 +100,8 @@ namespace ShareX.UploadersLib.FileUploaders
                 ["x-api-key"] = APIKey
             };
 
-            UploadResult result = SendRequestFile(GetUploadURL(URL), stream, fileName, "assetData", arguments, headers);
+            UploadResult result = await SendRequestFileAsync(GetUploadURL(URL), stream, fileName, "assetData", arguments, headers,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
 
             if (result.IsSuccess)
             {
@@ -107,7 +110,7 @@ namespace ShareX.UploadersLib.FileUploaders
                 {
                     if (AutoCreateShareableLink)
                     {
-                        result.URL = CreateShareableLink(response.Id, headers);
+                        result.URL = await CreateShareableLinkAsync(response.Id, headers, cancellationToken).ConfigureAwait(false);
                         result.IsSuccess = !string.IsNullOrWhiteSpace(result.URL);
                     }
                     else
@@ -124,7 +127,7 @@ namespace ShareX.UploadersLib.FileUploaders
             return result;
         }
 
-        private string CreateShareableLink(string assetId, NameValueCollection headers)
+        private async Task<string> CreateShareableLinkAsync(string assetId, NameValueCollection headers, CancellationToken cancellationToken)
         {
             string requestBody = JsonConvert.SerializeObject(new
             {
@@ -134,8 +137,8 @@ namespace ShareX.UploadersLib.FileUploaders
                 allowDownload = true,
                 showMetadata = ShowMetadata
             });
-            string responseText = SendRequest(HttpMethod.POST, GetSharedLinksURL(URL), requestBody,
-                RequestHelpers.ContentTypeJSON, headers: headers);
+            string responseText = await SendRequestAsync(HttpMethod.POST, GetSharedLinksURL(URL), requestBody,
+                RequestHelpers.ContentTypeJSON, headers: headers, cancellationToken: cancellationToken).ConfigureAwait(false);
             ImmichSharedLinkResponse response = JsonConvert.DeserializeObject<ImmichSharedLinkResponse>(responseText);
 
             return string.IsNullOrWhiteSpace(response?.Key)

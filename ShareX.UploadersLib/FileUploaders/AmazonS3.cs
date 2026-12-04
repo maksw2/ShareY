@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -24,15 +24,19 @@
 #endregion License Information (GPL v3)
 
 using ShareX.HelpersLib;
-using ShareX.UploadersLib.Properties;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Xml;
+using System.Xml.Linq;
+
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib.FileUploaders
@@ -57,8 +61,6 @@ namespace ShareX.UploadersLib.FileUploaders
     {
         public override FileDestination EnumValue { get; } = FileDestination.AmazonS3;
 
-        public override Icon ServiceIcon => Resources.AmazonS3;
-
         public override bool CheckConfig(UploadersConfig config)
         {
             return config.AmazonS3Settings != null && !string.IsNullOrEmpty(config.AmazonS3Settings.AccessKeyID) &&
@@ -71,12 +73,28 @@ namespace ShareX.UploadersLib.FileUploaders
             return new AmazonS3(config.AmazonS3Settings);
         }
 
+
         public override TabPage GetUploadersConfigTabPage(UploadersConfigForm form) => form.tpAmazonS3;
     }
 
     public sealed class AmazonS3 : FileUploader
     {
         private const string DefaultRegion = "us-east-1";
+        private const string SignatureAlgorithm = "AWS4-HMAC-SHA256";
+        private const string UnsignedPayload = "UNSIGNED-PAYLOAD";
+        private sealed class AmazonS3RequestData
+        {
+            public string Scheme { get; }
+            public string Host { get; }
+            public string CanonicalURI { get; }
+
+            public AmazonS3RequestData(string scheme, string host, string canonicalURI)
+            {
+                Scheme = scheme;
+                Host = host;
+                CanonicalURI = canonicalURI;
+            }
+        }
 
         // http://docs.aws.amazon.com/general/latest/gr/rande.html#s3_region
         public static List<AmazonS3Endpoint> Endpoints { get; } = new List<AmazonS3Endpoint>()
@@ -116,48 +134,127 @@ namespace ShareX.UploadersLib.FileUploaders
             Settings = settings;
         }
 
-        public override UploadResult Upload(Stream stream, string fileName)
+        protected override async Task<UploadResult> UploadCoreAsync(Stream stream, string fileName, CancellationToken cancellationToken)
         {
-            bool isPathStyleRequest = Settings.UsePathStyle;
+            string contentType = MimeTypes.GetMimeTypeFromFileName(fileName);
+            string uploadPath = GetUploadPath(fileName);
+            string resultURL = GenerateURL(uploadPath);
+            OnEarlyURLCopyRequested(resultURL);
 
-            if (!isPathStyleRequest && Settings.Bucket.Contains("."))
+            AmazonS3RequestData requestData = CreateRequestData(uploadPath);
+            UploadResult result = await UploadSingleRequestAsync(stream, contentType, resultURL, requestData,
+                cancellationToken).ConfigureAwait(false);
+
+            if (result == null)
             {
-                isPathStyleRequest = true;
+                Errors.Add(Localization.Strings.AmazonS3_Upload_failed);
             }
 
-            string scheme = URLHelpers.GetPrefix(Settings.Endpoint);
-            string endpoint = URLHelpers.RemovePrefixes(Settings.Endpoint);
-            string host = isPathStyleRequest ? endpoint : $"{Settings.Bucket}.{endpoint}";
-            string algorithm = "AWS4-HMAC-SHA256";
-            string credentialDate = DateTime.UtcNow.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+            return result;
+        }
+
+        private async Task<UploadResult> UploadSingleRequestAsync(Stream stream, string contentType, string resultURL,
+            AmazonS3RequestData requestData, CancellationToken cancellationToken)
+        {
+            await SendAmazonS3RequestAsync(HttpMethod.PUT, requestData, "", stream, 0, stream.Length, contentType,
+                CreateObjectHeaders(), cancellationToken).ConfigureAwait(false);
+
+            return LastResponseInfo != null && LastResponseInfo.IsSuccess ? CreateUploadResult(resultURL) : null;
+        }
+
+        private async Task<string> SendAmazonS3RequestAsync(HttpMethod method, AmazonS3RequestData requestData,
+            string canonicalQueryString, Stream stream, long position, long length, string contentType,
+            NameValueCollection requestHeaders, CancellationToken cancellationToken)
+        {
+            string hashedPayload = GetPayloadHash(stream, position, length, cancellationToken);
+            NameValueCollection headers = CreateSignedRequestHeaders(method, requestData, canonicalQueryString, hashedPayload,
+                contentType, requestHeaders);
+            string url = GetRequestURL(requestData, canonicalQueryString);
+            return await SendRequestAsync(method, url, stream, position, length, contentType, null, headers,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        private NameValueCollection CreateSignedRequestHeaders(HttpMethod method, AmazonS3RequestData requestData,
+            string canonicalQueryString, string hashedPayload, string contentType, NameValueCollection requestHeaders)
+        {
+            DateTime requestTime = DateTime.UtcNow;
+            string credentialDate = requestTime.ToString("yyyyMMdd", CultureInfo.InvariantCulture);
+            string timeStamp = requestTime.ToString("yyyyMMddTHHmmssZ", CultureInfo.InvariantCulture);
             string region = GetRegion();
             string scope = URLHelpers.CombineURL(credentialDate, region, "s3", "aws4_request");
             string credential = URLHelpers.CombineURL(Settings.AccessKeyID, scope);
-            string timeStamp = DateTime.UtcNow.ToString("yyyyMMddTHHmmssZ", CultureInfo.InvariantCulture);
-            string contentType = MimeTypes.GetMimeTypeFromFileName(fileName);
-            string hashedPayload;
+            NameValueCollection headers = requestHeaders != null
+                ? new NameValueCollection(requestHeaders)
+                : new NameValueCollection();
 
-            if (Settings.SignedPayload)
+            headers["Host"] = requestData.Host;
+
+            if (!string.IsNullOrEmpty(contentType))
             {
-                hashedPayload = Helpers.BytesToHex(Helpers.ComputeSHA256(stream));
-            }
-            else
-            {
-                hashedPayload = "UNSIGNED-PAYLOAD";
+                headers["Content-Type"] = contentType;
             }
 
-            string uploadPath = GetUploadPath(fileName);
-            string resultURL = GenerateURL(uploadPath);
+            headers["x-amz-date"] = timeStamp;
+            headers["x-amz-content-sha256"] = hashedPayload;
 
-            OnEarlyURLCopyRequested(resultURL);
+            string canonicalHeaders = CreateCanonicalHeaders(headers);
+            string signedHeaders = GetSignedHeaders(headers);
+            string canonicalRequest = method + "\n" +
+                requestData.CanonicalURI + "\n" +
+                canonicalQueryString + "\n" +
+                canonicalHeaders + "\n" +
+                signedHeaders + "\n" +
+                hashedPayload;
+            string stringToSign = SignatureAlgorithm + "\n" +
+                timeStamp + "\n" +
+                scope + "\n" +
+                Helpers.BytesToHex(Helpers.ComputeSHA256(canonicalRequest));
 
+            byte[] dateKey = Helpers.ComputeHMACSHA256(credentialDate, "AWS4" + Settings.SecretAccessKey);
+            byte[] dateRegionKey = Helpers.ComputeHMACSHA256(region, dateKey);
+            byte[] dateRegionServiceKey = Helpers.ComputeHMACSHA256("s3", dateRegionKey);
+            byte[] signingKey = Helpers.ComputeHMACSHA256("aws4_request", dateRegionServiceKey);
+            string signature = Helpers.BytesToHex(Helpers.ComputeHMACSHA256(stringToSign, signingKey));
+
+            headers["Authorization"] = SignatureAlgorithm + " " +
+                "Credential=" + credential + "," +
+                "SignedHeaders=" + signedHeaders + "," +
+                "Signature=" + signature;
+
+            headers.Remove("Host");
+            headers.Remove("Content-Type");
+            return headers;
+        }
+
+        private AmazonS3RequestData CreateRequestData(string uploadPath)
+        {
+            bool isPathStyleRequest = Settings.UsePathStyle || Settings.Bucket.Contains(".");
+            string scheme = URLHelpers.GetPrefix(Settings.Endpoint);
+            string endpoint = URLHelpers.RemovePrefixes(Settings.Endpoint).TrimEnd('/');
+            string host = isPathStyleRequest ? endpoint : $"{Settings.Bucket}.{endpoint}";
+            string canonicalURI = isPathStyleRequest ? URLHelpers.CombineURL(Settings.Bucket, uploadPath) : uploadPath;
+            canonicalURI = URLHelpers.AddSlash(canonicalURI, SlashType.Prefix);
+            canonicalURI = URLHelpers.URLEncode(canonicalURI, true);
+            return new AmazonS3RequestData(scheme, host, canonicalURI);
+        }
+
+        private static string GetRequestURL(AmazonS3RequestData requestData, string canonicalQueryString)
+        {
+            string url = URLHelpers.CombineURL(requestData.Scheme + requestData.Host, requestData.CanonicalURI);
+            url = URLHelpers.FixPrefix(url);
+
+            if (!string.IsNullOrEmpty(canonicalQueryString))
+            {
+                url += "?" + canonicalQueryString;
+            }
+
+            return url;
+        }
+
+        private NameValueCollection CreateObjectHeaders()
+        {
             NameValueCollection headers = new NameValueCollection
             {
-                ["Host"] = host,
-                ["Content-Length"] = stream.Length.ToString(),
-                ["Content-Type"] = contentType,
-                ["x-amz-date"] = timeStamp,
-                ["x-amz-content-sha256"] = hashedPayload,
                 // If you don't specify, S3 Standard is the default storage class. Amazon S3 supports other storage classes.
                 // Valid Values: STANDARD | REDUCED_REDUNDANCY | STANDARD_IA | ONEZONE_IA | INTELLIGENT_TIERING | GLACIER | DEEP_ARCHIVE
                 // https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html
@@ -171,57 +268,57 @@ namespace ShareX.UploadersLib.FileUploaders
                 headers["x-amz-acl"] = "public-read";
             }
 
-            string canonicalURI = uploadPath;
-            if (isPathStyleRequest) canonicalURI = URLHelpers.CombineURL(Settings.Bucket, canonicalURI);
-            canonicalURI = URLHelpers.AddSlash(canonicalURI, SlashType.Prefix);
-            canonicalURI = URLHelpers.URLEncode(canonicalURI, true);
-            string canonicalQueryString = "";
-            string canonicalHeaders = CreateCanonicalHeaders(headers);
-            string signedHeaders = GetSignedHeaders(headers);
+            return headers;
+        }
 
-            string canonicalRequest = "PUT" + "\n" +
-                canonicalURI + "\n" +
-                canonicalQueryString + "\n" +
-                canonicalHeaders + "\n" +
-                signedHeaders + "\n" +
-                hashedPayload;
-
-            string stringToSign = algorithm + "\n" +
-                timeStamp + "\n" +
-                scope + "\n" +
-                Helpers.BytesToHex(Helpers.ComputeSHA256(canonicalRequest));
-
-            byte[] dateKey = Helpers.ComputeHMACSHA256(credentialDate, "AWS4" + Settings.SecretAccessKey);
-            byte[] dateRegionKey = Helpers.ComputeHMACSHA256(region, dateKey);
-            byte[] dateRegionServiceKey = Helpers.ComputeHMACSHA256("s3", dateRegionKey);
-            byte[] signingKey = Helpers.ComputeHMACSHA256("aws4_request", dateRegionServiceKey);
-
-            string signature = Helpers.BytesToHex(Helpers.ComputeHMACSHA256(stringToSign, signingKey));
-
-            headers["Authorization"] = algorithm + " " +
-                "Credential=" + credential + "," +
-                "SignedHeaders=" + signedHeaders + "," +
-                "Signature=" + signature;
-
-            headers.Remove("Host");
-            headers.Remove("Content-Type");
-
-            string url = URLHelpers.CombineURL(scheme + host, canonicalURI);
-            url = URLHelpers.FixPrefix(url);
-
-            SendRequest(HttpMethod.PUT, url, stream, contentType, null, headers);
-
-            if (LastResponseInfo != null && LastResponseInfo.IsSuccess)
+        private string GetPayloadHash(Stream stream, long position, long length, CancellationToken cancellationToken)
+        {
+            if (!Settings.SignedPayload)
             {
-                return new UploadResult
-                {
-                    IsSuccess = true,
-                    URL = resultURL
-                };
+                return UnsignedPayload;
             }
 
-            Errors.Add("Upload to Amazon S3 failed.");
-            return null;
+            long originalPosition = stream.Position;
+            byte[] buffer = ArrayPool<byte>.Shared.Rent(Math.Max(1, BufferSize));
+
+            try
+            {
+                stream.Position = position;
+                long remaining = length;
+
+                using IncrementalHash hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+
+                while (remaining > 0)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    int count = (int)Math.Min(buffer.Length, remaining);
+                    int bytesRead = stream.Read(buffer, 0, count);
+
+                    if (bytesRead == 0)
+                    {
+                        throw new EndOfStreamException("The upload stream ended before the payload hash was calculated.");
+                    }
+
+                    hash.AppendData(buffer, 0, bytesRead);
+                    remaining -= bytesRead;
+                }
+
+                return Helpers.BytesToHex(hash.GetHashAndReset());
+            }
+            finally
+            {
+                stream.Position = originalPosition;
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        private static UploadResult CreateUploadResult(string resultURL)
+        {
+            return new UploadResult
+            {
+                IsSuccess = true,
+                URL = resultURL
+            };
         }
 
         private string GetRegion()
@@ -284,24 +381,27 @@ namespace ShareX.UploadersLib.FileUploaders
             if (!string.IsNullOrEmpty(Settings.Endpoint) && !string.IsNullOrEmpty(Settings.Bucket))
             {
                 uploadPath = URLHelpers.URLEncode(uploadPath, true, HelpersOptions.URLEncodeIgnoreEmoji);
-
-                string url;
-
-                if (Settings.UseCustomCNAME && !string.IsNullOrEmpty(Settings.CustomDomain))
-                {
-                    ShareXCustomUploaderSyntaxParser parser = new ShareXCustomUploaderSyntaxParser();
-                    string parsedDomain = parser.Parse(Settings.CustomDomain);
-                    url = URLHelpers.CombineURL(parsedDomain, uploadPath);
-                }
-                else
-                {
-                    url = URLHelpers.CombineURL(Settings.Endpoint, Settings.Bucket, uploadPath);
-                }
-
-                return URLHelpers.FixPrefix(url);
+                return URLHelpers.CombineURL(GetObjectBaseURL(), uploadPath);
             }
 
             return "";
+        }
+
+        private string GetObjectBaseURL()
+        {
+            string url;
+
+            if (Settings.UseCustomCNAME && !string.IsNullOrEmpty(Settings.CustomDomain))
+            {
+                ShareXCustomUploaderSyntaxParser parser = new ShareXCustomUploaderSyntaxParser();
+                url = parser.Parse(Settings.CustomDomain);
+            }
+            else
+            {
+                url = URLHelpers.CombineURL(Settings.Endpoint, Settings.Bucket);
+            }
+
+            return URLHelpers.FixPrefix(url);
         }
 
         public string GetPreviewURL()
@@ -312,13 +412,13 @@ namespace ShareX.UploadersLib.FileUploaders
 
         private string CreateCanonicalHeaders(NameValueCollection headers)
         {
-            return headers.AllKeys.OrderBy(key => key).Select(key => key.ToLowerInvariant() + ":" + headers[key].Trim() + "\n").
-                Aggregate((result, next) => result + next);
+            return string.Concat(headers.AllKeys.OrderBy(key => key, StringComparer.Ordinal).
+                Select(key => key.ToLowerInvariant() + ":" + headers[key].Trim() + "\n"));
         }
 
         private string GetSignedHeaders(NameValueCollection headers)
         {
-            return string.Join(";", headers.AllKeys.OrderBy(key => key).Select(key => key.ToLowerInvariant()));
+            return string.Join(";", headers.AllKeys.OrderBy(key => key, StringComparer.Ordinal).Select(key => key.ToLowerInvariant()));
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿#region License Information (GPL v3)
+#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -26,7 +26,6 @@
 using ShareX.HelpersLib;
 using System;
 using System.ComponentModel;
-using System.Drawing.Design;
 using System.IO;
 
 namespace ShareX.UploadersLib
@@ -124,11 +123,9 @@ namespace ShareX.UploadersLib
         public FTPSEncryption FTPSEncryption { get; set; }
 
         [Category("FTPS"), Description("Certificate file location. Optional setting.")]
-        [Editor(typeof(CertFileNameEditor), typeof(UITypeEditor))]
         public string FTPSCertificateLocation { get; set; }
 
         [Category("SFTP"), Description("Key location")]
-        [Editor(typeof(KeyFileNameEditor), typeof(UITypeEditor))]
         public string Keypath { get; set; }
 
         [Category("SFTP"), Description("OpenSSH key passphrase"), PasswordPropertyText(true), JsonEncrypt]
