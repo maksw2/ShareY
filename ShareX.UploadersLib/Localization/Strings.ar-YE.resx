@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AmazonS3_Upload_failed" xml:space="preserve">
+    <value>فشل الرفع إلى Amazon S3.</value>
+  </data>
+  <data name="AzureStorage_Access_key_must_not_be_empty" xml:space="preserve">
+    <value>يجب ألا يكون "مفتاح الوصول" فارغًا.</value>
+  </data>
+  <data name="AzureStorage_Account_name_must_not_be_empty" xml:space="preserve">
+    <value>يجب ألا يكون "اسم الحساب" فارغًا.</value>
+  </data>
+  <data name="AzureStorage_Container_must_not_be_empty" xml:space="preserve">
+    <value>يجب ألا تكون "الحاوية" فارغة.</value>
+  </data>
+  <data name="BackblazeB2_Could_not_authenticate" xml:space="preserve">
+    <value>تعذرت المصادقة مع B2: ‏{0}</value>
+  </data>
+  <data name="BackblazeB2_Could_not_get_upload_URL" xml:space="preserve">
+    <value>تعذر الحصول على عنوان رفع B2: ‏{0}</value>
+  </data>
+  <data name="BackblazeB2_Unknown_upload_error" xml:space="preserve">
+    <value>رافع B2: حدث خطأ غير معروف أثناء استدعاء b2_upload_file().</value>
+  </data>
+  <data name="BackblazeB2_Upload_failed_after_attempts" xml:space="preserve">
+    <value>فشل رفع B2: تعذر رفع الملف بعد {0} محاولات.</value>
+  </data>
+  <data name="BackblazeB2_Upload_failed_with_error" xml:space="preserve">
+    <value>فشل رفع B2: ‏{0}</value>
+  </data>
+  <data name="Common_API_key_is_missing" xml:space="preserve">
+    <value>مفتاح API مفقود.</value>
+  </data>
+  <data name="Common_Unknown_error" xml:space="preserve">
+    <value>خطأ غير معروف</value>
+  </data>
+  <data name="CustomUploader_Unsupported_request_format" xml:space="preserve">
+    <value>تنسيق طلب غير مدعوم: {0}</value>
+  </data>
+  <data name="Dropbox_API_upload_limit" xml:space="preserve">
+    <value>الحد الأقصى للرفع عبر API هو 150 ميغابايت.</value>
+  </data>
+  <data name="FileSonic_Get_upload_URL_failed" xml:space="preserve">
+    <value>فشل الحصول على عنوان الرفع.</value>
+  </data>
+  <data name="GoogleDrive_My_drive" xml:space="preserve">
+    <value>قرصي</value>
+  </data>
+  <data name="Imgur_Error_details" xml:space="preserve">
+    <value>الحالة: {0}، الطلب: {1}، الخطأ: {2}</value>
+  </data>
+  <data name="Imgur_Upload_failed" xml:space="preserve">
+    <value>فشل رفع Imgur: ‏({0}) ‏{1}</value>
+  </data>
+  <data name="Lambda_Upload_failed_check_API_key" xml:space="preserve">
+    <value>فشل الرفع لسبب غير معروف. تحقق من مفتاح API.</value>
+  </data>
+  <data name="MediaFire_Could_not_upload_file" xml:space="preserve">
+    <value>تعذر رفع الملف: {0}</value>
+  </data>
+  <data name="MediaFire_Invalid_response" xml:space="preserve">
+    <value>استجابة غير صالحة</value>
+  </data>
+  <data name="OAuthListener_Authorization_completed_successfully" xml:space="preserve">
+    <value>اكتمل التفويض بنجاح.</value>
+  </data>
+  <data name="OAuthListener_Authorization_did_not_succeed" xml:space="preserve">
+    <value>لم ينجح التفويض.</value>
+  </data>
+  <data name="OAuthListener_Invalid_state_parameter" xml:space="preserve">
+    <value>معامل حالة غير صالح.</value>
+  </data>
+  <data name="OneDrive_Root_folder" xml:space="preserve">
+    <value>المجلد الجذر</value>
+  </data>
+  <data name="OwnCloud_Auto_expire_time_is_invalid" xml:space="preserve">
+    <value>وقت الانتهاء التلقائي في ownCloud غير صالح.</value>
+  </data>
+  <data name="OwnCloud_Credentials_are_empty" xml:space="preserve">
+    <value>اسم مستخدم ownCloud أو كلمة المرور فارغ.</value>
+  </data>
+  <data name="OwnCloud_Error_details" xml:space="preserve">
+    <value>الحالة: {0}
+رمز الحالة: {1}
+الرسالة: {2}</value>
+  </data>
+  <data name="OwnCloud_Host_is_empty" xml:space="preserve">
+    <value>مضيف ownCloud فارغ.</value>
+  </data>
+  <data name="Pastebin_Login_failed" xml:space="preserve">
+    <value>فشل تسجيل الدخول إلى Pastebin.</value>
+  </data>
+  <data name="Plik_Host_is_empty" xml:space="preserve">
+    <value>مضيف Plik فارغ.</value>
+  </data>
+  <data name="PrivateBin_Server_requires_authorization" xml:space="preserve">
+    <value>يتطلب الخادم تفويضًا.</value>
+  </data>
+  <data name="Pushbullet_Device_key_is_missing" xml:space="preserve">
+    <value>مفتاح الجهاز مفقود.</value>
+  </data>
+  <data name="Pushbullet_No_device_selected" xml:space="preserve">
+    <value>لم يتم تحديد جهاز للدفع.</value>
+  </data>
+  <data name="Puush_Authentication_failure" xml:space="preserve">
+    <value>فشلت المصادقة.</value>
+  </data>
+  <data name="Puush_Checksum_error" xml:space="preserve">
+    <value>خطأ في المجموع الاختباري.</value>
+  </data>
+  <data name="Puush_Connection_error" xml:space="preserve">
+    <value>خطأ في الاتصال.</value>
+  </data>
+  <data name="Puush_Insufficient_account_storage" xml:space="preserve">
+    <value>لا توجد مساحة تخزين كافية متبقية في الحساب.</value>
+  </data>
+  <data name="ResponseWindow_Headers" xml:space="preserve">
+    <value>الرؤوس</value>
+  </data>
+  <data name="ResponseWindow_Response_URL" xml:space="preserve">
+    <value>عنوان استجابة HTTP</value>
+  </data>
+  <data name="ResponseWindow_Response_text" xml:space="preserve">
+    <value>نص استجابة HTTP</value>
+  </data>
+  <data name="ResponseWindow_Status_code" xml:space="preserve">
+    <value>رمز الاستجابة</value>
+  </data>
+  <data name="SFTP_Key_file_not_found" xml:space="preserve">
+    <value>لم يتم العثور على ملف المفتاح.</value>
+  </data>
+  <data name="Seafile_API_URL_is_empty" xml:space="preserve">
+    <value>عنوان Seafile API فارغ.</value>
+  </data>
+  <data name="Seafile_Authentication_token_is_empty" xml:space="preserve">
+    <value>رمز مصادقة Seafile فارغ.</value>
+  </data>
+  <data name="SendSpace_Error_details" xml:space="preserve">
+    <value>الرمز: {0}، الطريقة: {1}
+النص: {2}</value>
+  </data>
+  <data name="SendSpace_Session_key_is_missing" xml:space="preserve">
+    <value>مفتاح الجلسة مفقود.</value>
+  </data>
+  <data name="SendSpace_Token_is_missing" xml:space="preserve">
+    <value>الرمز مفقود.</value>
+  </data>
+  <data name="SendSpace_Upload_information_is_missing" xml:space="preserve">
+    <value>معلومات الرفع مفقودة.</value>
+  </data>
+  <data name="Streamable_Could_not_create_video" xml:space="preserve">
+    <value>تعذر إنشاء الفيديو.</value>
+  </data>
+  <data name="Sul_Generic_error_contact_support" xml:space="preserve">
+    <value>حدث خطأ عام. تواصل مع support@s-ul.eu.</value>
+  </data>
+  <data name="UploaderErrors_Login_is_required" xml:space="preserve">
+    <value>تسجيل الدخول مطلوب.</value>
+  </data>
+  <data name="UploaderErrors_Refresh_access_token_failed" xml:space="preserve">
+    <value>فشل تحديث رمز الوصول.</value>
+  </data>
+  <data name="UploaderErrors_Service_login_is_required" xml:space="preserve">
+    <value>تسجيل الدخول إلى {0} مطلوب.</value>
+  </data>
+  <data name="UploaderErrors_Upload_failed" xml:space="preserve">
+    <value>فشل الرفع.</value>
+  </data>
+  <data name="Uploader_Authorization_information_missing" xml:space="preserve">
+    <value>معلومات التفويض مفقودة. افتح عنوان التفويض أولًا.</value>
+  </data>
+  <data name="Uploader_Error_message" xml:space="preserve">
+    <value>رسالة الخطأ:</value>
+  </data>
+  <data name="Uploader_Request_URL" xml:space="preserve">
+    <value>رابط الطلب:</value>
+  </data>
+  <data name="Uploader_Stack_trace" xml:space="preserve">
+    <value>تتبع المكدس:</value>
+  </data>
+  <data name="YouTube_Upload_failed" xml:space="preserve">
+    <value>فشل الرفع: {0}</value>
+  </data>
+  <data name="YouTube_Upload_rejected" xml:space="preserve">
+    <value>تم رفض الرفع: {0}</value>
+  </data>
+  <data name="Yourls_Credentials_missing" xml:space="preserve">
+    <value>التوقيع أو اسم المستخدم/كلمة المرور مفقود.</value>
+  </data>
+</root>

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AmazonS3_Upload_failed" xml:space="preserve">
+    <value>ההעלאה אל Amazon S3 נכשלה.</value>
+  </data>
+  <data name="AzureStorage_Access_key_must_not_be_empty" xml:space="preserve">
+    <value>„מפתח גישה” אינו יכול להיות ריק.</value>
+  </data>
+  <data name="AzureStorage_Account_name_must_not_be_empty" xml:space="preserve">
+    <value>„שם חשבון” אינו יכול להיות ריק.</value>
+  </data>
+  <data name="AzureStorage_Container_must_not_be_empty" xml:space="preserve">
+    <value>„גורם מכיל” אינו יכול להיות ריק.</value>
+  </data>
+  <data name="BackblazeB2_Could_not_authenticate" xml:space="preserve">
+    <value>האימות מול B2 נכשל: {0}</value>
+  </data>
+  <data name="BackblazeB2_Could_not_get_upload_URL" xml:space="preserve">
+    <value>קבלת כתובת ההעלאה של B2 נכשלה: {0}</value>
+  </data>
+  <data name="BackblazeB2_Unknown_upload_error" xml:space="preserve">
+    <value>מעלה B2: אירעה שגיאה לא ידועה בקריאה אל b2_upload_file().</value>
+  </data>
+  <data name="BackblazeB2_Upload_failed_after_attempts" xml:space="preserve">
+    <value>העלאת B2 נכשלה: הקובץ לא הועלה לאחר {0} ניסיונות.</value>
+  </data>
+  <data name="BackblazeB2_Upload_failed_with_error" xml:space="preserve">
+    <value>העלאת B2 נכשלה: {0}</value>
+  </data>
+  <data name="Common_API_key_is_missing" xml:space="preserve">
+    <value>מפתח API חסר.</value>
+  </data>
+  <data name="Common_Unknown_error" xml:space="preserve">
+    <value>שגיאה לא ידועה</value>
+  </data>
+  <data name="CustomUploader_Unsupported_request_format" xml:space="preserve">
+    <value>תבנית בקשה שאינה נתמכת: {0}</value>
+  </data>
+  <data name="Dropbox_API_upload_limit" xml:space="preserve">
+    <value>להעלאות דרך ה־API יש מגבלה של 150 מ״ב.</value>
+  </data>
+  <data name="FileSonic_Get_upload_URL_failed" xml:space="preserve">
+    <value>קבלת כתובת ההעלאה נכשלה.</value>
+  </data>
+  <data name="GoogleDrive_My_drive" xml:space="preserve">
+    <value>הדרייב שלי</value>
+  </data>
+  <data name="Imgur_Error_details" xml:space="preserve">
+    <value>מצב: {0}, בקשה: {1}, שגיאה: {2}</value>
+  </data>
+  <data name="Imgur_Upload_failed" xml:space="preserve">
+    <value>העלאת Imgur נכשלה: ({0}) {1}</value>
+  </data>
+  <data name="Lambda_Upload_failed_check_API_key" xml:space="preserve">
+    <value>ההעלאה נכשלה מסיבה לא ידועה. יש לבדוק את מפתח ה־API.</value>
+  </data>
+  <data name="MediaFire_Could_not_upload_file" xml:space="preserve">
+    <value>לא ניתן להעלות את הקובץ: {0}</value>
+  </data>
+  <data name="MediaFire_Invalid_response" xml:space="preserve">
+    <value>תגובה לא תקינה</value>
+  </data>
+  <data name="OAuthListener_Authorization_completed_successfully" xml:space="preserve">
+    <value>ההרשאה הושלמה בהצלחה.</value>
+  </data>
+  <data name="OAuthListener_Authorization_did_not_succeed" xml:space="preserve">
+    <value>ההרשאה לא הצליחה.</value>
+  </data>
+  <data name="OAuthListener_Invalid_state_parameter" xml:space="preserve">
+    <value>פרמטר מצב לא תקין.</value>
+  </data>
+  <data name="OneDrive_Root_folder" xml:space="preserve">
+    <value>תיקיית אב</value>
+  </data>
+  <data name="OwnCloud_Auto_expire_time_is_invalid" xml:space="preserve">
+    <value>זמן התפוגה האוטומטי של ownCloud אינו תקין.</value>
+  </data>
+  <data name="OwnCloud_Credentials_are_empty" xml:space="preserve">
+    <value>שם המשתמש או הסיסמה של ownCloud ריקים.</value>
+  </data>
+  <data name="OwnCloud_Error_details" xml:space="preserve">
+    <value>מצב: {0}
+קוד מצב: {1}
+הודעה: {2}</value>
+  </data>
+  <data name="OwnCloud_Host_is_empty" xml:space="preserve">
+    <value>המארח של ownCloud ריק.</value>
+  </data>
+  <data name="Pastebin_Login_failed" xml:space="preserve">
+    <value>הכניסה אל Pastebin נכשלה.</value>
+  </data>
+  <data name="Plik_Host_is_empty" xml:space="preserve">
+    <value>המארח של Plik ריק.</value>
+  </data>
+  <data name="PrivateBin_Server_requires_authorization" xml:space="preserve">
+    <value>השרת דורש הרשאה.</value>
+  </data>
+  <data name="Pushbullet_Device_key_is_missing" xml:space="preserve">
+    <value>מפתח ההתקן חסר.</value>
+  </data>
+  <data name="Pushbullet_No_device_selected" xml:space="preserve">
+    <value>לא נבחר התקן לדחיפה.</value>
+  </data>
+  <data name="Puush_Authentication_failure" xml:space="preserve">
+    <value>האימות נכשל.</value>
+  </data>
+  <data name="Puush_Checksum_error" xml:space="preserve">
+    <value>שגיאת סכום ביקורת.</value>
+  </data>
+  <data name="Puush_Connection_error" xml:space="preserve">
+    <value>שגיאת חיבור.</value>
+  </data>
+  <data name="Puush_Insufficient_account_storage" xml:space="preserve">
+    <value>לא נשאר מספיק שטח אחסון בחשבון.</value>
+  </data>
+  <data name="ResponseWindow_Headers" xml:space="preserve">
+    <value>כותרות</value>
+  </data>
+  <data name="ResponseWindow_Response_URL" xml:space="preserve">
+    <value>קישור תגובה</value>
+  </data>
+  <data name="ResponseWindow_Response_text" xml:space="preserve">
+    <value>טקסט תגובה</value>
+  </data>
+  <data name="ResponseWindow_Status_code" xml:space="preserve">
+    <value>קוד סטטוס</value>
+  </data>
+  <data name="SFTP_Key_file_not_found" xml:space="preserve">
+    <value>קובץ מפתח לא קיים.</value>
+  </data>
+  <data name="Seafile_API_URL_is_empty" xml:space="preserve">
+    <value>כתובת ה־API של Seafile ריקה.</value>
+  </data>
+  <data name="Seafile_Authentication_token_is_empty" xml:space="preserve">
+    <value>אסימון האימות של Seafile ריק.</value>
+  </data>
+  <data name="SendSpace_Error_details" xml:space="preserve">
+    <value>קוד: {0}, שיטה: {1}
+טקסט: {2}</value>
+  </data>
+  <data name="SendSpace_Session_key_is_missing" xml:space="preserve">
+    <value>מפתח ההפעלה חסר.</value>
+  </data>
+  <data name="SendSpace_Token_is_missing" xml:space="preserve">
+    <value>האסימון חסר.</value>
+  </data>
+  <data name="SendSpace_Upload_information_is_missing" xml:space="preserve">
+    <value>פרטי ההעלאה חסרים.</value>
+  </data>
+  <data name="Streamable_Could_not_create_video" xml:space="preserve">
+    <value>לא ניתן ליצור את הווידאו.</value>
+  </data>
+  <data name="Sul_Generic_error_contact_support" xml:space="preserve">
+    <value>אירעה שגיאה כללית. יש לפנות אל support@s-ul.eu.</value>
+  </data>
+  <data name="UploaderErrors_Login_is_required" xml:space="preserve">
+    <value>נדרשת כניסה.</value>
+  </data>
+  <data name="UploaderErrors_Refresh_access_token_failed" xml:space="preserve">
+    <value>רענון אסימון הגישה נכשל.</value>
+  </data>
+  <data name="UploaderErrors_Service_login_is_required" xml:space="preserve">
+    <value>נדרשת כניסה אל {0}.</value>
+  </data>
+  <data name="UploaderErrors_Upload_failed" xml:space="preserve">
+    <value>ההעלאה נכשלה.</value>
+  </data>
+  <data name="Uploader_Authorization_information_missing" xml:space="preserve">
+    <value>פרטי ההרשאה חסרים. יש לפתוח תחילה את כתובת ההרשאה.</value>
+  </data>
+  <data name="Uploader_Error_message" xml:space="preserve">
+    <value>הודעת שגיאה:</value>
+  </data>
+  <data name="Uploader_Request_URL" xml:space="preserve">
+    <value>כתובת URL של הבקשה:</value>
+  </data>
+  <data name="Uploader_Stack_trace" xml:space="preserve">
+    <value>מעקב מחסנית:</value>
+  </data>
+  <data name="YouTube_Upload_failed" xml:space="preserve">
+    <value>ההעלאה נכשלה: {0}</value>
+  </data>
+  <data name="YouTube_Upload_rejected" xml:space="preserve">
+    <value>ההעלאה נדחתה: {0}</value>
+  </data>
+  <data name="Yourls_Credentials_missing" xml:space="preserve">
+    <value>החתימה או שם המשתמש/הסיסמה חסרים.</value>
+  </data>
+</root>
