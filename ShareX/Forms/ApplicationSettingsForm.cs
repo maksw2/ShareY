@@ -1059,13 +1059,6 @@ namespace ShareX
         {
             Program.Settings.ProxySettings.ProxyMethod = (ProxyMethod)cbProxyMethod.SelectedIndex;
 
-            if (Program.Settings.ProxySettings.ProxyMethod == ProxyMethod.Automatic)
-            {
-                Program.Settings.ProxySettings.IsValidProxy();
-                txtProxyHost.Text = Program.Settings.ProxySettings.Host ?? "";
-                nudProxyPort.SetValue(Program.Settings.ProxySettings.Port);
-            }
-
             UpdateProxyControls();
         }
 
