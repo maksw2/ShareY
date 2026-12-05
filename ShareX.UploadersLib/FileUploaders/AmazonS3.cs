@@ -82,6 +82,11 @@ namespace ShareX.UploadersLib.FileUploaders
         private const string DefaultRegion = "us-east-1";
         private const string SignatureAlgorithm = "AWS4-HMAC-SHA256";
         private const string UnsignedPayload = "UNSIGNED-PAYLOAD";
+        private const long DefaultPartSize = 100L * 1024 * 1024;
+        private const long MinimumPartSize = 5L * 1024 * 1024;
+        private const long MaximumPartSize = 5L * 1024 * 1024 * 1024;
+        private const int MaximumPartCount = 10000;
+
         private sealed class AmazonS3RequestData
         {
             public string Scheme { get; }
@@ -93,6 +98,18 @@ namespace ShareX.UploadersLib.FileUploaders
                 Scheme = scheme;
                 Host = host;
                 CanonicalURI = canonicalURI;
+            }
+        }
+
+        private sealed class AmazonS3MultipartPart
+        {
+            public int PartNumber { get; }
+            public string EntityTag { get; }
+
+            public AmazonS3MultipartPart(int partNumber, string entityTag)
+            {
+                PartNumber = partNumber;
+                EntityTag = entityTag;
             }
         }
 
@@ -142,8 +159,16 @@ namespace ShareX.UploadersLib.FileUploaders
             OnEarlyURLCopyRequested(resultURL);
 
             AmazonS3RequestData requestData = CreateRequestData(uploadPath);
-            UploadResult result = await UploadSingleRequestAsync(stream, contentType, resultURL, requestData,
-                cancellationToken).ConfigureAwait(false);
+            UploadResult result;
+
+            if (Settings.UseMultipartUpload && stream.Length > 0)
+            {
+                result = await UploadMultipartAsync(stream, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
+            }
+            else
+            {
+                result = await UploadSingleRequestAsync(stream, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
+            }
 
             if (result == null)
             {
@@ -162,6 +187,229 @@ namespace ShareX.UploadersLib.FileUploaders
             return LastResponseInfo != null && LastResponseInfo.IsSuccess ? CreateUploadResult(resultURL) : null;
         }
 
+        private async Task<UploadResult> UploadMultipartAsync(Stream stream, string contentType, string resultURL,
+            AmazonS3RequestData requestData, CancellationToken cancellationToken)
+        {
+            long partSize = GetMultipartPartSize(stream.Length);
+
+            if (partSize == 0)
+            {
+                return null;
+            }
+
+            string uploadID = null;
+            bool isCompleted = false;
+
+            try
+            {
+                using (MemoryStream emptyStream = new MemoryStream(Array.Empty<byte>(), false))
+                {
+                    string response = await SendAmazonS3RequestAsync(HttpMethod.POST, requestData, "uploads=", emptyStream, 0, 0,
+                        contentType, CreateObjectHeaders(), cancellationToken).ConfigureAwait(false);
+                    uploadID = GetUploadID(response);
+                }
+
+                if (string.IsNullOrEmpty(uploadID))
+                {
+                    return null;
+                }
+
+                AmazonS3MultipartPart[] parts = await UploadPartsAsync(stream, partSize, contentType, requestData, uploadID,
+                    cancellationToken).ConfigureAwait(false);
+
+                if (parts == null)
+                {
+                    return null;
+                }
+
+                byte[] completePayload = CreateCompleteMultipartUploadPayload(parts);
+
+                using (MemoryStream completeStream = new MemoryStream(completePayload, false))
+                {
+                    string queryString = "uploadId=" + URLHelpers.URLEncode(uploadID);
+                    string response = await SendAmazonS3RequestAsync(HttpMethod.POST, requestData, queryString, completeStream, 0,
+                        completeStream.Length, "application/xml", null, cancellationToken).ConfigureAwait(false);
+
+                    if (response == null || LastResponseInfo == null || !LastResponseInfo.IsSuccess ||
+                        IsAmazonS3ErrorResponse(response))
+                    {
+                        return null;
+                    }
+                }
+
+                isCompleted = true;
+                return CreateUploadResult(resultURL);
+            }
+            finally
+            {
+                if (!isCompleted && !string.IsNullOrEmpty(uploadID))
+                {
+                    await AbortMultipartUploadAsync(requestData, uploadID).ConfigureAwait(false);
+                }
+            }
+        }
+
+        private sealed class AmazonS3MultipartUploadContext
+        {
+            public Stream Stream { get; }
+            public object StreamLock { get; } = new object();
+            public object ProgressLock { get; } = new object();
+            public ProgressManager Progress { get; }
+            public bool ReportProgress { get; }
+            public SemaphoreSlim Throttle { get; }
+            public CancellationTokenSource Cancellation { get; }
+            public AmazonS3MultipartPart[] Parts { get; }
+            public AmazonS3RequestData RequestData { get; }
+            public string UploadID { get; }
+            public string ContentType { get; }
+
+            public AmazonS3MultipartUploadContext(Stream stream, int partCount, bool reportProgress, SemaphoreSlim throttle,
+                CancellationTokenSource cancellation, AmazonS3RequestData requestData, string uploadID, string contentType)
+            {
+                Stream = stream;
+                Progress = new ProgressManager(stream.Length);
+                ReportProgress = reportProgress;
+                Throttle = throttle;
+                Cancellation = cancellation;
+                Parts = new AmazonS3MultipartPart[partCount];
+                RequestData = requestData;
+                UploadID = uploadID;
+                ContentType = contentType;
+            }
+        }
+
+        private async Task<AmazonS3MultipartPart[]> UploadPartsAsync(Stream stream, long partSize, string contentType,
+            AmazonS3RequestData requestData, string uploadID, CancellationToken cancellationToken)
+        {
+            int partCount = (int)((stream.Length + partSize - 1) / partSize);
+            int concurrency = Math.Clamp(Settings.MultipartConcurrency, AmazonS3Settings.MinMultipartConcurrency,
+                AmazonS3Settings.MaxMultipartConcurrency);
+            concurrency = Math.Min(concurrency, partCount);
+
+            bool allowReportProgress = AllowReportProgress;
+            AllowReportProgress = false;
+
+            using CancellationTokenSource partsCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            using SemaphoreSlim throttle = new SemaphoreSlim(concurrency, concurrency);
+            AmazonS3MultipartUploadContext context = new AmazonS3MultipartUploadContext(stream, partCount, allowReportProgress,
+                throttle, partsCancellation, requestData, uploadID, contentType);
+
+            try
+            {
+                Task<bool>[] uploads = new Task<bool>[partCount];
+
+                for (int partIndex = 0; partIndex < partCount; partIndex++)
+                {
+                    long position = partIndex * partSize;
+                    long length = Math.Min(partSize, stream.Length - position);
+                    uploads[partIndex] = UploadPartAsync(context, partIndex, position, length);
+                }
+
+                bool[] results = await Task.WhenAll(uploads).ConfigureAwait(false);
+                return results.All(x => x) ? context.Parts : null;
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                return null;
+            }
+            finally
+            {
+                AllowReportProgress = allowReportProgress;
+            }
+        }
+
+        private async Task<bool> UploadPartAsync(AmazonS3MultipartUploadContext context, int partIndex, long position, long length)
+        {
+            CancellationToken cancellationToken = context.Cancellation.Token;
+            bool succeeded = false;
+
+            await context.Throttle.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+            try
+            {
+                int partNumber = partIndex + 1;
+                string queryString = "partNumber=" + partNumber.ToString(CultureInfo.InvariantCulture) +
+                    "&uploadId=" + URLHelpers.URLEncode(context.UploadID);
+                string hashedPayload;
+
+                using (SharedStreamSegment hashSegment = new SharedStreamSegment(context.Stream, context.StreamLock, position, length))
+                {
+                    hashedPayload = GetPayloadHash(hashSegment, 0, length, cancellationToken);
+                }
+
+                using SharedStreamSegment uploadSegment = new SharedStreamSegment(context.Stream, context.StreamLock, position, length,
+                    bytesRead => ReportMultipartProgress(context, bytesRead));
+                ResponseInfo responseInfo = await SendAmazonS3RequestForResponseAsync(HttpMethod.PUT, context.RequestData, queryString,
+                    uploadSegment, 0, length, context.ContentType, null, hashedPayload, cancellationToken).ConfigureAwait(false);
+
+                if (responseInfo == null || !responseInfo.IsSuccess)
+                {
+                    return false;
+                }
+
+                string entityTag = responseInfo.Headers?["ETag"];
+
+                if (string.IsNullOrWhiteSpace(entityTag))
+                {
+                    return false;
+                }
+
+                context.Parts[partIndex] = new AmazonS3MultipartPart(partNumber, entityTag.Trim());
+                succeeded = true;
+                return true;
+            }
+            finally
+            {
+                if (!succeeded)
+                {
+                    context.Cancellation.Cancel();
+                }
+
+                context.Throttle.Release();
+            }
+        }
+
+        private void ReportMultipartProgress(AmazonS3MultipartUploadContext context, int bytesRead)
+        {
+            if (!context.ReportProgress)
+            {
+                return;
+            }
+
+            bool changed;
+
+            lock (context.ProgressLock)
+            {
+                changed = context.Progress.UpdateProgress(bytesRead);
+            }
+
+            if (changed)
+            {
+                OnProgressChanged(context.Progress);
+            }
+        }
+
+        private async Task AbortMultipartUploadAsync(AmazonS3RequestData requestData, string uploadID)
+        {
+            ResponseInfo responseInfo = LastResponseInfo;
+
+            try
+            {
+                using CancellationTokenSource abortCancellation = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                using MemoryStream emptyStream = new MemoryStream(Array.Empty<byte>(), false);
+                string queryString = "uploadId=" + URLHelpers.URLEncode(uploadID);
+                await SendAmazonS3RequestAsync(HttpMethod.DELETE, requestData, queryString, emptyStream, 0, 0, null, null,
+                    abortCancellation.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            finally
+            {
+                LastResponseInfo = responseInfo;
+            }
+        }
+
         private async Task<string> SendAmazonS3RequestAsync(HttpMethod method, AmazonS3RequestData requestData,
             string canonicalQueryString, Stream stream, long position, long length, string contentType,
             NameValueCollection requestHeaders, CancellationToken cancellationToken)
@@ -172,6 +420,16 @@ namespace ShareX.UploadersLib.FileUploaders
             string url = GetRequestURL(requestData, canonicalQueryString);
             return await SendRequestAsync(method, url, stream, position, length, contentType, null, headers,
                 cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        private Task<ResponseInfo> SendAmazonS3RequestForResponseAsync(HttpMethod method, AmazonS3RequestData requestData,
+            string canonicalQueryString, Stream stream, long position, long length, string contentType,
+            NameValueCollection requestHeaders, string hashedPayload, CancellationToken cancellationToken)
+        {
+            NameValueCollection headers = CreateSignedRequestHeaders(method, requestData, canonicalQueryString, hashedPayload,
+                contentType, requestHeaders);
+            string url = GetRequestURL(requestData, canonicalQueryString);
+            return SendRequestForResponseAsync(method, url, stream, position, length, contentType, headers, cancellationToken);
         }
 
         private NameValueCollection CreateSignedRequestHeaders(HttpMethod method, AmazonS3RequestData requestData,
@@ -309,6 +567,76 @@ namespace ShareX.UploadersLib.FileUploaders
             {
                 stream.Position = originalPosition;
                 ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        private static long GetMultipartPartSize(long streamLength)
+        {
+            if (streamLength <= 0)
+            {
+                return 0;
+            }
+
+            long requiredPartSize = streamLength / MaximumPartCount;
+
+            if (streamLength % MaximumPartCount != 0)
+            {
+                requiredPartSize++;
+            }
+
+            long partSize = Math.Max(DefaultPartSize, Math.Max(MinimumPartSize, requiredPartSize));
+            long remainder = partSize % (1024 * 1024);
+
+            if (remainder != 0)
+            {
+                partSize += 1024 * 1024 - remainder;
+            }
+
+            return partSize <= MaximumPartSize ? partSize : 0;
+        }
+
+        private static string GetUploadID(string response)
+        {
+            if (string.IsNullOrWhiteSpace(response))
+            {
+                return null;
+            }
+
+            try
+            {
+                XDocument document = XDocument.Parse(response);
+                return document.Root?.DescendantsAndSelf().FirstOrDefault(x => x.Name.LocalName == "UploadId")?.Value.Trim();
+            }
+            catch (XmlException)
+            {
+                return null;
+            }
+        }
+
+        private static byte[] CreateCompleteMultipartUploadPayload(IEnumerable<AmazonS3MultipartPart> parts)
+        {
+            XElement document = new XElement("CompleteMultipartUpload",
+                parts.Select(part => new XElement("Part",
+                    new XElement("PartNumber", part.PartNumber),
+                    new XElement("ETag", part.EntityTag))));
+            return Encoding.UTF8.GetBytes(document.ToString(SaveOptions.DisableFormatting));
+        }
+
+        private static bool IsAmazonS3ErrorResponse(string response)
+        {
+            if (string.IsNullOrWhiteSpace(response))
+            {
+                return false;
+            }
+
+            try
+            {
+                XDocument document = XDocument.Parse(response);
+                return document.Root?.DescendantsAndSelf().Any(x => x.Name.LocalName == "Error") == true;
+            }
+            catch (XmlException)
+            {
+                return true;
             }
         }
 
