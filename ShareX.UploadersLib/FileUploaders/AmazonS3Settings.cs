@@ -32,6 +32,9 @@ namespace ShareX.UploadersLib.FileUploaders
         public const int MinMultipartConcurrency = 1;
         public const int MaxMultipartConcurrency = 16;
         public const int DefaultMultipartConcurrency = 4;
+        public const int MinMultipartPartSizeMiB = 5;
+        public const int MaxMultipartPartSizeMiB = 5120;
+        public const int DefaultMultipartPartSizeMiB = 100;
 
         public string AccessKeyID { get; set; }
         [JsonEncrypt]
@@ -48,8 +51,15 @@ namespace ShareX.UploadersLib.FileUploaders
         public bool SignedPayload { get; set; }
         public bool UseMultipartUpload { get; set; }
         public int MultipartConcurrency { get; set; } = DefaultMultipartConcurrency;
+        public bool MultipartAutomaticMode { get; set; } = true;
+        public int MultipartPartSizeMiB { get; set; } = DefaultMultipartPartSizeMiB;
         public bool RemoveExtensionImage { get; set; }
         public bool RemoveExtensionVideo { get; set; }
         public bool RemoveExtensionText { get; set; }
+
+        public static bool IsValidMultipartPartSizeMiB(int partSizeMiB)
+        {
+            return partSizeMiB >= MinMultipartPartSizeMiB && partSizeMiB <= MaxMultipartPartSizeMiB;
+        }
     }
 }

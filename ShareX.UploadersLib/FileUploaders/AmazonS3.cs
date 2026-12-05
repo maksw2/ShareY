@@ -82,9 +82,10 @@ namespace ShareX.UploadersLib.FileUploaders
         private const string DefaultRegion = "us-east-1";
         private const string SignatureAlgorithm = "AWS4-HMAC-SHA256";
         private const string UnsignedPayload = "UNSIGNED-PAYLOAD";
-        private const long DefaultPartSize = 100L * 1024 * 1024;
-        private const long MinimumPartSize = 5L * 1024 * 1024;
-        private const long MaximumPartSize = 5L * 1024 * 1024 * 1024;
+        private const long BytesPerMiB = 1024L * 1024;
+        private const long DefaultPartSize = AmazonS3Settings.DefaultMultipartPartSizeMiB * BytesPerMiB;
+        private const long MinimumPartSize = AmazonS3Settings.MinMultipartPartSizeMiB * BytesPerMiB;
+        private const long MaximumPartSize = AmazonS3Settings.MaxMultipartPartSizeMiB * BytesPerMiB;
         private const int MaximumPartCount = 10000;
 
         private sealed class AmazonS3RequestData
@@ -156,14 +157,23 @@ namespace ShareX.UploadersLib.FileUploaders
             string contentType = MimeTypes.GetMimeTypeFromFileName(fileName);
             string uploadPath = GetUploadPath(fileName);
             string resultURL = GenerateURL(uploadPath);
+            bool useMultipart = Settings.UseMultipartUpload && stream.Length > 0;
+            long partSize = useMultipart ? GetMultipartPartSize(stream.Length) : 0;
+
+            if (useMultipart && partSize == 0)
+            {
+                Errors.Add(Localization.Strings.AmazonS3_Upload_failed);
+                return null;
+            }
+
             OnEarlyURLCopyRequested(resultURL);
 
             AmazonS3RequestData requestData = CreateRequestData(uploadPath);
             UploadResult result;
 
-            if (Settings.UseMultipartUpload && stream.Length > 0)
+            if (useMultipart)
             {
-                result = await UploadMultipartAsync(stream, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
+                result = await UploadMultipartAsync(stream, partSize, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
             }
             else
             {
@@ -187,16 +197,9 @@ namespace ShareX.UploadersLib.FileUploaders
             return LastResponseInfo != null && LastResponseInfo.IsSuccess ? CreateUploadResult(resultURL) : null;
         }
 
-        private async Task<UploadResult> UploadMultipartAsync(Stream stream, string contentType, string resultURL,
+        private async Task<UploadResult> UploadMultipartAsync(Stream stream, long partSize, string contentType, string resultURL,
             AmazonS3RequestData requestData, CancellationToken cancellationToken)
         {
-            long partSize = GetMultipartPartSize(stream.Length);
-
-            if (partSize == 0)
-            {
-                return null;
-            }
-
             string uploadID = null;
             bool isCompleted = false;
 
@@ -570,7 +573,7 @@ namespace ShareX.UploadersLib.FileUploaders
             }
         }
 
-        private static long GetMultipartPartSize(long streamLength)
+        private long GetMultipartPartSize(long streamLength)
         {
             if (streamLength <= 0)
             {
@@ -584,12 +587,19 @@ namespace ShareX.UploadersLib.FileUploaders
                 requiredPartSize++;
             }
 
+            if (!Settings.MultipartAutomaticMode)
+            {
+                int partSizeMiB = Settings.MultipartPartSizeMiB;
+                long manualPartSize = partSizeMiB * BytesPerMiB;
+                return AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB) && manualPartSize >= requiredPartSize ? manualPartSize : 0;
+            }
+
             long partSize = Math.Max(DefaultPartSize, Math.Max(MinimumPartSize, requiredPartSize));
-            long remainder = partSize % (1024 * 1024);
+            long remainder = partSize % BytesPerMiB;
 
             if (remainder != 0)
             {
-                partSize += 1024 * 1024 - remainder;
+                partSize += BytesPerMiB - remainder;
             }
 
             return partSize <= MaximumPartSize ? partSize : 0;

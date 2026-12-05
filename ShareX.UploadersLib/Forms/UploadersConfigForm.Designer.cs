@@ -216,6 +216,13 @@ namespace ShareX.UploadersLib
             oauth2Box = new OAuthControl();
             tpAmazonS3 = new System.Windows.Forms.TabPage();
             gbAmazonS3Advanced = new System.Windows.Forms.GroupBox();
+            tlpAmazonS3Multipart = new System.Windows.Forms.TableLayoutPanel();
+            cbAmazonS3Multipart = new System.Windows.Forms.CheckBox();
+            cbAmazonS3MultipartAutomatic = new System.Windows.Forms.CheckBox();
+            lblAmazonS3MultipartConcurrency = new System.Windows.Forms.Label();
+            nudAmazonS3MultipartConcurrency = new System.Windows.Forms.NumericUpDown();
+            lblAmazonS3MultipartPartSize = new System.Windows.Forms.Label();
+            txtAmazonS3MultipartPartSize = new System.Windows.Forms.TextBox();
             cbAmazonS3SignedPayload = new System.Windows.Forms.CheckBox();
             lblAmazonS3StripExtension = new System.Windows.Forms.Label();
             cbAmazonS3StripExtensionText = new System.Windows.Forms.CheckBox();
@@ -600,6 +607,8 @@ namespace ShareX.UploadersLib
             tpBox.SuspendLayout();
             tpAmazonS3.SuspendLayout();
             gbAmazonS3Advanced.SuspendLayout();
+            tlpAmazonS3Multipart.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAmazonS3MultipartConcurrency).BeginInit();
             tpGoogleCloudStorage.SuspendLayout();
             gbGoogleCloudStorageAdvanced.SuspendLayout();
             tpAzureStorage.SuspendLayout();
@@ -1830,6 +1839,7 @@ namespace ShareX.UploadersLib
             // tpAmazonS3
             // 
             tpAmazonS3.BackColor = System.Drawing.SystemColors.Window;
+            tpAmazonS3.AutoScroll = true;
             tpAmazonS3.Controls.Add(gbAmazonS3Advanced);
             tpAmazonS3.Controls.Add(lblAmazonS3Endpoint);
             tpAmazonS3.Controls.Add(txtAmazonS3Endpoint);
@@ -1867,8 +1877,88 @@ namespace ShareX.UploadersLib
             gbAmazonS3Advanced.Controls.Add(btnAmazonS3StorageClassHelp);
             gbAmazonS3Advanced.Controls.Add(lblAmazonS3StorageClass);
             resources.ApplyResources(gbAmazonS3Advanced, "gbAmazonS3Advanced");
+            gbAmazonS3Advanced.AutoSize = true;
+            gbAmazonS3Advanced.Controls.Add(tlpAmazonS3Multipart);
             gbAmazonS3Advanced.Name = "gbAmazonS3Advanced";
             gbAmazonS3Advanced.TabStop = false;
+            //
+            // tlpAmazonS3Multipart
+            //
+            tlpAmazonS3Multipart.AutoSize = true;
+            tlpAmazonS3Multipart.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            tlpAmazonS3Multipart.ColumnCount = 2;
+            tlpAmazonS3Multipart.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            tlpAmazonS3Multipart.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            tlpAmazonS3Multipart.Controls.Add(cbAmazonS3Multipart, 0, 0);
+            tlpAmazonS3Multipart.Controls.Add(cbAmazonS3MultipartAutomatic, 1, 0);
+            tlpAmazonS3Multipart.Controls.Add(lblAmazonS3MultipartConcurrency, 0, 1);
+            tlpAmazonS3Multipart.Controls.Add(nudAmazonS3MultipartConcurrency, 1, 1);
+            tlpAmazonS3Multipart.Controls.Add(lblAmazonS3MultipartPartSize, 0, 2);
+            tlpAmazonS3Multipart.Controls.Add(txtAmazonS3MultipartPartSize, 1, 2);
+            tlpAmazonS3Multipart.Location = new System.Drawing.Point(13, 144);
+            tlpAmazonS3Multipart.Name = "tlpAmazonS3Multipart";
+            tlpAmazonS3Multipart.RowCount = 3;
+            tlpAmazonS3Multipart.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            tlpAmazonS3Multipart.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            tlpAmazonS3Multipart.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            tlpAmazonS3Multipart.TabIndex = 10;
+            //
+            // cbAmazonS3Multipart
+            //
+            resources.ApplyResources(cbAmazonS3Multipart, "cbAmazonS3Multipart");
+            cbAmazonS3Multipart.AutoSize = true;
+            cbAmazonS3Multipart.Name = "cbAmazonS3Multipart";
+            cbAmazonS3Multipart.TabIndex = 0;
+            cbAmazonS3Multipart.UseVisualStyleBackColor = true;
+            cbAmazonS3Multipart.CheckedChanged += cbAmazonS3Multipart_CheckedChanged;
+            //
+            // cbAmazonS3MultipartAutomatic
+            //
+            resources.ApplyResources(cbAmazonS3MultipartAutomatic, "cbAmazonS3MultipartAutomatic");
+            cbAmazonS3MultipartAutomatic.AutoSize = true;
+            cbAmazonS3MultipartAutomatic.Checked = true;
+            cbAmazonS3MultipartAutomatic.Enabled = false;
+            cbAmazonS3MultipartAutomatic.Name = "cbAmazonS3MultipartAutomatic";
+            cbAmazonS3MultipartAutomatic.TabIndex = 1;
+            cbAmazonS3MultipartAutomatic.UseVisualStyleBackColor = true;
+            cbAmazonS3MultipartAutomatic.CheckedChanged += cbAmazonS3MultipartAutomatic_CheckedChanged;
+            //
+            // lblAmazonS3MultipartConcurrency
+            //
+            resources.ApplyResources(lblAmazonS3MultipartConcurrency, "lblAmazonS3MultipartConcurrency");
+            lblAmazonS3MultipartConcurrency.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            lblAmazonS3MultipartConcurrency.AutoSize = true;
+            lblAmazonS3MultipartConcurrency.Name = "lblAmazonS3MultipartConcurrency";
+            lblAmazonS3MultipartConcurrency.TabIndex = 2;
+            //
+            // nudAmazonS3MultipartConcurrency
+            //
+            nudAmazonS3MultipartConcurrency.Enabled = false;
+            nudAmazonS3MultipartConcurrency.Maximum = FileUploaders.AmazonS3Settings.MaxMultipartConcurrency;
+            nudAmazonS3MultipartConcurrency.Minimum = FileUploaders.AmazonS3Settings.MinMultipartConcurrency;
+            nudAmazonS3MultipartConcurrency.Name = "nudAmazonS3MultipartConcurrency";
+            nudAmazonS3MultipartConcurrency.Size = new System.Drawing.Size(84, 23);
+            nudAmazonS3MultipartConcurrency.TabIndex = 3;
+            nudAmazonS3MultipartConcurrency.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            nudAmazonS3MultipartConcurrency.Value = FileUploaders.AmazonS3Settings.DefaultMultipartConcurrency;
+            nudAmazonS3MultipartConcurrency.ValueChanged += nudAmazonS3MultipartConcurrency_ValueChanged;
+            //
+            // lblAmazonS3MultipartPartSize
+            //
+            resources.ApplyResources(lblAmazonS3MultipartPartSize, "lblAmazonS3MultipartPartSize");
+            lblAmazonS3MultipartPartSize.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            lblAmazonS3MultipartPartSize.AutoSize = true;
+            lblAmazonS3MultipartPartSize.Name = "lblAmazonS3MultipartPartSize";
+            lblAmazonS3MultipartPartSize.TabIndex = 4;
+            //
+            // txtAmazonS3MultipartPartSize
+            //
+            txtAmazonS3MultipartPartSize.Enabled = false;
+            txtAmazonS3MultipartPartSize.Name = "txtAmazonS3MultipartPartSize";
+            txtAmazonS3MultipartPartSize.Size = new System.Drawing.Size(84, 23);
+            txtAmazonS3MultipartPartSize.TabIndex = 5;
+            txtAmazonS3MultipartPartSize.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            txtAmazonS3MultipartPartSize.Validated += txtAmazonS3MultipartPartSize_Validated;
             // 
             // cbAmazonS3SignedPayload
             // 
@@ -4444,10 +4534,13 @@ namespace ShareX.UploadersLib
             tpPuush.PerformLayout();
             tpBox.ResumeLayout(false);
             tpBox.PerformLayout();
-            tpAmazonS3.ResumeLayout(false);
-            tpAmazonS3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudAmazonS3MultipartConcurrency).EndInit();
+            tlpAmazonS3Multipart.ResumeLayout(false);
+            tlpAmazonS3Multipart.PerformLayout();
             gbAmazonS3Advanced.ResumeLayout(false);
             gbAmazonS3Advanced.PerformLayout();
+            tpAmazonS3.ResumeLayout(false);
+            tpAmazonS3.PerformLayout();
             tpGoogleCloudStorage.ResumeLayout(false);
             tpGoogleCloudStorage.PerformLayout();
             gbGoogleCloudStorageAdvanced.ResumeLayout(false);
@@ -4963,6 +5056,13 @@ namespace ShareX.UploadersLib
         private System.Windows.Forms.Label lblLithiioEmail;
         private System.Windows.Forms.CheckBox cbAmazonS3PublicACL;
         private System.Windows.Forms.GroupBox gbAmazonS3Advanced;
+        private System.Windows.Forms.TableLayoutPanel tlpAmazonS3Multipart;
+        private System.Windows.Forms.CheckBox cbAmazonS3Multipart;
+        private System.Windows.Forms.CheckBox cbAmazonS3MultipartAutomatic;
+        private System.Windows.Forms.Label lblAmazonS3MultipartConcurrency;
+        private System.Windows.Forms.NumericUpDown nudAmazonS3MultipartConcurrency;
+        private System.Windows.Forms.Label lblAmazonS3MultipartPartSize;
+        private System.Windows.Forms.TextBox txtAmazonS3MultipartPartSize;
         private System.Windows.Forms.Label lblAmazonS3StripExtension;
         private System.Windows.Forms.CheckBox cbAmazonS3StripExtensionText;
         private System.Windows.Forms.CheckBox cbAmazonS3StripExtensionVideo;

@@ -4527,6 +4527,18 @@ For example, if your bucket is called "bucket.example.com" then URL will be "htt
   <data name="&gt;&gt;gbAmazonS3Advanced.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
+  <data name="cbAmazonS3Multipart.Text" xml:space="preserve">
+    <value>Use multipart uploads</value>
+  </data>
+  <data name="cbAmazonS3MultipartAutomatic.Text" xml:space="preserve">
+    <value>Automatic mode</value>
+  </data>
+  <data name="lblAmazonS3MultipartConcurrency.Text" xml:space="preserve">
+    <value>Concurrent uploads</value>
+  </data>
+  <data name="lblAmazonS3MultipartPartSize.Text" xml:space="preserve">
+    <value>Part size (MiB)</value>
+  </data>
   <data name="lblAmazonS3Endpoint.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>

@@ -110,6 +110,9 @@ namespace ShareX.UploadersLib
             cbFTPSEncryption.Items.AddRange(Enum.GetNames(typeof(FTPSEncryption)));
             eiFTP.ObjectType = typeof(FTPAccount);
 
+            txtAmazonS3MultipartPartSize.HandleCreated += (sender, e) => txtAmazonS3MultipartPartSize.SetWatermark(
+                $"{AmazonS3Settings.MinMultipartPartSizeMiB}–{AmazonS3Settings.MaxMultipartPartSizeMiB}", true);
+
             // Backblaze B2
             txtB2Bucket.HandleCreated += (sender, e) => txtB2Bucket.SetWatermark(Resources.txtB2BucketWatermark, true);
         }
@@ -529,6 +532,11 @@ namespace ShareX.UploadersLib
             cbAmazonS3StorageClass.SelectedIndex = (int)Config.AmazonS3Settings.StorageClass;
             cbAmazonS3PublicACL.Checked = Config.AmazonS3Settings.SetPublicACL;
             cbAmazonS3SignedPayload.Checked = Config.AmazonS3Settings.SignedPayload;
+            cbAmazonS3Multipart.Checked = Config.AmazonS3Settings.UseMultipartUpload;
+            cbAmazonS3MultipartAutomatic.Checked = Config.AmazonS3Settings.MultipartAutomaticMode;
+            nudAmazonS3MultipartConcurrency.SetValue(Config.AmazonS3Settings.MultipartConcurrency);
+            txtAmazonS3MultipartPartSize.Text = Config.AmazonS3Settings.MultipartPartSizeMiB.ToString();
+            UpdateAmazonS3MultipartControls();
             cbAmazonS3StripExtensionImage.Checked = Config.AmazonS3Settings.RemoveExtensionImage;
             cbAmazonS3StripExtensionVideo.Checked = Config.AmazonS3Settings.RemoveExtensionVideo;
             cbAmazonS3StripExtensionText.Checked = Config.AmazonS3Settings.RemoveExtensionText;
@@ -1984,6 +1992,43 @@ However, there is a workaround. You can navigate to the Google Drive website in 
         private void cbAmazonS3SignedPayload_CheckedChanged(object sender, EventArgs e)
         {
             Config.AmazonS3Settings.SignedPayload = cbAmazonS3SignedPayload.Checked;
+        }
+
+        private void UpdateAmazonS3MultipartControls()
+        {
+            bool multipartEnabled = cbAmazonS3Multipart.Checked;
+            cbAmazonS3MultipartAutomatic.Enabled = multipartEnabled;
+            lblAmazonS3MultipartConcurrency.Enabled = nudAmazonS3MultipartConcurrency.Enabled = multipartEnabled;
+            lblAmazonS3MultipartPartSize.Enabled = txtAmazonS3MultipartPartSize.Enabled =
+                multipartEnabled && !cbAmazonS3MultipartAutomatic.Checked;
+        }
+
+        private void cbAmazonS3Multipart_CheckedChanged(object sender, EventArgs e)
+        {
+            Config.AmazonS3Settings.UseMultipartUpload = cbAmazonS3Multipart.Checked;
+            UpdateAmazonS3MultipartControls();
+        }
+
+        private void cbAmazonS3MultipartAutomatic_CheckedChanged(object sender, EventArgs e)
+        {
+            Config.AmazonS3Settings.MultipartAutomaticMode = cbAmazonS3MultipartAutomatic.Checked;
+            UpdateAmazonS3MultipartControls();
+        }
+
+        private void nudAmazonS3MultipartConcurrency_ValueChanged(object sender, EventArgs e)
+        {
+            Config.AmazonS3Settings.MultipartConcurrency = (int)nudAmazonS3MultipartConcurrency.Value;
+        }
+
+        private void txtAmazonS3MultipartPartSize_Validated(object sender, EventArgs e)
+        {
+            if (int.TryParse(txtAmazonS3MultipartPartSize.Text, out int partSizeMiB) &&
+                AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB))
+            {
+                Config.AmazonS3Settings.MultipartPartSizeMiB = partSizeMiB;
+            }
+
+            txtAmazonS3MultipartPartSize.Text = Config.AmazonS3Settings.MultipartPartSizeMiB.ToString();
         }
 
         private void cbAmazonS3StripExtensionImage_CheckedChanged(object sender, EventArgs e)
