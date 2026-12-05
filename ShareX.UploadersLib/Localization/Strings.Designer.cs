@@ -29,6 +29,12 @@ namespace ShareX.UploadersLib.Localization
             set => resourceCulture = value;
         }
 
+        public static string AmazonS3_Multipart_object_too_large => ResourceManager.GetString("AmazonS3_Multipart_object_too_large", resourceCulture) ?? string.Empty;
+
+        public static string AmazonS3_Multipart_part_count_limit => ResourceManager.GetString("AmazonS3_Multipart_part_count_limit", resourceCulture) ?? string.Empty;
+
+        public static string AmazonS3_Multipart_part_size_out_of_range => ResourceManager.GetString("AmazonS3_Multipart_part_size_out_of_range", resourceCulture) ?? string.Empty;
+
         public static string AmazonS3_Upload_failed => ResourceManager.GetString("AmazonS3_Upload_failed", resourceCulture) ?? string.Empty;
 
         public static string AzureStorage_Access_key_must_not_be_empty => ResourceManager.GetString("AzureStorage_Access_key_must_not_be_empty", resourceCulture) ?? string.Empty;

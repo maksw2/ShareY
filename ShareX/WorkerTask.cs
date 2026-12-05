@@ -26,6 +26,7 @@
 using ShareX.HelpersLib;
 using ShareX.Properties;
 using ShareX.UploadersLib;
+using ShareX.UploadersLib.FileUploaders;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -35,6 +36,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ShareX
@@ -64,6 +66,9 @@ namespace ShareX
         private ThreadWorker threadWorker;
         private GenericUploader uploader;
         private TaskReferenceHelper taskReferenceHelper;
+        private int? amazonS3PartSizeOverrideMiB;
+        private bool amazonS3ValidationFailed;
+        private TaskCompletionSource<bool> amazonS3SettingsClosed;
 
         #region Constructors
 
@@ -269,6 +274,7 @@ namespace ShareX
         public void Stop()
         {
             StopRequested = true;
+            Volatile.Read(ref amazonS3SettingsClosed)?.TrySetResult(false);
 
             switch (Status)
             {
@@ -409,16 +415,13 @@ namespace ShareX
 
                     bool isError = DoUpload(Data, Info.FileName);
 
-                    if (isError && Program.Settings.MaxUploadFailRetry > 0)
+                    for (int retry = 1; !StopRequested && isError && !amazonS3ValidationFailed && retry <= Program.Settings.MaxUploadFailRetry; retry++)
                     {
-                        for (int retry = 1; !StopRequested && isError && retry <= Program.Settings.MaxUploadFailRetry; retry++)
-                        {
-                            DebugHelper.WriteLine("Upload failed. Retrying upload.");
-                            isError = DoUpload(Data, Info.FileName, retry);
-                        }
+                        DebugHelper.WriteLine("Upload failed. Retrying upload.");
+                        isError = DoUpload(Data, Info.FileName, retry);
                     }
 
-                    if (!isError)
+                    if (!isError && !StopRequested)
                     {
                         OnUploadCompleted();
                     }
@@ -909,6 +912,16 @@ namespace ShareX
 
             uploader = service.CreateUploader(Program.UploadersConfig, taskReferenceHelper);
 
+            if (uploader is AmazonS3)
+            {
+                UploadResult preflightError = PrepareAmazonS3Upload(service, stream.Length);
+
+                if (preflightError != null || StopRequested)
+                {
+                    return preflightError;
+                }
+            }
+
             if (uploader != null)
             {
                 uploader.Errors.DefaultTitle = service.ServiceName + " " + "error";
@@ -941,6 +954,131 @@ namespace ShareX
             }
 
             return null;
+        }
+
+        private UploadResult PrepareAmazonS3Upload(IGenericUploaderService service, long streamLength)
+        {
+            while (!StopRequested)
+            {
+                AmazonS3 amazonS3 = (AmazonS3)uploader;
+                amazonS3.MultipartPartSizeOverrideMiB = amazonS3PartSizeOverrideMiB;
+                AmazonS3.MultipartUploadValidation validation = amazonS3.ValidateMultipartUpload(streamLength);
+
+                if (validation.ErrorMessage == null)
+                {
+                    return null;
+                }
+
+                if (validation.SuggestedPartSizeMiB == 0 || Info.TaskSettings.SuppressMultipartSizePrompt ||
+                    !Environment.UserInteractive || Program.MainForm == null || !Program.MainForm.IsHandleCreated)
+                {
+                    amazonS3ValidationFailed = true;
+                    UploadResult result = new UploadResult();
+                    result.Errors.Add(validation.ErrorMessage);
+                    return result;
+                }
+
+                DialogResult action = ShowAmazonS3SizeLimitDialog(validation);
+
+                if (StopRequested || action == DialogResult.Cancel)
+                {
+                    Stop();
+                    break;
+                }
+
+                if (action == DialogResult.OK)
+                {
+                    amazonS3PartSizeOverrideMiB = validation.SuggestedPartSizeMiB;
+                    continue;
+                }
+
+                if (!WaitForAmazonS3Settings(service))
+                {
+                    Stop();
+                    break;
+                }
+
+                if (StopRequested)
+                {
+                    break;
+                }
+
+                if (!service.CheckConfig(Program.UploadersConfig))
+                {
+                    return GetInvalidConfigResult(service);
+                }
+
+                amazonS3PartSizeOverrideMiB = null;
+                uploader = service.CreateUploader(Program.UploadersConfig, taskReferenceHelper);
+            }
+
+            return null;
+        }
+
+        private static DialogResult ShowAmazonS3SizeLimitDialog(AmazonS3.MultipartUploadValidation validation)
+        {
+            TaskDialogButton useSize = new TaskDialogButton(string.Format(Resources.AmazonS3MultipartUseSizeThisTime,
+                validation.SuggestedPartSizeMiB));
+            TaskDialogButton openSettings = new TaskDialogButton(Resources.AmazonS3MultipartOpenSettings);
+            TaskDialogButton cancelUpload = new TaskDialogButton(Resources.AmazonS3MultipartCancelUpload);
+
+            TaskDialogPage page = new TaskDialogPage
+            {
+                Caption = Resources.AmazonS3MultipartSizeLimit,
+                Text = validation.ErrorMessage,
+                AllowCancel = true,
+                Buttons = { useSize, openSettings, cancelUpload },
+                DefaultButton = useSize
+            };
+
+            TaskDialogButton action = TaskDialog.ShowDialog(page, TaskDialogStartupLocation.CenterScreen);
+
+            if (action == useSize)
+            {
+                return DialogResult.OK;
+            }
+
+            return action == openSettings ? DialogResult.Retry : DialogResult.Cancel;
+        }
+
+        private bool WaitForAmazonS3Settings(IUploaderService service)
+        {
+            TaskCompletionSource<bool> completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Volatile.Write(ref amazonS3SettingsClosed, completion);
+
+            UploadersConfigForm form = null;
+            FormClosedEventHandler formClosed = (sender, e) => completion.TrySetResult(true);
+
+            try
+            {
+                Program.MainForm.InvokeSafe(() =>
+                {
+                    if (!StopRequested)
+                    {
+                        form = TaskHelpers.OpenUploadersConfigWindow(service);
+
+                        if (form.IsDisposed)
+                        {
+                            completion.TrySetResult(true);
+                        }
+                        else
+                        {
+                            form.FormClosed += formClosed;
+                        }
+                    }
+                });
+
+                return form != null && completion.Task.GetAwaiter().GetResult();
+            }
+            finally
+            {
+                Volatile.Write(ref amazonS3SettingsClosed, null);
+
+                if (form != null)
+                {
+                    Program.MainForm.InvokeSafe(() => form.FormClosed -= formClosed);
+                }
+            }
         }
 
         private bool CheckUploadFilters(Stream stream, string fileName)

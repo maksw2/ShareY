@@ -1163,4 +1163,16 @@ Please select a different hotkey or quit the conflicting application and reopen 
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Don't remind me again</value>
   </data>
+  <data name="AmazonS3MultipartCancelUpload" xml:space="preserve">
+    <value>Cancel upload</value>
+  </data>
+  <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
+    <value>Multipart upload size limit</value>
+  </data>
+  <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
+    <value>Use {0:N0} MiB this time</value>
+  </data>
 </root>

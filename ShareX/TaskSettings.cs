@@ -47,6 +47,9 @@ namespace ShareX
         public TaskSettings TaskSettingsReference { get; private set; }
 
         [JsonIgnore]
+        internal bool SuppressMultipartSizePrompt { get; set; }
+
+        [JsonIgnore]
         public bool IsSafeTaskSettings => TaskSettingsReference != null;
 
         public string Description = "";
@@ -183,6 +186,7 @@ namespace ShareX
             }
 
             safeTaskSettings.TaskSettingsReference = taskSettings;
+            safeTaskSettings.SuppressMultipartSizePrompt = taskSettings.SuppressMultipartSizePrompt;
             return safeTaskSettings;
         }
 

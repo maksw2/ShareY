@@ -48,6 +48,14 @@ namespace ShareX
             if (commands != null && commands.Count > 0)
             {
                 TaskSettings taskSettings = FindCLITask(commands);
+                bool suppressMultipartSizePrompt = commands.Any(command => command.IsCommand &&
+                    (command.CheckCommand("silent") || command.CheckCommand("s")));
+
+                if (suppressMultipartSizePrompt)
+                {
+                    taskSettings ??= TaskSettings.GetDefaultTaskSettings();
+                    taskSettings.SuppressMultipartSizePrompt = true;
+                }
 
                 foreach (CLICommand command in commands)
                 {
@@ -55,7 +63,9 @@ namespace ShareX
 
                     if (command.IsCommand)
                     {
-                        if (CheckCustomUploader(command) || CheckImageEffect(command) || await CheckCLIHotkey(command) || await CheckCLIWorkflow(command))
+                        if (CheckCustomUploader(command) || CheckImageEffect(command) ||
+                            await CheckCLIHotkey(command, suppressMultipartSizePrompt) ||
+                            await CheckCLIWorkflow(command, suppressMultipartSizePrompt))
                         {
                         }
 
@@ -125,7 +135,7 @@ namespace ShareX
             return false;
         }
 
-        private async Task<bool> CheckCLIHotkey(CLICommand command)
+        private async Task<bool> CheckCLIHotkey(CLICommand command, bool suppressMultipartSizePrompt)
         {
             foreach (HotkeyType job in Helpers.GetEnums<HotkeyType>())
             {
@@ -144,7 +154,7 @@ namespace ShareX
                         return true;
                     }
 
-                    await TaskHelpers.ExecuteJob(job, filePath);
+                    await TaskHelpers.ExecuteJob(Program.DefaultTaskSettings, job, filePath, suppressMultipartSizePrompt);
 
                     return true;
                 }
@@ -170,7 +180,7 @@ namespace ShareX
             return null;
         }
 
-        private async Task<bool> CheckCLIWorkflow(CLICommand command)
+        private async Task<bool> CheckCLIWorkflow(CLICommand command, bool suppressMultipartSizePrompt)
         {
             if (Program.HotkeysConfig != null && command.CheckCommand("workflow") && !string.IsNullOrEmpty(command.Parameter))
             {
@@ -180,7 +190,8 @@ namespace ShareX
                     {
                         if (command.Parameter == hotkeySetting.TaskSettings.ToString())
                         {
-                            await TaskHelpers.ExecuteJob(hotkeySetting.TaskSettings);
+                            await TaskHelpers.ExecuteJob(hotkeySetting.TaskSettings, hotkeySetting.TaskSettings.Job,
+                                suppressMultipartSizePrompt: suppressMultipartSizePrompt);
 
                             return true;
                         }

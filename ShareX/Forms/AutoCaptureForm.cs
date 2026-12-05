@@ -117,6 +117,7 @@ namespace ShareX
                     TaskSettings.GeneralSettings.PlaySoundAfterAction = false;
                     TaskSettings.GeneralSettings.ShowToastNotificationAfterTaskCompleted = false;
 
+                    TaskSettings.SuppressMultipartSizePrompt = true;
                     UploadManager.RunImageTask(bmp, TaskSettings, true, true);
                 }
             }

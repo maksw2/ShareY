@@ -3234,6 +3234,14 @@ namespace ShareX.Properties {
             }
         }
         
+        internal static string AmazonS3MultipartCancelUpload => ResourceManager.GetString("AmazonS3MultipartCancelUpload", resourceCulture);
+
+        internal static string AmazonS3MultipartOpenSettings => ResourceManager.GetString("AmazonS3MultipartOpenSettings", resourceCulture);
+
+        internal static string AmazonS3MultipartSizeLimit => ResourceManager.GetString("AmazonS3MultipartSizeLimit", resourceCulture);
+
+        internal static string AmazonS3MultipartUseSizeThisTime => ResourceManager.GetString("AmazonS3MultipartUseSizeThisTime", resourceCulture);
+
         /// <summary>
         ///   Looks up a localized string similar to {0} configuration is invalid or missing. Please check &quot;Destination settings&quot; window to configure it..
         /// </summary>

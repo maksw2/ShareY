@@ -63,13 +63,14 @@ namespace ShareX
             await ExecuteJob(taskSettings, taskSettings.Job);
         }
 
-        public static async Task ExecuteJob(TaskSettings taskSettings, HotkeyType job, string filePath = null)
+        public static async Task ExecuteJob(TaskSettings taskSettings, HotkeyType job, string filePath = null, bool suppressMultipartSizePrompt = false)
         {
             if (job == HotkeyType.None) return;
 
             DebugHelper.WriteLine("Executing: " + job.GetLocalizedDescription());
 
             TaskSettings safeTaskSettings = TaskSettings.GetSafeTaskSettings(taskSettings);
+            safeTaskSettings.SuppressMultipartSizePrompt |= suppressMultipartSizePrompt;
 
             switch (job)
             {
@@ -1919,7 +1920,7 @@ namespace ShareX
             }
         }
 
-        public static void OpenUploadersConfigWindow(IUploaderService uploaderService = null)
+        public static UploadersConfigForm OpenUploadersConfigWindow(IUploaderService uploaderService = null)
         {
             SettingManager.WaitUploadersConfig();
 
@@ -1947,6 +1948,8 @@ namespace ShareX
 
                 form.ForceActivate();
             }
+
+            return form;
         }
 
         public static void OpenCustomUploaderSettingsWindow()

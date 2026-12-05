@@ -79,10 +79,13 @@ namespace ShareX.UploadersLib.FileUploaders
 
     public sealed class AmazonS3 : FileUploader
     {
+        public readonly record struct MultipartUploadValidation(long PartSize, string ErrorMessage = null, int SuggestedPartSizeMiB = 0);
+
         private const string DefaultRegion = "us-east-1";
         private const string SignatureAlgorithm = "AWS4-HMAC-SHA256";
         private const string UnsignedPayload = "UNSIGNED-PAYLOAD";
         private const long BytesPerMiB = 1024L * 1024;
+        private const long BytesPerGiB = BytesPerMiB * 1024;
         private const long DefaultPartSize = AmazonS3Settings.DefaultMultipartPartSizeMiB * BytesPerMiB;
         private const long MinimumPartSize = AmazonS3Settings.MinMultipartPartSizeMiB * BytesPerMiB;
         private const long MaximumPartSize = AmazonS3Settings.MaxMultipartPartSizeMiB * BytesPerMiB;
@@ -147,6 +150,8 @@ namespace ShareX.UploadersLib.FileUploaders
 
         private AmazonS3Settings Settings { get; set; }
 
+        public int? MultipartPartSizeOverrideMiB { get; set; }
+
         public AmazonS3(AmazonS3Settings settings)
         {
             Settings = settings;
@@ -157,12 +162,11 @@ namespace ShareX.UploadersLib.FileUploaders
             string contentType = MimeTypes.GetMimeTypeFromFileName(fileName);
             string uploadPath = GetUploadPath(fileName);
             string resultURL = GenerateURL(uploadPath);
-            bool useMultipart = Settings.UseMultipartUpload && stream.Length > 0;
-            long partSize = useMultipart ? GetMultipartPartSize(stream.Length) : 0;
+            MultipartUploadValidation validation = ValidateMultipartUpload(stream.Length);
 
-            if (useMultipart && partSize == 0)
+            if (validation.ErrorMessage != null)
             {
-                Errors.Add(Localization.Strings.AmazonS3_Upload_failed);
+                Errors.Add(validation.ErrorMessage);
                 return null;
             }
 
@@ -171,9 +175,9 @@ namespace ShareX.UploadersLib.FileUploaders
             AmazonS3RequestData requestData = CreateRequestData(uploadPath);
             UploadResult result;
 
-            if (useMultipart)
+            if (validation.PartSize > 0)
             {
-                result = await UploadMultipartAsync(stream, partSize, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
+                result = await UploadMultipartAsync(stream, validation.PartSize, contentType, resultURL, requestData, cancellationToken).ConfigureAwait(false);
             }
             else
             {
@@ -573,36 +577,56 @@ namespace ShareX.UploadersLib.FileUploaders
             }
         }
 
-        private long GetMultipartPartSize(long streamLength)
+        public MultipartUploadValidation ValidateMultipartUpload(long streamLength)
         {
-            if (streamLength <= 0)
+            if (!Settings.UseMultipartUpload || streamLength <= 0)
             {
-                return 0;
+                return default;
             }
 
-            long requiredPartSize = streamLength / MaximumPartCount;
+            long requiredPartSize = (streamLength - 1) / MaximumPartCount + 1;
 
-            if (streamLength % MaximumPartCount != 0)
+            if (requiredPartSize > MaximumPartSize)
             {
-                requiredPartSize++;
+                string message = string.Format(Localization.Strings.AmazonS3_Multipart_object_too_large,
+                    (double)streamLength / BytesPerGiB, (double)(MaximumPartSize * MaximumPartCount) / BytesPerGiB);
+                return new MultipartUploadValidation(0, message);
             }
 
-            if (!Settings.MultipartAutomaticMode)
+            if (Settings.MultipartAutomaticMode)
             {
-                int partSizeMiB = Settings.MultipartPartSizeMiB;
-                long manualPartSize = partSizeMiB * BytesPerMiB;
-                return AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB) && manualPartSize >= requiredPartSize ? manualPartSize : 0;
+                long partSize = Math.Max(DefaultPartSize, Math.Max(MinimumPartSize, requiredPartSize));
+                long remainder = partSize % BytesPerMiB;
+
+                if (remainder != 0)
+                {
+                    partSize += BytesPerMiB - remainder;
+                }
+
+                return new MultipartUploadValidation(partSize);
             }
 
-            long partSize = Math.Max(DefaultPartSize, Math.Max(MinimumPartSize, requiredPartSize));
-            long remainder = partSize % BytesPerMiB;
+            int partSizeMiB = MultipartPartSizeOverrideMiB ?? Settings.MultipartPartSizeMiB;
 
-            if (remainder != 0)
+            if (!AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB))
             {
-                partSize += BytesPerMiB - remainder;
+                string message = string.Format(Localization.Strings.AmazonS3_Multipart_part_size_out_of_range,
+                    AmazonS3Settings.MinMultipartPartSizeMiB, AmazonS3Settings.MaxMultipartPartSizeMiB);
+                return new MultipartUploadValidation(0, message);
             }
 
-            return partSize <= MaximumPartSize ? partSize : 0;
+            long manualPartSize = partSizeMiB * BytesPerMiB;
+
+            if (manualPartSize >= requiredPartSize)
+            {
+                return new MultipartUploadValidation(manualPartSize);
+            }
+
+            long partCount = (streamLength - 1) / manualPartSize + 1;
+            int suggestedPartSizeMiB = (int)((requiredPartSize - 1) / BytesPerMiB + 1);
+            string errorMessage = string.Format(Localization.Strings.AmazonS3_Multipart_part_count_limit,
+                partSizeMiB, partCount, (double)streamLength / BytesPerGiB, MaximumPartCount, suggestedPartSizeMiB);
+            return new MultipartUploadValidation(0, errorMessage, suggestedPartSizeMiB);
         }
 
         private static string GetUploadID(string response)

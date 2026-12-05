@@ -84,6 +84,7 @@ namespace ShareX
                 watchFolder.FileWatcherTrigger += origPath =>
                 {
                     TaskSettings taskSettingsCopy = TaskSettings.GetSafeTaskSettings(taskSettings);
+                    taskSettingsCopy.SuppressMultipartSizePrompt = true;
                     string destPath = origPath;
 
                     if (watchFolderSetting.MoveFilesToScreenshotsFolder)
