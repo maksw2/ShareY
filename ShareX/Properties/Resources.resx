@@ -770,6 +770,9 @@ Would you like to restart ShareY?</value>
   <data name="AboutForm_AboutForm_Language_uk" xml:space="preserve">
     <value>Ukrainian</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Select an FFmpeg video source to record a GIF.</value>
+  </data>
   <data name="FFmpeg_FFmpeg_error" xml:space="preserve">
     <value>FFmpeg error</value>
   </data>

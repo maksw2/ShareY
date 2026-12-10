@@ -24,11 +24,16 @@
 #endregion License Information (GPL v3)
 
 using ShareX.HelpersLib;
+using ShareX.MediaLib;
+using ShareX.Properties;
 using ShareX.ScreenCaptureLib;
 using ShareX.ScreenRecordingLib;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using NativeScreenRecorder = ShareX.ScreenRecordingLib.ScreenRecorder;
@@ -40,6 +45,7 @@ namespace ShareX
         public static bool IsRecording { get; private set; }
 
         private static NativeScreenRecorder nativeRecorder;
+        private static FFmpegCLIManager ffmpegRecorder;
         private static ScreenRecordForm recordForm;
 
         public static void StartStopRecording(ScreenRecordOutput outputType, ScreenRecordStartMethod startMethod, TaskSettings taskSettings)
@@ -59,9 +65,21 @@ namespace ShareX
 
         public static void StopRecording()
         {
+            if (recordForm?.UseInProcessPause == false && recordForm.Status == ScreenRecordingStatus.Paused)
+            {
+                recordForm.StartStopRecording();
+                return;
+            }
+
+            StopCurrentRecorder();
+        }
+
+        private static void StopCurrentRecorder()
+        {
             if (recordForm?.RestartRequested == true)
             {
                 nativeRecorder?.RequestAbort();
+                ffmpegRecorder?.Close();
                 return;
             }
 
@@ -79,6 +97,8 @@ namespace ShareX
             {
                 nativeRecorder?.RequestStop();
             }
+
+            ffmpegRecorder?.Close();
         }
 
         public static void PauseScreenRecording()
@@ -99,12 +119,39 @@ namespace ShareX
 
         private static void StartRecording(ScreenRecordOutput outputType, TaskSettings taskSettings, ScreenRecordStartMethod startMethod)
         {
+            TaskSettingsCapture settings = taskSettings.CaptureSettings;
+            bool useNative = settings.ScreenRecordUseNative;
+            bool isGif = outputType == ScreenRecordOutput.GIF;
+            FFmpegOptions ffmpegOptions = null;
+
+            if (!useNative)
+            {
+                if (!TaskHelpers.CheckFFmpeg(taskSettings))
+                {
+                    return;
+                }
+
+                ffmpegOptions = settings.FFmpegOptions.Copy();
+
+                if (!ffmpegOptions.IsSourceSelected || (isGif && !ffmpegOptions.IsVideoSourceSelected))
+                {
+                    string message = isGif ? Resources.FFmpegGIFVideoSourceRequired :
+                        Resources.FFmpeg_FFmpeg_video_and_audio_source_both_can_t_be__None__;
+                    MessageBox.Show(message, "ShareX - " + Resources.FFmpeg_FFmpeg_error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (isGif)
+                {
+                    ffmpegOptions.VideoCodec = FFmpegVideoCodec.gif;
+                }
+            }
+
             if (taskSettings.GeneralSettings.ToastWindowAutoHide)
             {
                 NotificationForm.CloseActiveForm();
             }
 
-            bool isGif = outputType == ScreenRecordOutput.GIF;
             Rectangle region = Rectangle.Empty;
             TaskMetadata metadata = new TaskMetadata();
 
@@ -136,7 +183,7 @@ namespace ShareX
             }
 
             region = Rectangle.Intersect(region, CaptureHelpers.GetScreenBounds());
-            if (!isGif)
+            if (useNative ? !isGif : ffmpegOptions.IsEvenSizeRequired)
             {
                 region = CaptureHelpers.EvenRectangleSize(region);
             }
@@ -153,10 +200,10 @@ namespace ShareX
                 ActivateWindow = startMethod == ScreenRecordStartMethod.Region,
                 Duration = taskSettings.CaptureSettings.ScreenRecordFixedDuration ? taskSettings.CaptureSettings.ScreenRecordDuration : 0,
                 AskConfirmationOnAbort = taskSettings.CaptureSettings.ScreenRecordAskConfirmationOnAbort,
-                UseInProcessPause = true,
-                ExcludeFromCapture = true
+                UseInProcessPause = useNative,
+                ExcludeFromCapture = useNative
             };
-            recordForm.StopRequested += StopRecording;
+            recordForm.StopRequested += StopCurrentRecorder;
             recordForm.PauseRequested += () => nativeRecorder?.Pause();
             recordForm.ResumeRequested += () => nativeRecorder?.Resume(recordForm.RecordingRegion);
             recordForm.Show();
@@ -171,7 +218,7 @@ namespace ShareX
                 string temporaryPath = null;
                 try
                 {
-                    string extension = isGif ? "gif" : "mp4";
+                    string extension = useNative ? (isGif ? "gif" : "mp4") : ffmpegOptions.Extension;
                     string folder = TaskHelpers.GetScreenshotsFolder(taskSettings, metadata);
                     string name = TaskHelpers.GetFileName(taskSettings, extension, metadata);
                     path = TaskHelpers.HandleExistsFile(folder, name, taskSettings);
@@ -183,7 +230,30 @@ namespace ShareX
 
                     temporaryPath = Path.Combine(Path.GetDirectoryName(path),
                         $"{Path.GetFileNameWithoutExtension(path)}-recording-{Guid.NewGuid():N}.{extension}");
-                    var settings = taskSettings.CaptureSettings;
+                    if (!useNative)
+                    {
+                        if (RecordWithFFmpeg(temporaryPath, settings, ffmpegOptions))
+                        {
+                            recordForm.InvokeSafe(() =>
+                            {
+                                if (recordForm.Status != ScreenRecordingStatus.Aborted)
+                                {
+                                    File.Move(temporaryPath, path, true);
+                                    recordForm.CompleteRecording();
+                                    completed = true;
+                                }
+                            });
+                        }
+
+                        aborted = recordForm.Status == ScreenRecordingStatus.Aborted;
+                        if (completed)
+                        {
+                            TaskHelpers.PlayNotificationSoundAsync(NotificationSound.ActionCompleted, taskSettings);
+                        }
+
+                        return;
+                    }
+
                     var options = new RecordingOptions
                     {
                         OutputPath = temporaryPath,
@@ -355,6 +425,257 @@ namespace ShareX
                 }
                 IsRecording = false;
             });
+        }
+
+        private static bool RecordWithFFmpeg(string outputPath, TaskSettingsCapture settings, FFmpegOptions ffmpegOptions)
+        {
+            bool isGif = ffmpegOptions.IsVideoSourceSelected && ffmpegOptions.VideoCodec == FFmpegVideoCodec.gif;
+            bool twoPass = settings.ScreenRecordTwoPassEncoding || (ffmpegOptions.IsVideoSourceSelected && ffmpegOptions.IsAnimatedImage);
+            string workingFolder = Path.Combine(Path.GetDirectoryName(outputPath), $"recording-{Guid.NewGuid():N}");
+            string segmentExtension = twoPass ? "mp4" : ffmpegOptions.Extension;
+            float duration = recordForm.Duration;
+            float remainingDuration = duration;
+            int fps = isGif ? settings.GIFFPS : settings.ScreenRecordFPS;
+            List<string> segments = new List<string>();
+
+            Directory.CreateDirectory(workingFolder);
+
+            try
+            {
+                while (recordForm.Status != ScreenRecordingStatus.Aborted)
+                {
+                    bool restarting = recordForm.RestartRequested;
+                    if (restarting)
+                    {
+                        recordForm.InvokeSafe(recordForm.PrepareForRestart);
+                        segments.Clear();
+                        remainingDuration = duration;
+                    }
+
+                    recordForm.ChangeState(ScreenRecordState.BeforeStart);
+                    if (recordForm.Status == ScreenRecordingStatus.Paused || (!settings.ScreenRecordAutoStart && !restarting))
+                    {
+                        recordForm.RecordResetEvent.WaitOne();
+                    }
+                    else if (settings.ScreenRecordStartDelay > 0)
+                    {
+                        int delay = checked((int)(settings.ScreenRecordStartDelay * 1000));
+                        recordForm.InvokeSafe(() => recordForm.StartCountdown(delay));
+                        recordForm.RecordResetEvent.WaitOne(delay);
+                    }
+
+                    if (recordForm.RestartRequested)
+                    {
+                        continue;
+                    }
+
+                    string segment = Path.Combine(workingFolder, $"part-{Guid.NewGuid():N}.{segmentExtension}");
+                    ScreenRecordingOptions options = new ScreenRecordingOptions
+                    {
+                        IsRecording = true,
+                        IsLossless = twoPass,
+                        FFmpeg = ffmpegOptions,
+                        FPS = fps,
+                        Duration = remainingDuration,
+                        OutputPath = segment,
+                        DrawCursor = settings.ScreenRecordShowCursor
+                    };
+
+                    bool ready = false;
+                    recordForm.InvokeSafe(() =>
+                    {
+                        if ((recordForm.Status is ScreenRecordingStatus.Waiting or ScreenRecordingStatus.Paused) && !recordForm.RestartRequested)
+                        {
+                            options.CaptureArea = recordForm.RecordingRegion;
+                            recordForm.Duration = remainingDuration;
+                            recordForm.ChangeState(ScreenRecordState.AfterStart);
+                            ready = true;
+                        }
+                    });
+
+                    if (!ready)
+                    {
+                        if (recordForm.RestartRequested)
+                        {
+                            continue;
+                        }
+
+                        break;
+                    }
+
+                    using FFmpegCLIManager recorder = new FFmpegCLIManager(ffmpegOptions.FFmpegPath);
+                    recorder.EncodeStarted += () => recordForm.InvokeSafe(() =>
+                    {
+                        if (recordForm.Status == ScreenRecordingStatus.Working)
+                        {
+                            recordForm.ChangeState(ScreenRecordState.AfterRecordingStart);
+                        }
+                    });
+
+                    bool recorded = RunFFmpeg(recorder, () => recorder.Run(options.GetFFmpegCommands()));
+                    recordForm.ChangeState(ScreenRecordState.RecordingEnd);
+
+                    if (recordForm.RestartRequested)
+                    {
+                        continue;
+                    }
+
+                    if (!recorded || recordForm.Status == ScreenRecordingStatus.Aborted)
+                    {
+                        return false;
+                    }
+
+                    if (!File.Exists(segment) || new FileInfo(segment).Length == 0)
+                    {
+                        throw new IOException(Resources.FFmpeg_FFmpeg_error);
+                    }
+
+                    segments.Add(segment);
+                    if (recordForm.Status != ScreenRecordingStatus.Paused)
+                    {
+                        break;
+                    }
+
+                    if (duration > 0)
+                    {
+                        remainingDuration -= (float)recordForm.Timer.Elapsed.TotalSeconds;
+                        if (remainingDuration < 0.05f)
+                        {
+                            break;
+                        }
+                    }
+                }
+
+                bool finish = false;
+                recordForm.InvokeSafe(() =>
+                {
+                    if (segments.Count > 0 && recordForm.Status != ScreenRecordingStatus.Aborted && !recordForm.RestartRequested)
+                    {
+                        recordForm.CompleteRecording();
+                        recordForm.ChangeState(ScreenRecordState.Encoding);
+                        finish = true;
+                    }
+                });
+
+                if (!finish)
+                {
+                    return false;
+                }
+
+                string input = segments[0];
+                if (segments.Count > 1)
+                {
+                    input = Path.Combine(workingFolder, $"joined.{segmentExtension}");
+                    using FFmpegCLIManager concat = new FFmpegCLIManager(ffmpegOptions.FFmpegPath);
+                    string[] segmentNames = segments.Select(Path.GetFileName).ToArray();
+                    if (!RunFFmpeg(concat, () => concat.ConcatenateVideos(segmentNames, input)) || concat.StopRequested)
+                    {
+                        return false;
+                    }
+                }
+
+                if (recordForm.Status == ScreenRecordingStatus.Aborted)
+                {
+                    return false;
+                }
+
+                if (!twoPass)
+                {
+                    File.Move(input, outputPath);
+                    return true;
+                }
+
+                using FFmpegCLIManager encoder = new FFmpegCLIManager(ffmpegOptions.FFmpegPath) { TrackEncodeProgress = true };
+                encoder.EncodeProgressChanged += progress =>
+                    recordForm.InvokeSafe(() => recordForm.ChangeStateProgress((int)Math.Clamp(progress, 0, 100)));
+
+                string arguments = isGif ? GetFFmpegGIFArguments(input, outputPath, ffmpegOptions) :
+                    new ScreenRecordingOptions
+                    {
+                        FFmpeg = ffmpegOptions,
+                        FPS = fps,
+                        InputPath = input,
+                        OutputPath = outputPath
+                    }.GetFFmpegArgs();
+
+                if (!RunFFmpeg(encoder, () => encoder.Run(arguments)) || encoder.StopRequested)
+                {
+                    return false;
+                }
+
+                if (!File.Exists(outputPath) || new FileInfo(outputPath).Length == 0)
+                {
+                    throw new IOException(Resources.FFmpeg_FFmpeg_error);
+                }
+
+                return true;
+            }
+            finally
+            {
+                try
+                {
+                    Directory.Delete(workingFolder, true);
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    DebugHelper.WriteException(e);
+                }
+            }
+        }
+
+        private static bool RunFFmpeg(FFmpegCLIManager ffmpeg, Func<bool> run)
+        {
+            if (recordForm.Status == ScreenRecordingStatus.Aborted)
+            {
+                return false;
+            }
+
+            ffmpeg.ProcessStarted += () => recordForm.InvokeSafe(() =>
+            {
+                ffmpegRecorder = ffmpeg;
+                if (recordForm.Status == ScreenRecordingStatus.Aborted || recordForm.RestartRequested)
+                {
+                    ffmpeg.Close();
+                }
+            });
+
+            bool success;
+            try
+            {
+                success = run();
+            }
+            finally
+            {
+                recordForm.InvokeSafe(() => ffmpegRecorder = null);
+            }
+
+            if (!success && recordForm.Status != ScreenRecordingStatus.Aborted && !recordForm.RestartRequested)
+            {
+                OutputBox.Show(ffmpeg.Output.ToString(), Resources.FFmpeg_FFmpeg_error, true);
+            }
+
+            return success;
+        }
+
+        private static string GetFFmpegGIFArguments(string input, string output, FFmpegOptions options)
+        {
+            StringBuilder args = new StringBuilder();
+            args.Append($"-i \"{input}\" ");
+            args.Append($"-lavfi \"palettegen=stats_mode={options.GIFStatsMode}[palette],");
+            args.Append($"[0:v][palette]paletteuse=dither={options.GIFDither}");
+
+            if (options.GIFDither == FFmpegPaletteUseDither.bayer)
+            {
+                args.Append($":bayer_scale={options.GIFBayerScale}");
+            }
+
+            if (options.GIFStatsMode == FFmpegPaletteGenStatsMode.single)
+            {
+                args.Append(":new=1");
+            }
+
+            args.Append($"\" -y \"{output}\"");
+            return args.ToString();
         }
     }
 }

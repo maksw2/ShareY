@@ -49,6 +49,7 @@ namespace ShareX
             TaskSettings = hotkeySetting;
             IsDefault = isDefault;
             InitializeImageEncoderSettings();
+            tpScreenRecorder.Controls.Add(new ScreenRecorderSettingsControl(TaskSettings.CaptureSettings));
             ShareXResources.ApplyTheme(this, true);
 
             tsmiURLShorteners.Image = ShareXResources.IsDarkTheme ? Resources.edit_scale_white : Resources.edit_scale;
@@ -329,28 +330,6 @@ namespace ShareX
             cbRegionCaptureActiveMonitorMode.Checked = TaskSettings.CaptureSettings.SurfaceOptions.ActiveMonitorMode;
 
             #endregion Region capture
-
-            #region Screen recorder
-
-            if (HelpersOptions.DevMode)
-            {
-                nudScreenRecordFPS.Maximum = 300;
-                nudGIFFPS.Maximum = 60;
-            }
-
-            nudScreenRecordFPS.SetValue(TaskSettings.CaptureSettings.ScreenRecordFPS);
-            nudGIFFPS.SetValue(TaskSettings.CaptureSettings.GIFFPS);
-            cbScreenRecorderFixedDuration.Checked = nudScreenRecorderDuration.Enabled = TaskSettings.CaptureSettings.ScreenRecordFixedDuration;
-            nudScreenRecorderDuration.SetValue((decimal)TaskSettings.CaptureSettings.ScreenRecordDuration);
-            cbScreenRecordAutoStart.Checked = nudScreenRecorderStartDelay.Enabled = TaskSettings.CaptureSettings.ScreenRecordAutoStart;
-            nudScreenRecorderStartDelay.SetValue((decimal)TaskSettings.CaptureSettings.ScreenRecordStartDelay);
-            cbScreenRecorderShowCursor.Checked = TaskSettings.CaptureSettings.ScreenRecordShowCursor;
-            cbScreenRecordTwoPassEncoding.Visible = false;
-            btnScreenRecorderFFmpegOptions.Text = "Native recording options...";
-            cbScreenRecordTransparentRegion.Checked = TaskSettings.CaptureSettings.ScreenRecordTransparentRegion;
-            cbScreenRecordConfirmAbort.Checked = TaskSettings.CaptureSettings.ScreenRecordAskConfirmationOnAbort;
-
-            #endregion Screen recorder
 
             #region OCR
 
@@ -1308,70 +1287,6 @@ namespace ShareX
         }
 
         #endregion Region capture
-
-        #region Screen recorder
-
-        private void btnScreenRecorderFFmpegOptions_Click(object sender, EventArgs e)
-        {
-            using (NativeRecorderSettingsForm form = new NativeRecorderSettingsForm(TaskSettings.CaptureSettings))
-            {
-                form.ShowDialog(this);
-            }
-        }
-
-        private void nudScreenRecordFPS_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordFPS = (int)nudScreenRecordFPS.Value;
-        }
-
-        private void nudGIFFPS_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.GIFFPS = (int)nudGIFFPS.Value;
-        }
-
-        private void cbScreenRecorderFixedDuration_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordFixedDuration = cbScreenRecorderFixedDuration.Checked;
-            nudScreenRecorderDuration.Enabled = TaskSettings.CaptureSettings.ScreenRecordFixedDuration;
-        }
-
-        private void nudScreenRecorderDuration_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordDuration = (float)nudScreenRecorderDuration.Value;
-        }
-
-        private void cbScreenRecordAutoStart_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordAutoStart = cbScreenRecordAutoStart.Checked;
-            nudScreenRecorderStartDelay.Enabled = cbScreenRecordAutoStart.Checked;
-        }
-
-        private void nudScreenRecorderStartDelay_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordStartDelay = (float)nudScreenRecorderStartDelay.Value;
-        }
-
-        private void cbScreenRecorderShowCursor_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordShowCursor = cbScreenRecorderShowCursor.Checked;
-        }
-
-        private void cbScreenRecordTwoPassEncoding_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordTwoPassEncoding = cbScreenRecordTwoPassEncoding.Checked;
-        }
-
-        private void cbScreenRecordTransparentRegion_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordTransparentRegion = cbScreenRecordTransparentRegion.Checked;
-        }
-
-        private void cbScreenRecordConfirmAbort_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.CaptureSettings.ScreenRecordAskConfirmationOnAbort = cbScreenRecordConfirmAbort.Checked;
-        }
-
-        #endregion Screen recorder
 
         #region OCR
 

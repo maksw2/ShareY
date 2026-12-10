@@ -101,18 +101,25 @@ namespace ShareX.MediaLib
         {
             StopRequested = true;
 
-            if (IsProcessRunning && process != null)
+            try
             {
-                if (closeTryCount >= 2)
+                if (IsProcessRunning && process != null && !process.HasExited)
                 {
-                    process.Kill();
-                }
-                else
-                {
-                    WriteInput("q");
+                    if (closeTryCount >= 2)
+                    {
+                        process.Kill();
+                    }
+                    else
+                    {
+                        WriteInput("q");
 
-                    closeTryCount++;
+                        closeTryCount++;
+                    }
                 }
+            }
+            catch (Exception e) when (e is IOException or InvalidOperationException or System.ComponentModel.Win32Exception)
+            {
+                DebugHelper.WriteException(e);
             }
         }
 
@@ -274,7 +281,7 @@ namespace ShareX.MediaLib
             return devices;
         }
 
-        public void ConcatenateVideos(string[] inputFiles, string outputFile, bool autoDeleteInputFiles = false)
+        public bool ConcatenateVideos(string[] inputFiles, string outputFile, bool autoDeleteInputFiles = false)
         {
             string listFile = outputFile + ".txt";
             string contents = string.Join(Environment.NewLine, inputFiles.Select(inputFile => $"file '{inputFile}'"));
@@ -294,6 +301,8 @@ namespace ShareX.MediaLib
                         }
                     }
                 }
+
+                return result;
             }
             finally
             {

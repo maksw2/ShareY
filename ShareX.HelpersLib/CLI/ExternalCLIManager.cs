@@ -32,6 +32,7 @@ namespace ShareX.HelpersLib
 {
     public abstract class ExternalCLIManager : IDisposable
     {
+        public event Action ProcessStarted;
         public event DataReceivedEventHandler OutputDataReceived;
         public event DataReceivedEventHandler ErrorDataReceived;
 
@@ -67,12 +68,14 @@ namespace ShareX.HelpersLib
                     DebugHelper.WriteLine($"CLI: \"{psi.FileName}\" {psi.Arguments}");
                     process.Start();
 
-                    if (psi.RedirectStandardOutput) process.BeginOutputReadLine();
-                    if (psi.RedirectStandardError) process.BeginErrorReadLine();
-
                     try
                     {
                         IsProcessRunning = true;
+                        ProcessStarted?.Invoke();
+
+                        if (psi.RedirectStandardOutput) process.BeginOutputReadLine();
+                        if (psi.RedirectStandardError) process.BeginErrorReadLine();
+
                         process.WaitForExit();
                     }
                     finally

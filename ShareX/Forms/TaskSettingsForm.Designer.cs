@@ -211,21 +211,6 @@
             nudRegionCaptureMagnifierPixelCount = new System.Windows.Forms.NumericUpDown();
             nudRegionCaptureMagnifierPixelSize = new System.Windows.Forms.NumericUpDown();
             tpScreenRecorder = new System.Windows.Forms.TabPage();
-            cbScreenRecordTransparentRegion = new System.Windows.Forms.CheckBox();
-            cbScreenRecordTwoPassEncoding = new System.Windows.Forms.CheckBox();
-            cbScreenRecordConfirmAbort = new System.Windows.Forms.CheckBox();
-            cbScreenRecorderShowCursor = new System.Windows.Forms.CheckBox();
-            btnScreenRecorderFFmpegOptions = new System.Windows.Forms.Button();
-            lblScreenRecorderStartDelay = new System.Windows.Forms.Label();
-            cbScreenRecordAutoStart = new System.Windows.Forms.CheckBox();
-            lblScreenRecorderFixedDuration = new System.Windows.Forms.Label();
-            nudScreenRecordFPS = new System.Windows.Forms.NumericUpDown();
-            lblScreenRecordFPS = new System.Windows.Forms.Label();
-            nudScreenRecorderDuration = new System.Windows.Forms.NumericUpDown();
-            nudScreenRecorderStartDelay = new System.Windows.Forms.NumericUpDown();
-            cbScreenRecorderFixedDuration = new System.Windows.Forms.CheckBox();
-            nudGIFFPS = new System.Windows.Forms.NumericUpDown();
-            lblGIFFPS = new System.Windows.Forms.Label();
             tpOCR = new System.Windows.Forms.TabPage();
             btnCaptureOCRHelp = new System.Windows.Forms.Button();
             cbCaptureOCRAutoCopy = new System.Windows.Forms.CheckBox();
@@ -355,10 +340,6 @@
             ((System.ComponentModel.ISupportInitialize)nudRegionCaptureMagnifierPixelCount).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRegionCaptureMagnifierPixelSize).BeginInit();
             tpScreenRecorder.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecordFPS).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecorderDuration).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecorderStartDelay).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudGIFFPS).BeginInit();
             tpOCR.SuspendLayout();
             tpUpload.SuspendLayout();
             tcUpload.SuspendLayout();
@@ -1725,131 +1706,8 @@
             // tpScreenRecorder
             // 
             tpScreenRecorder.BackColor = System.Drawing.SystemColors.Window;
-            tpScreenRecorder.Controls.Add(cbScreenRecordTransparentRegion);
-            tpScreenRecorder.Controls.Add(cbScreenRecordTwoPassEncoding);
-            tpScreenRecorder.Controls.Add(cbScreenRecordConfirmAbort);
-            tpScreenRecorder.Controls.Add(cbScreenRecorderShowCursor);
-            tpScreenRecorder.Controls.Add(btnScreenRecorderFFmpegOptions);
-            tpScreenRecorder.Controls.Add(lblScreenRecorderStartDelay);
-            tpScreenRecorder.Controls.Add(cbScreenRecordAutoStart);
-            tpScreenRecorder.Controls.Add(lblScreenRecorderFixedDuration);
-            tpScreenRecorder.Controls.Add(nudScreenRecordFPS);
-            tpScreenRecorder.Controls.Add(lblScreenRecordFPS);
-            tpScreenRecorder.Controls.Add(nudScreenRecorderDuration);
-            tpScreenRecorder.Controls.Add(nudScreenRecorderStartDelay);
-            tpScreenRecorder.Controls.Add(cbScreenRecorderFixedDuration);
-            tpScreenRecorder.Controls.Add(nudGIFFPS);
-            tpScreenRecorder.Controls.Add(lblGIFFPS);
             resources.ApplyResources(tpScreenRecorder, "tpScreenRecorder");
             tpScreenRecorder.Name = "tpScreenRecorder";
-            // 
-            // cbScreenRecordTransparentRegion
-            // 
-            resources.ApplyResources(cbScreenRecordTransparentRegion, "cbScreenRecordTransparentRegion");
-            cbScreenRecordTransparentRegion.Name = "cbScreenRecordTransparentRegion";
-            cbScreenRecordTransparentRegion.UseVisualStyleBackColor = true;
-            cbScreenRecordTransparentRegion.CheckedChanged += cbScreenRecordTransparentRegion_CheckedChanged;
-            // 
-            // cbScreenRecordTwoPassEncoding
-            // 
-            resources.ApplyResources(cbScreenRecordTwoPassEncoding, "cbScreenRecordTwoPassEncoding");
-            cbScreenRecordTwoPassEncoding.Name = "cbScreenRecordTwoPassEncoding";
-            cbScreenRecordTwoPassEncoding.UseVisualStyleBackColor = true;
-            cbScreenRecordTwoPassEncoding.CheckedChanged += cbScreenRecordTwoPassEncoding_CheckedChanged;
-            // 
-            // cbScreenRecordConfirmAbort
-            // 
-            resources.ApplyResources(cbScreenRecordConfirmAbort, "cbScreenRecordConfirmAbort");
-            cbScreenRecordConfirmAbort.Name = "cbScreenRecordConfirmAbort";
-            cbScreenRecordConfirmAbort.UseVisualStyleBackColor = true;
-            cbScreenRecordConfirmAbort.CheckedChanged += cbScreenRecordConfirmAbort_CheckedChanged;
-            // 
-            // cbScreenRecorderShowCursor
-            // 
-            resources.ApplyResources(cbScreenRecorderShowCursor, "cbScreenRecorderShowCursor");
-            cbScreenRecorderShowCursor.Name = "cbScreenRecorderShowCursor";
-            cbScreenRecorderShowCursor.UseVisualStyleBackColor = true;
-            cbScreenRecorderShowCursor.CheckedChanged += cbScreenRecorderShowCursor_CheckedChanged;
-            // 
-            // btnScreenRecorderFFmpegOptions
-            // 
-            resources.ApplyResources(btnScreenRecorderFFmpegOptions, "btnScreenRecorderFFmpegOptions");
-            btnScreenRecorderFFmpegOptions.Name = "btnScreenRecorderFFmpegOptions";
-            btnScreenRecorderFFmpegOptions.UseVisualStyleBackColor = true;
-            btnScreenRecorderFFmpegOptions.Click += btnScreenRecorderFFmpegOptions_Click;
-            // 
-            // lblScreenRecorderStartDelay
-            // 
-            resources.ApplyResources(lblScreenRecorderStartDelay, "lblScreenRecorderStartDelay");
-            lblScreenRecorderStartDelay.Name = "lblScreenRecorderStartDelay";
-            // 
-            // cbScreenRecordAutoStart
-            // 
-            resources.ApplyResources(cbScreenRecordAutoStart, "cbScreenRecordAutoStart");
-            cbScreenRecordAutoStart.Name = "cbScreenRecordAutoStart";
-            cbScreenRecordAutoStart.UseVisualStyleBackColor = true;
-            cbScreenRecordAutoStart.CheckedChanged += cbScreenRecordAutoStart_CheckedChanged;
-            // 
-            // lblScreenRecorderFixedDuration
-            // 
-            resources.ApplyResources(lblScreenRecorderFixedDuration, "lblScreenRecorderFixedDuration");
-            lblScreenRecorderFixedDuration.Name = "lblScreenRecorderFixedDuration";
-            // 
-            // nudScreenRecordFPS
-            // 
-            resources.ApplyResources(nudScreenRecordFPS, "nudScreenRecordFPS");
-            nudScreenRecordFPS.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
-            nudScreenRecordFPS.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudScreenRecordFPS.Name = "nudScreenRecordFPS";
-            nudScreenRecordFPS.Value = new decimal(new int[] { 20, 0, 0, 0 });
-            nudScreenRecordFPS.ValueChanged += nudScreenRecordFPS_ValueChanged;
-            // 
-            // lblScreenRecordFPS
-            // 
-            resources.ApplyResources(lblScreenRecordFPS, "lblScreenRecordFPS");
-            lblScreenRecordFPS.Name = "lblScreenRecordFPS";
-            // 
-            // nudScreenRecorderDuration
-            // 
-            nudScreenRecorderDuration.DecimalPlaces = 1;
-            nudScreenRecorderDuration.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            resources.ApplyResources(nudScreenRecorderDuration, "nudScreenRecorderDuration");
-            nudScreenRecorderDuration.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
-            nudScreenRecorderDuration.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudScreenRecorderDuration.Name = "nudScreenRecorderDuration";
-            nudScreenRecorderDuration.Value = new decimal(new int[] { 3, 0, 0, 0 });
-            nudScreenRecorderDuration.ValueChanged += nudScreenRecorderDuration_ValueChanged;
-            // 
-            // nudScreenRecorderStartDelay
-            // 
-            nudScreenRecorderStartDelay.DecimalPlaces = 1;
-            nudScreenRecorderStartDelay.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            resources.ApplyResources(nudScreenRecorderStartDelay, "nudScreenRecorderStartDelay");
-            nudScreenRecorderStartDelay.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
-            nudScreenRecorderStartDelay.Name = "nudScreenRecorderStartDelay";
-            nudScreenRecorderStartDelay.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            nudScreenRecorderStartDelay.ValueChanged += nudScreenRecorderStartDelay_ValueChanged;
-            // 
-            // cbScreenRecorderFixedDuration
-            // 
-            resources.ApplyResources(cbScreenRecorderFixedDuration, "cbScreenRecorderFixedDuration");
-            cbScreenRecorderFixedDuration.Name = "cbScreenRecorderFixedDuration";
-            cbScreenRecorderFixedDuration.UseVisualStyleBackColor = true;
-            cbScreenRecorderFixedDuration.CheckedChanged += cbScreenRecorderFixedDuration_CheckedChanged;
-            // 
-            // nudGIFFPS
-            // 
-            resources.ApplyResources(nudGIFFPS, "nudGIFFPS");
-            nudGIFFPS.Maximum = new decimal(new int[] { 30, 0, 0, 0 });
-            nudGIFFPS.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudGIFFPS.Name = "nudGIFFPS";
-            nudGIFFPS.Value = new decimal(new int[] { 5, 0, 0, 0 });
-            nudGIFFPS.ValueChanged += nudGIFFPS_ValueChanged;
-            // 
-            // lblGIFFPS
-            // 
-            resources.ApplyResources(lblGIFFPS, "lblGIFFPS");
-            lblGIFFPS.Name = "lblGIFFPS";
             // 
             // tpOCR
             // 
@@ -2535,10 +2393,6 @@
             ((System.ComponentModel.ISupportInitialize)nudRegionCaptureMagnifierPixelSize).EndInit();
             tpScreenRecorder.ResumeLayout(false);
             tpScreenRecorder.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecordFPS).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecorderDuration).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudScreenRecorderStartDelay).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudGIFFPS).EndInit();
             tpOCR.ResumeLayout(false);
             tpOCR.PerformLayout();
             tpUpload.ResumeLayout(false);
@@ -2640,10 +2494,6 @@
         private System.Windows.Forms.CheckBox cbOverrideUploadSettings;
         private System.Windows.Forms.Panel pActions;
         private System.Windows.Forms.CheckBox cbOverrideAdvancedSettings;
-        private System.Windows.Forms.CheckBox cbScreenRecorderFixedDuration;
-        private System.Windows.Forms.NumericUpDown nudGIFFPS;
-        private System.Windows.Forms.NumericUpDown nudScreenRecorderDuration;
-        private System.Windows.Forms.Label lblGIFFPS;
         private System.Windows.Forms.TabPage tpWatchFolders;
         private System.Windows.Forms.CheckBox cbWatchFolderEnabled;
         private HelpersLib.MyListView lvWatchFolderList;
@@ -2657,7 +2507,6 @@
         private System.Windows.Forms.CheckBox cbPlaySoundAfterUpload;
         private System.Windows.Forms.CheckBox cbOverrideGeneralSettings;
         private System.Windows.Forms.TabPage tpTools;
-        private System.Windows.Forms.NumericUpDown nudScreenRecorderStartDelay;
         private System.Windows.Forms.Button btnImageEffects;
         private System.Windows.Forms.CheckBox cbImageEffectOnlyRegionCapture;
         private System.Windows.Forms.CheckBox cbShowImageEffectsWindowAfterCapture;
@@ -2682,22 +2531,16 @@
         private System.Windows.Forms.CheckBox cbThumbnailIfSmaller;
         private System.Windows.Forms.CheckBox cbClipboardUploadAutoIndexFolder;
         private System.Windows.Forms.CheckBox cbClipboardUploadURLContents;
-        private System.Windows.Forms.NumericUpDown nudScreenRecordFPS;
-        private System.Windows.Forms.Label lblScreenRecordFPS;
-        private System.Windows.Forms.Label lblScreenRecorderFixedDuration;
         private System.Windows.Forms.CheckBox cbClipboardUploadShareURL;
         private System.Windows.Forms.ColumnHeader chActionsExtensions;
         private System.Windows.Forms.Button btnActionsDuplicate;
         private System.Windows.Forms.Label lblImageEffectsNote;
         private System.Windows.Forms.Label lblCaptureShadowOffset;
-        private System.Windows.Forms.CheckBox cbScreenRecordAutoStart;
-        private System.Windows.Forms.Label lblScreenRecorderStartDelay;
         private HelpersLib.TabToTreeView tttvMain;
         private System.Windows.Forms.Panel pImage;
         private System.Windows.Forms.Panel pCapture;
         private System.Windows.Forms.ComboBox cbCustomUploaders;
         private System.Windows.Forms.CheckBox cbOverrideCustomUploader;
-        private System.Windows.Forms.Button btnScreenRecorderFFmpegOptions;
         private System.Windows.Forms.ComboBox cbNameFormatTimeZone;
         private System.Windows.Forms.CheckBox cbNameFormatCustomTimeZone;
         private System.Windows.Forms.Label lblCaptureCustomRegionWidth;
@@ -2708,7 +2551,6 @@
         private System.Windows.Forms.NumericUpDown nudCaptureCustomRegionWidth;
         private System.Windows.Forms.NumericUpDown nudCaptureCustomRegionY;
         private System.Windows.Forms.NumericUpDown nudCaptureCustomRegionX;
-        private System.Windows.Forms.CheckBox cbScreenRecorderShowCursor;
         private System.Windows.Forms.CheckBox cbOverrideToolsSettings;
         private System.Windows.Forms.TabPage tpFileNaming;
         private System.Windows.Forms.Label lblCaptureCustomRegion;
@@ -2772,9 +2614,7 @@
         private System.Windows.Forms.ComboBox cbImagePNGBitDepth;
         private System.Windows.Forms.Label lblImagePNGBitDepth;
         private System.Windows.Forms.Button btnWatchFolderEdit;
-        private System.Windows.Forms.CheckBox cbScreenRecordConfirmAbort;
         private System.Windows.Forms.CheckBox cbFileUploadReplaceProblematicCharacters;
-        private System.Windows.Forms.CheckBox cbScreenRecordTwoPassEncoding;
         private System.Windows.Forms.TabPage tpOCR;
         private System.Windows.Forms.Label lblOCRDefaultLanguage;
         private System.Windows.Forms.ComboBox cbCaptureOCRDefaultLanguage;
@@ -2786,7 +2626,6 @@
         private System.Windows.Forms.NumericUpDown nudAutoIncrementNumber;
         private System.Windows.Forms.Button btnAutoIncrementNumber;
         private System.Windows.Forms.Label lblActionsNote;
-        private System.Windows.Forms.CheckBox cbScreenRecordTransparentRegion;
         private System.Windows.Forms.CheckBox cbOverrideScreenshotsFolder;
         private System.Windows.Forms.Button btnScreenshotsFolderBrowse;
         private System.Windows.Forms.TextBox txtScreenshotsFolder;

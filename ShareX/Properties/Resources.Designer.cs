@@ -1500,6 +1500,15 @@ namespace ShareX.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select an FFmpeg video source to record a GIF.
+        /// </summary>
+        internal static string FFmpegGIFVideoSourceRequired {
+            get {
+                return ResourceManager.GetString("FFmpegGIFVideoSourceRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to FFmpeg does not exist at the following path:.
         /// </summary>
         internal static string FFmpegDoesNotExistAtTheFollowingPath {

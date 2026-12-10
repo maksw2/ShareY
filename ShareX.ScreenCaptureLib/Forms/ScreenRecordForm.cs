@@ -203,7 +203,7 @@ namespace ShareX.ScreenCaptureLib
 
         public void RestartRecording()
         {
-            bool active = Status == ScreenRecordingStatus.Recording || (UseInProcessPause && Status == ScreenRecordingStatus.Paused);
+            bool active = Status is ScreenRecordingStatus.Recording or ScreenRecordingStatus.Paused;
             if (!active) return;
 
             Interlocked.Exchange(ref restartRequested, 1);
@@ -238,6 +238,7 @@ namespace ShareX.ScreenCaptureLib
                 }
                 else
                 {
+                    StopRecordingTimer();
                     OnStopRequested();
                 }
             }

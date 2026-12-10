@@ -404,6 +404,7 @@ namespace ShareX
 
         #region Capture / Screen recorder
 
+        public bool ScreenRecordUseNative = true;
         public FFmpegOptions FFmpegOptions = new FFmpegOptions();
         public int ScreenRecordFPS = 30;
         public int GIFFPS = 15;
