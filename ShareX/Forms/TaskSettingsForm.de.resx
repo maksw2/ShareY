@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>Graustufen (256 Stufen)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>Rekorder</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Bayer-Skalierung</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>Nach ffmpeg.exe suchen</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>Qualität (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>Kameraeinblendung</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>Befehlsvorschau</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>Konstante Qualität</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (Standard)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>Das Installationsprogramm für Aufnahmegeräte fehlt unter {0}.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>Erzeugten Befehl bearbeiten</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>Ausführbare Dateien</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>Pfad zur ausführbaren Datei</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>FFmpeg-Befehl</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>Bildrate (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>Hardware-Encoder voraussetzen</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>Dauer begrenzen</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>Manuell</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>Nativ</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>Kein Gerät</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>Geänderte Pixel</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>Gesamte Aufnahme</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>Pro Bild</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>Bitratensteuerung</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>Geräteliste aktualisieren</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>FFmpeg-Aufnahmeoptionen zurücksetzen?</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>Start und Stopp</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>Startverzögerung</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>Systemaudio</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>Verlustfrei aufnehmen und danach kodieren</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

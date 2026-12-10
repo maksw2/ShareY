@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>تدرج رمادي (256 درجة)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>تلقائيًا</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>المسجّل</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>مقياس باير</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>استعراض للعثور على ffmpeg.exe</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>الجودة (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>تراكب الكاميرا</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>معاينة الأمر</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>جودة ثابتة</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (افتراضي)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>مثبّت أجهزة التسجيل مفقود في {0}.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>تحرير الأمر المُنشأ</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>الملفات التنفيذية</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>مسار الملف التنفيذي</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>أمر FFmpeg</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>معدل الإطارات (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>اشتراط مُرمّز عتادي</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>تحديد المدة</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>يدويًا</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>أصلي</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>بلا</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>البكسلات المتغيرة</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>التسجيل الكامل</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>لكل إطار</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>التحكم في المعدل</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>تحديث الأجهزة</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>هل تريد إعادة ضبط خيارات تسجيل FFmpeg؟</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>البدء</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>البدء والإيقاف</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>تأخير البدء</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>صوت النظام</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>التقاط بلا فقد ثم الترميز</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>الفيديو</value>
+  </data>
 </root>

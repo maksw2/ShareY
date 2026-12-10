@@ -651,4 +651,7 @@ ShareY を再起動しますか？</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>今後は確認しない</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>GIF を録画するには FFmpeg の映像ソースを選択してください。</value>
+  </data>
 </root>

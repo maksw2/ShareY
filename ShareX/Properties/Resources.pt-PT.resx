@@ -652,4 +652,7 @@ Pretende cancelar a gravação de ecrã ativa?</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Não voltar a lembrar</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Selecione uma fonte de vídeo do FFmpeg para gravar um GIF.</value>
+  </data>
 </root>

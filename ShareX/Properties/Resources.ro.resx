@@ -652,4 +652,7 @@ Vrei să anulezi înregistrarea activă a ecranului?</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Nu-mi mai aminti</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Selectează o sursă video FFmpeg pentru a înregistra un GIF.</value>
+  </data>
 </root>

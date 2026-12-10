@@ -650,4 +650,7 @@ Mittlere Maustaste um die Aktionsleiste zu schließen</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Nicht mehr erinnern</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Wählen Sie eine FFmpeg-Videoquelle aus, um ein GIF aufzunehmen.</value>
+  </data>
 </root>

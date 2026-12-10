@@ -649,4 +649,7 @@ Clic medio para cerrar</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>No volver a recordármelo</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Selecciona una fuente de video de FFmpeg para grabar un GIF.</value>
+  </data>
 </root>

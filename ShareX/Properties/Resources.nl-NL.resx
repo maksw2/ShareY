@@ -650,4 +650,7 @@ Middle klik to close</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Niet meer herinneren</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Selecteer een FFmpeg-videobron om een GIF op te nemen.</value>
+  </data>
 </root>

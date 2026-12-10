@@ -652,4 +652,7 @@ Middle click to close</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>دیگر یادآوری نکن</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>برای ضبط GIF یک منبع ویدیویی FFmpeg انتخاب کنید.</value>
+  </data>
 </root>

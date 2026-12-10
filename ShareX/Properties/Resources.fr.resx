@@ -651,4 +651,7 @@ Clique de la molette pour fermer</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Ne plus me le rappeler</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Sélectionnez une source vidéo FFmpeg pour enregistrer un GIF.</value>
+  </data>
 </root>

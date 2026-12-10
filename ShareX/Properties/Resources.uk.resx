@@ -652,4 +652,7 @@
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Більше не нагадувати</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Виберіть джерело відео FFmpeg для запису GIF.</value>
+  </data>
 </root>

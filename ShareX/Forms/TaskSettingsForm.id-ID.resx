@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>Skala abu-abu (256 tingkat)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>Otomatis</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>Perekam</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Skala Bayer</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>Telusuri ffmpeg.exe</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>Kualitas (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>Hamparan kamera</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>Pratinjau perintah</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>Kualitas konstan</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (bawaan)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>Penginstal perangkat perekaman tidak ditemukan di {0}.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>Edit perintah yang dihasilkan</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>Berkas yang dapat dijalankan</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>Jalur berkas yang dapat dijalankan</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>Perintah FFmpeg</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>Laju bingkai (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>Wajibkan enkoder perangkat keras</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>Batasi durasi</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>Bawaan sistem</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>Piksel yang berubah</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>Perekaman penuh</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>Per bingkai</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>Kontrol laju</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>Muat ulang perangkat</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>Atur ulang opsi perekaman FFmpeg?</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>Mulai</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>Mulai dan berhenti</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>Jeda mulai</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>Audio sistem</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>Rekam tanpa kehilangan kualitas, lalu enkode</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

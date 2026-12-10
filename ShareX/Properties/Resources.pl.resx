@@ -652,4 +652,7 @@ Kliknij prawym przyciskiem myszy, aby otworzyć menu
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Nie przypominaj mi ponownie</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Wybierz źródło wideo FFmpeg, aby nagrać GIF.</value>
+  </data>
 </root>

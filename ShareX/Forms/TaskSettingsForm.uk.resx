@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>Відтінки сірого (256 рівнів)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>Автоматично</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>Засіб запису</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Масштаб Баєра</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>Вибрати ffmpeg.exe</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>Якість (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>Накладання зображення з камери</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>Попередній перегляд команди</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>Стала якість</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (типово)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>Інсталятор пристроїв запису відсутній за шляхом {0}.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>Редагувати створену команду</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>Виконувані файли</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>Шлях до виконуваного файлу</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>Команда FFmpeg</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>Частота кадрів (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>Вимагати апаратний кодувальник</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>Обмежити тривалість</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>Вручну</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>Мікрофон</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>Вбудований</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>Немає</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>Змінені пікселі</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>Весь запис</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>Для кожного кадру</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>Керування бітрейтом</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>Оновити список пристроїв</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>Скинути параметри запису FFmpeg?</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>Запуск</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>Запуск і зупинка</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>Затримка запуску</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>Системний звук</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>Записати без втрат, потім закодувати</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>Відео</value>
+  </data>
 </root>

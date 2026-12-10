@@ -651,4 +651,7 @@ Apakah Anda ingin membatalkan perekaman layar aktif?</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Jangan ingatkan saya lagi</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Pilih sumber video FFmpeg untuk merekam GIF.</value>
+  </data>
 </root>

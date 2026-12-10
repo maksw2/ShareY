@@ -651,4 +651,7 @@
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>不再提醒</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>请选择 FFmpeg 视频源以录制 GIF。</value>
+  </data>
 </root>

@@ -651,4 +651,7 @@ Bạn có muốn hủy phiên quay màn hình đang hoạt động không?</valu
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Không nhắc lại nữa</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>Chọn nguồn video FFmpeg để ghi ảnh GIF.</value>
+  </data>
 </root>

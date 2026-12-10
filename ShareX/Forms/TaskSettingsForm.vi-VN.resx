@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>Thang độ xám (256 mức)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>Âm thanh</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>Tự động</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>Trình ghi</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Thang Bayer</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>Duyệt tìm ffmpeg.exe</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>Chất lượng (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>Lớp phủ camera</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>Xem trước lệnh</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>Chất lượng cố định</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (mặc định)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>Thiếu trình cài đặt thiết bị ghi tại {0}.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>Sửa lệnh đã tạo</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>Tệp thực thi</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>Đường dẫn tệp thực thi</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>Lệnh FFmpeg</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>Tốc độ khung hình (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>Yêu cầu bộ mã hóa phần cứng</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>Giới hạn thời lượng</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>Thủ công</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>Micrô</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>Tích hợp</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>Không có</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>Điểm ảnh thay đổi</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>Toàn bộ bản ghi</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>Theo từng khung hình</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>Điều khiển tốc độ bit</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>Làm mới thiết bị</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>Đặt lại tùy chọn ghi hình FFmpeg?</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>Bắt đầu và dừng</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>Độ trễ bắt đầu</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>Âm thanh hệ thống</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>Ghi hình không mất chất lượng, sau đó mã hóa</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>グレースケール (256階調)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>音声</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>レコーダー</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Bayer スケール</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>ffmpeg.exe を参照</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>品質 (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>カメラのオーバーレイ</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>コマンドのプレビュー</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>固定品質</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (既定)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>録画デバイスのインストーラーが {0} に見つかりません。</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>生成されたコマンドを編集</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>実行可能ファイル</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>実行ファイルのパス</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>FFmpeg コマンド</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>フレームレート (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>ハードウェアエンコーダーを必須にする</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>録画時間を制限</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>手動</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>ネイティブ</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>変化したピクセル</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>録画全体</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>フレームごと</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>レート制御</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>デバイス一覧を更新</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>FFmpeg の録画設定をリセットしますか？</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>開始と停止</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>開始までの待ち時間</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>システム音声</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>可逆圧縮で録画してからエンコード</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>映像</value>
+  </data>
 </root>

@@ -651,4 +651,7 @@ Orta fare tuşu kapatmak için</value>
   <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
     <value>Bir daha hatırlatma</value>
   </data>
+  <data name="FFmpegGIFVideoSourceRequired" xml:space="preserve">
+    <value>GIF kaydetmek için bir FFmpeg video kaynağı seçin.</value>
+  </data>
 </root>

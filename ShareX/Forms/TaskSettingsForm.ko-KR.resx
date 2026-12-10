@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>회색조 (256단계)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>오디오</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>녹화기</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>Bayer 스케일</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>ffmpeg.exe 찾아보기</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>품질 (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>카메라 오버레이</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>명령 미리 보기</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>고정 품질</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (기본값)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>{0}에서 녹화 장치 설치 프로그램을 찾을 수 없습니다.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>생성된 명령 편집</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>실행 파일</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>실행 파일 경로</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>FFmpeg 명령</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>프레임 속도 (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>하드웨어 인코더 필수</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>녹화 시간 제한</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>수동</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>마이크</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>네이티브</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>변경된 픽셀</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>녹화 전체</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>프레임마다</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>비트 전송률 제어</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>장치 새로 고침</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>FFmpeg 녹화 옵션을 초기화하시겠습니까?</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>시작 및 중지</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>시작 지연</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>시스템 오디오</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>무손실로 캡처한 후 인코딩</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>비디오</value>
+  </data>
 </root>

@@ -726,4 +726,106 @@
   <data name="ImageEncoder.GIFGrayscale" xml:space="preserve">
     <value>خاکستری (256 درجه)</value>
   </data>
+  <data name="ScreenRecorder.Audio" xml:space="preserve">
+    <value>صدا</value>
+  </data>
+  <data name="ScreenRecorder.Automatic" xml:space="preserve">
+    <value>خودکار</value>
+  </data>
+  <data name="ScreenRecorder.Backend" xml:space="preserve">
+    <value>ضبط‌کننده</value>
+  </data>
+  <data name="ScreenRecorder.BayerScale" xml:space="preserve">
+    <value>مقیاس بایر</value>
+  </data>
+  <data name="ScreenRecorder.BrowseFFmpeg" xml:space="preserve">
+    <value>یافتن ffmpeg.exe</value>
+  </data>
+  <data name="ScreenRecorder.CRF" xml:space="preserve">
+    <value>کیفیت (CRF)</value>
+  </data>
+  <data name="ScreenRecorder.CameraOverlay" xml:space="preserve">
+    <value>نمای دوربین روی تصویر</value>
+  </data>
+  <data name="ScreenRecorder.CommandPreview" xml:space="preserve">
+    <value>پیش‌نمایش فرمان</value>
+  </data>
+  <data name="ScreenRecorder.ConstantQuality" xml:space="preserve">
+    <value>کیفیت ثابت</value>
+  </data>
+  <data name="ScreenRecorder.DefaultChoice" xml:space="preserve">
+    <value>{0} (پیش‌فرض)</value>
+  </data>
+  <data name="ScreenRecorder.DeviceInstallerMissing" xml:space="preserve">
+    <value>نصب‌کنندهٔ دستگاه‌های ضبط در {0} موجود نیست.</value>
+  </data>
+  <data name="ScreenRecorder.EditCommand" xml:space="preserve">
+    <value>ویرایش فرمان تولیدشده</value>
+  </data>
+  <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
+    <value>پرونده‌های اجرایی</value>
+  </data>
+  <data name="ScreenRecorder.ExecutablePath" xml:space="preserve">
+    <value>مسیر پروندهٔ اجرایی</value>
+  </data>
+  <data name="ScreenRecorder.FFmpegCommand" xml:space="preserve">
+    <value>فرمان FFmpeg</value>
+  </data>
+  <data name="ScreenRecorder.FrameRate" xml:space="preserve">
+    <value>نرخ فریم (FPS)</value>
+  </data>
+  <data name="ScreenRecorder.HardwareEncoder" xml:space="preserve">
+    <value>الزام رمزگذار سخت‌افزاری</value>
+  </data>
+  <data name="ScreenRecorder.LimitDuration" xml:space="preserve">
+    <value>محدودکردن مدت</value>
+  </data>
+  <data name="ScreenRecorder.Manual" xml:space="preserve">
+    <value>دستی</value>
+  </data>
+  <data name="ScreenRecorder.Microphone" xml:space="preserve">
+    <value>میکروفون</value>
+  </data>
+  <data name="ScreenRecorder.Native" xml:space="preserve">
+    <value>بومی</value>
+  </data>
+  <data name="ScreenRecorder.None" xml:space="preserve">
+    <value>هیچ‌کدام</value>
+  </data>
+  <data name="ScreenRecorder.PaletteDiff" xml:space="preserve">
+    <value>پیکسل‌های تغییریافته</value>
+  </data>
+  <data name="ScreenRecorder.PaletteFull" xml:space="preserve">
+    <value>تمام ضبط</value>
+  </data>
+  <data name="ScreenRecorder.PaletteSingle" xml:space="preserve">
+    <value>به‌ازای هر فریم</value>
+  </data>
+  <data name="ScreenRecorder.RateControl" xml:space="preserve">
+    <value>کنترل نرخ</value>
+  </data>
+  <data name="ScreenRecorder.RefreshDevices" xml:space="preserve">
+    <value>تازه‌سازی دستگاه‌ها</value>
+  </data>
+  <data name="ScreenRecorder.ResetFFmpeg" xml:space="preserve">
+    <value>گزینه‌های ضبط FFmpeg بازنشانی شوند؟</value>
+  </data>
+  <data name="ScreenRecorder.Start" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="ScreenRecorder.StartAndStop" xml:space="preserve">
+    <value>شروع و توقف</value>
+  </data>
+  <data name="ScreenRecorder.StartDelay" xml:space="preserve">
+    <value>تأخیر شروع</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudio" xml:space="preserve">
+    <value>صدای سیستم</value>
+  </data>
+  <data name="ScreenRecorder.TwoPassEncoding" xml:space="preserve">
+    <value>ضبط بدون افت، سپس رمزگذاری</value>
+  </data>
+  <data name="ScreenRecorder.Video" xml:space="preserve">
+    <value>ویدیو</value>
+  </data>
 </root>
