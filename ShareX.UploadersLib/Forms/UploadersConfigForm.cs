@@ -32,6 +32,8 @@ using ShareX.UploadersLib.URLShorteners;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Media;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace ShareX.UploadersLib
@@ -78,6 +80,34 @@ namespace ShareX.UploadersLib
             Refresh();
         }
 
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            base.OnFormClosing(e);
+
+            if (e.Cancel || e.CloseReason != CloseReason.UserClosing || !IsAmazonS3ManualPartSizeEnabled ||
+                TrySaveAmazonS3PartSize())
+            {
+                return;
+            }
+
+            e.Cancel = true;
+            NavigateToTabPage(tpAmazonS3);
+            SetAmazonS3PartSizeError(true);
+            tpAmazonS3.ScrollControlIntoView(nudAmazonS3MultipartPartSize);
+            nudAmazonS3MultipartPartSize.Focus();
+
+            FLASHWINFO flash = new FLASHWINFO
+            {
+                cbSize = (uint)Marshal.SizeOf<FLASHWINFO>(),
+                hwnd = Handle,
+                dwFlags = (uint)FlashWindow.FLASHW_CAPTION,
+                uCount = 6,
+                dwTimeout = 70
+            };
+            NativeMethods.FlashWindowEx(ref flash);
+            SystemSounds.Beep.Play();
+        }
+
         private void InitializeControls()
         {
             if (!string.IsNullOrEmpty(Config.FilePath))
@@ -110,8 +140,9 @@ namespace ShareX.UploadersLib
             cbFTPSEncryption.Items.AddRange(Enum.GetNames(typeof(FTPSEncryption)));
             eiFTP.ObjectType = typeof(FTPAccount);
 
-            txtAmazonS3MultipartPartSize.HandleCreated += (sender, e) => txtAmazonS3MultipartPartSize.SetWatermark(
-                $"{AmazonS3Settings.MinMultipartPartSizeMiB}–{AmazonS3Settings.MaxMultipartPartSizeMiB}", true);
+            lblAmazonS3MultipartPartSizeError.Text = string.Format(lblAmazonS3MultipartPartSizeError.Text,
+                AmazonS3Settings.MinMultipartPartSizeMiB, AmazonS3Settings.MaxMultipartPartSizeMiB);
+            lblAmazonS3MultipartPartSizeError.ForeColor = ShareXResources.IsDarkTheme ? Color.LightCoral : Color.Firebrick;
 
             // Backblaze B2
             txtB2Bucket.HandleCreated += (sender, e) => txtB2Bucket.SetWatermark(Resources.txtB2BucketWatermark, true);
@@ -532,10 +563,10 @@ namespace ShareX.UploadersLib
             cbAmazonS3StorageClass.SelectedIndex = (int)Config.AmazonS3Settings.StorageClass;
             cbAmazonS3PublicACL.Checked = Config.AmazonS3Settings.SetPublicACL;
             cbAmazonS3SignedPayload.Checked = Config.AmazonS3Settings.SignedPayload;
+            nudAmazonS3MultipartPartSize.DisplaySavedSize(Config.AmazonS3Settings.MultipartPartSizeMiB);
             cbAmazonS3Multipart.Checked = Config.AmazonS3Settings.UseMultipartUpload;
             cbAmazonS3MultipartAutomatic.Checked = Config.AmazonS3Settings.MultipartAutomaticMode;
             nudAmazonS3MultipartConcurrency.SetValue(Config.AmazonS3Settings.MultipartConcurrency);
-            txtAmazonS3MultipartPartSize.Text = Config.AmazonS3Settings.MultipartPartSizeMiB.ToString();
             UpdateAmazonS3MultipartControls();
             cbAmazonS3StripExtensionImage.Checked = Config.AmazonS3Settings.RemoveExtensionImage;
             cbAmazonS3StripExtensionVideo.Checked = Config.AmazonS3Settings.RemoveExtensionVideo;
@@ -1994,13 +2025,30 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             Config.AmazonS3Settings.SignedPayload = cbAmazonS3SignedPayload.Checked;
         }
 
+        private bool IsAmazonS3ManualPartSizeEnabled => cbAmazonS3Multipart.Checked && !cbAmazonS3MultipartAutomatic.Checked;
+
         private void UpdateAmazonS3MultipartControls()
         {
             bool multipartEnabled = cbAmazonS3Multipart.Checked;
+            bool manualSizeEnabled = IsAmazonS3ManualPartSizeEnabled;
+
+            // Turning off manual sizing can leave an invalid edit in the field.
+            // Keep the last accepted size in the settings and restore it in the editor.
+            if (!manualSizeEnabled && nudAmazonS3MultipartPartSize.Enabled && !TrySaveAmazonS3PartSize())
+            {
+                AmazonS3Settings settings = Config.AmazonS3Settings;
+                if (!AmazonS3Settings.IsValidMultipartPartSizeMiB(settings.MultipartPartSizeMiB))
+                {
+                    settings.MultipartPartSizeMiB = AmazonS3Settings.DefaultMultipartPartSizeMiB;
+                }
+
+                nudAmazonS3MultipartPartSize.DisplaySavedSize(settings.MultipartPartSizeMiB);
+                SetAmazonS3PartSizeError(false);
+            }
+
             cbAmazonS3MultipartAutomatic.Enabled = multipartEnabled;
             lblAmazonS3MultipartConcurrency.Enabled = nudAmazonS3MultipartConcurrency.Enabled = multipartEnabled;
-            lblAmazonS3MultipartPartSize.Enabled = txtAmazonS3MultipartPartSize.Enabled =
-                multipartEnabled && !cbAmazonS3MultipartAutomatic.Checked;
+            lblAmazonS3MultipartPartSize.Enabled = nudAmazonS3MultipartPartSize.Enabled = manualSizeEnabled;
         }
 
         private void cbAmazonS3Multipart_CheckedChanged(object sender, EventArgs e)
@@ -2020,15 +2068,63 @@ However, there is a workaround. You can navigate to the Google Drive website in 
             Config.AmazonS3Settings.MultipartConcurrency = (int)nudAmazonS3MultipartConcurrency.Value;
         }
 
-        private void txtAmazonS3MultipartPartSize_Validated(object sender, EventArgs e)
+        private bool TryReadAmazonS3PartSize(out int partSizeMiB)
         {
-            if (int.TryParse(txtAmazonS3MultipartPartSize.Text, out int partSizeMiB) &&
-                AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB))
+            return int.TryParse(nudAmazonS3MultipartPartSize.Text, out partSizeMiB) &&
+                AmazonS3Settings.IsValidMultipartPartSizeMiB(partSizeMiB);
+        }
+
+        private bool TrySaveAmazonS3PartSize()
+        {
+            if (!TryReadAmazonS3PartSize(out int partSizeMiB))
             {
-                Config.AmazonS3Settings.MultipartPartSizeMiB = partSizeMiB;
+                return false;
             }
 
-            txtAmazonS3MultipartPartSize.Text = Config.AmazonS3Settings.MultipartPartSizeMiB.ToString();
+            Config.AmazonS3Settings.MultipartPartSizeMiB = partSizeMiB;
+            nudAmazonS3MultipartPartSize.DisplaySavedSize(partSizeMiB);
+            SetAmazonS3PartSizeError(false);
+            return true;
+        }
+
+        private void nudAmazonS3MultipartPartSize_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            e.Handled = !char.IsAsciiDigit(e.KeyChar) && !char.IsControl(e.KeyChar);
+        }
+
+        private void nudAmazonS3MultipartPartSize_TextChanged(object sender, EventArgs e)
+        {
+            if (lblAmazonS3MultipartPartSizeError.Visible && TryReadAmazonS3PartSize(out _))
+            {
+                SetAmazonS3PartSizeError(false);
+            }
+        }
+
+        private void nudAmazonS3MultipartPartSize_Validated(object sender, EventArgs e)
+        {
+            ValidateAmazonS3PartSizeEdit();
+        }
+
+        private void AmazonS3PartSizeBackground_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left && nudAmazonS3MultipartPartSize.ContainsFocus)
+            {
+                ValidateAmazonS3PartSizeEdit();
+            }
+        }
+
+        private void ValidateAmazonS3PartSizeEdit()
+        {
+            if (IsAmazonS3ManualPartSizeEnabled && !TrySaveAmazonS3PartSize())
+            {
+                SetAmazonS3PartSizeError(true);
+            }
+        }
+
+        private void SetAmazonS3PartSizeError(bool showError)
+        {
+            lblAmazonS3MultipartPartSizeError.Visible = showError;
+            nudAmazonS3MultipartPartSize.AccessibleDescription = showError ? lblAmazonS3MultipartPartSizeError.Text : null;
         }
 
         private void cbAmazonS3StripExtensionImage_CheckedChanged(object sender, EventArgs e)

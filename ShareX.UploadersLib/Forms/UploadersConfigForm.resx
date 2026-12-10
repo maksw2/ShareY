@@ -4539,6 +4539,9 @@ For example, if your bucket is called "bucket.example.com" then URL will be "htt
   <data name="lblAmazonS3MultipartPartSize.Text" xml:space="preserve">
     <value>Part size (MiB)</value>
   </data>
+  <data name="lblAmazonS3MultipartPartSizeError.Text" xml:space="preserve">
+    <value>Enter a part size from {0} to {1} MiB.</value>
+  </data>
   <data name="lblAmazonS3Endpoint.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
