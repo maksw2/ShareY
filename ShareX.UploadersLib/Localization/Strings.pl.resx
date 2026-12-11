@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>Przy rozmiarze {0:N0} MiB na część plik o rozmiarze {2:N2} GiB wymaga podziału na {1:N0} części. S3 pozwala na maksymalnie {3:N0} części.&#xA;Dla tego pliku użyj części o rozmiarze co najmniej {4:N0} MiB.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Przesyłanie do Amazon S3 nie powiodło się.</value>
   </data>

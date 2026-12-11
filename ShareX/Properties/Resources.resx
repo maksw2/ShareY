@@ -1170,10 +1170,10 @@ Please select a different hotkey or quit the conflicting application and reopen 
     <value>Cancel upload</value>
   </data>
   <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
-    <value>Open settings</value>
+    <value>Open S3 settings</value>
   </data>
   <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
-    <value>Multipart upload size limit</value>
+    <value>S3 upload needs larger parts</value>
   </data>
   <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
     <value>Use {0:N0} MiB this time</value>

@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3MultipartCancelUpload" xml:space="preserve">
+    <value>Скасувати завантаження</value>
+  </data>
+  <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
+    <value>Відкрити налаштування S3</value>
+  </data>
+  <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
+    <value>Для завантаження в S3 потрібні більші частини</value>
+  </data>
+  <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
+    <value>Цього разу використати {0:N0} MiB</value>
+  </data>
   <data name="ShareXIsMinimizedToTheSystemTray" xml:space="preserve">
     <value>ShareY згорнуто до системного лотка.</value>
   </data>

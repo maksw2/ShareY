@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>每个分片为 {0:N0} MiB 时，此 {2:N2} GiB 文件需要 {1:N0} 个分片。S3 最多允许 {3:N0} 个分片。&#xA;本次上传的分片大小至少应为 {4:N0} MiB。</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>上传到 Amazon S3 失败。</value>
   </data>

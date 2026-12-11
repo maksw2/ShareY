@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3MultipartCancelUpload" xml:space="preserve">
+    <value>Yüklemeyi iptal et</value>
+  </data>
+  <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
+    <value>S3 ayarlarını aç</value>
+  </data>
+  <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
+    <value>S3 yüklemesi daha büyük parçalar gerektiriyor</value>
+  </data>
+  <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
+    <value>Bu sefer {0:N0} MiB kullan</value>
+  </data>
   <data name="ShareXIsMinimizedToTheSystemTray" xml:space="preserve">
     <value>ShareY sistem tepsisine küçültüldü.</value>
   </data>

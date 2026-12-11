@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>Met {0:N0} MiB per deel zijn er {1:N0} delen nodig voor dit bestand van {2:N2} GiB. S3 staat maximaal {3:N0} delen toe.&#xA;Gebruik voor deze upload minstens {4:N0} MiB per deel.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Uploaden naar Amazon S3 is mislukt.</value>
   </data>

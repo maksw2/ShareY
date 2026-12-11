@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3MultipartCancelUpload" xml:space="preserve">
+    <value>Annuler l’envoi</value>
+  </data>
+  <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
+    <value>Ouvrir les paramètres S3</value>
+  </data>
+  <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
+    <value>L’envoi vers S3 nécessite des parties plus grandes</value>
+  </data>
+  <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
+    <value>Utiliser {0:N0} MiB cette fois</value>
+  </data>
   <data name="ShareXIsMinimizedToTheSystemTray" xml:space="preserve">
     <value>ShareY est réduit dans la zone de notification.</value>
   </data>

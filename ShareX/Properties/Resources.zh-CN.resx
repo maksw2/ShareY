@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3MultipartCancelUpload" xml:space="preserve">
+    <value>取消上传</value>
+  </data>
+  <data name="AmazonS3MultipartOpenSettings" xml:space="preserve">
+    <value>打开 S3 设置</value>
+  </data>
+  <data name="AmazonS3MultipartSizeLimit" xml:space="preserve">
+    <value>上传到 S3 需要更大的分片</value>
+  </data>
+  <data name="AmazonS3MultipartUseSizeThisTime" xml:space="preserve">
+    <value>本次使用 {0:N0} MiB</value>
+  </data>
   <data name="ShareXIsMinimizedToTheSystemTray" xml:space="preserve">
     <value>ShareY 已最小化到系统托盘。</value>
   </data>

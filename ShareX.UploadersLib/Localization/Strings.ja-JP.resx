@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>パートサイズが {0:N0} MiB の場合、この {2:N2} GiB のファイルには {1:N0} 個のパートが必要です。S3 の上限は {3:N0} 個です。&#xA;このアップロードでは、パートサイズを {4:N0} MiB 以上にしてください。</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Amazon S3 へのアップロードに失敗しました。</value>
   </data>

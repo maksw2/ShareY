@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>每個分段為 {0:N0} MiB 時，這個 {2:N2} GiB 的檔案需要 {1:N0} 個分段。S3 最多允許 {3:N0} 個分段。&#xA;這次上傳的分段大小至少須為 {4:N0} MiB。</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>上傳到 Amazon S3 失敗。</value>
   </data>

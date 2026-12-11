@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>Con {0:N0} MiB por parte, este archivo de {2:N2} GiB necesita {1:N0} partes. S3 admite hasta {3:N0} partes.&#xA;Usa al menos {4:N0} MiB por parte para esta subida.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Error al cargar en Amazon S3.</value>
   </data>

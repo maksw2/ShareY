@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>За розміру частини {0:N0} MiB кількість частин для файлу розміром {2:N2} GiB становитиме {1:N0}. S3 дозволяє до {3:N0} частин.&#xA;Для цього завантаження використайте частини розміром щонайменше {4:N0} MiB.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Не вдалося передати файл до Amazon S3.</value>
   </data>

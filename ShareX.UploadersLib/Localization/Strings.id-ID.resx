@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>Dengan ukuran {0:N0} MiB per bagian, berkas {2:N2} GiB ini memerlukan {1:N0} bagian. S3 mengizinkan hingga {3:N0} bagian.&#xA;Gunakan setidaknya {4:N0} MiB per bagian untuk unggahan ini.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Pengunggahan ke Amazon S3 gagal.</value>
   </data>

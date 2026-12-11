@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
+    <value>Parça başına {0:N0} MiB kullanıldığında bu {2:N2} GiB dosya için {1:N0} parça gerekiyor. S3 en fazla {3:N0} parçaya izin veriyor.&#xA;Bu yükleme için parça başına en az {4:N0} MiB kullanın.</value>
+  </data>
   <data name="AmazonS3_Upload_failed" xml:space="preserve">
     <value>Amazon S3'e yükleme başarısız oldu.</value>
   </data>

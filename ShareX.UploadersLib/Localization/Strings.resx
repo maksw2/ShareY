@@ -62,7 +62,7 @@
     <value>The {0:N2} GiB file exceeds the maximum S3 multipart upload size of {1:N2} GiB. Upload a smaller file.</value>
   </data>
   <data name="AmazonS3_Multipart_part_count_limit" xml:space="preserve">
-    <value>The configured part size of {0:N0} MiB would require {1:N0} parts to upload this {2:N2} GiB file.&#xA;Amazon S3 allows a maximum of {3:N0} parts per upload.&#xA;Change the part size to at least {4:N0} MiB for the upload to proceed.</value>
+    <value>At {0:N0} MiB per part, this {2:N2} GiB file needs {1:N0} parts. S3 allows up to {3:N0} parts.&#xA;Use at least {4:N0} MiB per part for this upload.</value>
   </data>
   <data name="AmazonS3_Multipart_part_size_out_of_range" xml:space="preserve">
     <value>Set the manual S3 part size to a whole number between {0:N0} and {1:N0} MiB or enable Automatic mode in Destination settings.</value>
