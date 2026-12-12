@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>Modifier la commande générée</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>Sélectionnez un exécutable FFmpeg (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>Fichiers exécutables</value>
   </data>
@@ -787,7 +790,7 @@
     <value>Microphone</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>Natif</value>
+    <value>Intégré</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>Aucun</value>

@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>ویرایش فرمان تولیدشده</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>یک پروندهٔ اجرایی FFmpeg (.exe) انتخاب کنید.</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>پرونده‌های اجرایی</value>
   </data>
@@ -787,7 +790,7 @@
     <value>میکروفون</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>بومی</value>
+    <value>داخلی</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>هیچ‌کدام</value>

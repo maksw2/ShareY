@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>Редактировать сгенерированную команду</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>Выберите исполняемый файл FFmpeg (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>Исполняемые файлы</value>
   </data>
@@ -787,7 +790,7 @@
     <value>Микрофон</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>Встроенное</value>
+    <value>Встроенный</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>Нет</value>

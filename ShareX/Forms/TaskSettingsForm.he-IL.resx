@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>עריכת הפקודה שנוצרה</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>יש לבחור קובץ הפעלה של FFmpeg (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>קובצי הפעלה</value>
   </data>

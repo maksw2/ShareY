@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>生成されたコマンドを編集</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>FFmpeg の実行ファイル (.exe) を選択してください。</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>実行可能ファイル</value>
   </data>
@@ -787,7 +790,7 @@
     <value>マイク</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>ネイティブ</value>
+    <value>内蔵</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>なし</value>

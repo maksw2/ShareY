@@ -763,6 +763,9 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>Gegenereerde opdracht bewerken</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>Kies een uitvoerbaar FFmpeg-bestand (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>Uitvoerbare bestanden</value>
   </data>
@@ -788,7 +791,7 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
     <value>Microfoon</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>Systeemeigen</value>
+    <value>Ingebouwd</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>Geen</value>

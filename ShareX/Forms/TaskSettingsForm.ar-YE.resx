@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>تحرير الأمر المُنشأ</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>اختر ملف FFmpeg تنفيذيًا (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>الملفات التنفيذية</value>
   </data>
@@ -787,7 +790,7 @@
     <value>الميكروفون</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>أصلي</value>
+    <value>مدمج</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>بلا</value>

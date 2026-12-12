@@ -762,6 +762,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>생성된 명령 편집</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>FFmpeg 실행 파일 (.exe)을 선택하세요.</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>실행 파일</value>
   </data>
@@ -787,7 +790,7 @@
     <value>마이크</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>네이티브</value>
+    <value>내장</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>없음</value>

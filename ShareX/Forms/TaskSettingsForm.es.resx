@@ -763,6 +763,9 @@ Agregar efectos de imagen".</value>
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>Editar el comando generado</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>Selecciona un ejecutable de FFmpeg (.exe).</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>Archivos ejecutables</value>
   </data>
@@ -788,7 +791,7 @@ Agregar efectos de imagen".</value>
     <value>Micrófono</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>Nativo</value>
+    <value>Integrado</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>Ninguno</value>

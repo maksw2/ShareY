@@ -761,6 +761,9 @@
   <data name="ScreenRecorder.EditCommand" xml:space="preserve">
     <value>編輯產生的命令</value>
   </data>
+  <data name="ScreenRecorder.ExecutableRequired" xml:space="preserve">
+    <value>請選擇 FFmpeg 執行檔 (.exe)。</value>
+  </data>
   <data name="ScreenRecorder.ExecutableFiles" xml:space="preserve">
     <value>執行檔</value>
   </data>
@@ -786,7 +789,7 @@
     <value>麥克風</value>
   </data>
   <data name="ScreenRecorder.Native" xml:space="preserve">
-    <value>原生</value>
+    <value>內建</value>
   </data>
   <data name="ScreenRecorder.None" xml:space="preserve">
     <value>無</value>
