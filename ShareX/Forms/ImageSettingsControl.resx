@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="grpPrimary.Text" xml:space="preserve">
+    <value>Primary format</value>
+  </data>
+  <data name="btnAdd.Text" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="btnRemove.Text" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="btnUp.Text" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="btnDown.Text" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="lblCondition.Text" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="lblThreshold.Text" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="grpFallback.Text" xml:space="preserve">
+    <value>Fallback rules</value>
+  </data>
+  <data name="lblRuleOrder.Text" xml:space="preserve">
+    <value>Rules are checked in order. The first matching rule is used.</value>
+  </data>
+  <data name="lblFileExists.Text" xml:space="preserve">
+    <value>If the file already exists</value>
+  </data>
+  <data name="EncodedSizeAbove" xml:space="preserve">
+    <value>Encoded size is above</value>
+  </data>
+  <data name="WidthAbove" xml:space="preserve">
+    <value>Width is above</value>
+  </data>
+  <data name="HeightAbove" xml:space="preserve">
+    <value>Height is above</value>
+  </data>
+  <data name="HasTransparency" xml:space="preserve">
+    <value>Image has transparency</value>
+  </data>
+  <data name="IsOpaque" xml:space="preserve">
+    <value>Image is fully opaque</value>
+  </data>
+  <data name="SizeThreshold" xml:space="preserve">
+    <value>Size (KB)</value>
+  </data>
+  <data name="DimensionThreshold" xml:space="preserve">
+    <value>Size (pixels)</value>
+  </data>
+  <data name="SizeRule" xml:space="preserve">
+    <value>{0} {1:N0} KB → {2}</value>
+  </data>
+  <data name="DimensionRule" xml:space="preserve">
+    <value>{0} {1:N0} px → {2}</value>
+  </data>
+  <data name="TransparencyRule" xml:space="preserve">
+    <value>{0} → {1}</value>
+  </data>
+</root>

@@ -104,21 +104,7 @@
             tcImage = new System.Windows.Forms.TabControl();
             tpQuality = new System.Windows.Forms.TabPage();
             pImage = new System.Windows.Forms.Panel();
-            cbImageAutoJPEGQuality = new System.Windows.Forms.CheckBox();
-            cbImagePNGBitDepth = new System.Windows.Forms.ComboBox();
-            lblImagePNGBitDepth = new System.Windows.Forms.Label();
-            cbImageAutoUseJPEG = new System.Windows.Forms.CheckBox();
-            lblImageFormat = new System.Windows.Forms.Label();
-            cbImageFileExist = new System.Windows.Forms.ComboBox();
-            lblImageFileExist = new System.Windows.Forms.Label();
-            nudImageAutoUseJPEGSize = new System.Windows.Forms.NumericUpDown();
-            lblImageSizeLimitHint = new System.Windows.Forms.Label();
-            nudImageJPEGQuality = new System.Windows.Forms.NumericUpDown();
-            cbImageFormat = new System.Windows.Forms.ComboBox();
-            lblImageJPEGQualityHint = new System.Windows.Forms.Label();
-            lblImageGIFQuality = new System.Windows.Forms.Label();
-            lblImageJPEGQuality = new System.Windows.Forms.Label();
-            cbImageGIFQuality = new System.Windows.Forms.ComboBox();
+            imageSettings = new ImageSettingsControl();
             cbOverrideImageSettings = new System.Windows.Forms.CheckBox();
             tpEffects = new System.Windows.Forms.TabPage();
             cbUseRandomImageEffect = new System.Windows.Forms.CheckBox();
@@ -313,8 +299,6 @@
             tcImage.SuspendLayout();
             tpQuality.SuspendLayout();
             pImage.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudImageAutoUseJPEGSize).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudImageJPEGQuality).BeginInit();
             tpEffects.SuspendLayout();
             tpThumbnail.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudThumbnailHeight).BeginInit();
@@ -912,120 +896,15 @@
             // 
             // pImage
             // 
-            pImage.Controls.Add(cbImageAutoJPEGQuality);
-            pImage.Controls.Add(cbImagePNGBitDepth);
-            pImage.Controls.Add(lblImagePNGBitDepth);
-            pImage.Controls.Add(cbImageAutoUseJPEG);
-            pImage.Controls.Add(lblImageFormat);
-            pImage.Controls.Add(cbImageFileExist);
-            pImage.Controls.Add(lblImageFileExist);
-            pImage.Controls.Add(nudImageAutoUseJPEGSize);
-            pImage.Controls.Add(lblImageSizeLimitHint);
-            pImage.Controls.Add(nudImageJPEGQuality);
-            pImage.Controls.Add(cbImageFormat);
-            pImage.Controls.Add(lblImageJPEGQualityHint);
-            pImage.Controls.Add(lblImageGIFQuality);
-            pImage.Controls.Add(lblImageJPEGQuality);
-            pImage.Controls.Add(cbImageGIFQuality);
+            pImage.AutoScroll = true;
+            pImage.Controls.Add(imageSettings);
             resources.ApplyResources(pImage, "pImage");
             pImage.Name = "pImage";
             // 
-            // cbImageAutoJPEGQuality
+            // imageSettings
             // 
-            resources.ApplyResources(cbImageAutoJPEGQuality, "cbImageAutoJPEGQuality");
-            cbImageAutoJPEGQuality.Name = "cbImageAutoJPEGQuality";
-            cbImageAutoJPEGQuality.UseVisualStyleBackColor = true;
-            cbImageAutoJPEGQuality.CheckedChanged += cbImageAutoJPEGQuality_CheckedChanged;
-            // 
-            // cbImagePNGBitDepth
-            // 
-            cbImagePNGBitDepth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cbImagePNGBitDepth.FormattingEnabled = true;
-            resources.ApplyResources(cbImagePNGBitDepth, "cbImagePNGBitDepth");
-            cbImagePNGBitDepth.Name = "cbImagePNGBitDepth";
-            cbImagePNGBitDepth.SelectedIndexChanged += cbImagePNGBitDepth_SelectedIndexChanged;
-            // 
-            // lblImagePNGBitDepth
-            // 
-            resources.ApplyResources(lblImagePNGBitDepth, "lblImagePNGBitDepth");
-            lblImagePNGBitDepth.Name = "lblImagePNGBitDepth";
-            // 
-            // cbImageAutoUseJPEG
-            // 
-            resources.ApplyResources(cbImageAutoUseJPEG, "cbImageAutoUseJPEG");
-            cbImageAutoUseJPEG.Name = "cbImageAutoUseJPEG";
-            cbImageAutoUseJPEG.UseVisualStyleBackColor = true;
-            cbImageAutoUseJPEG.CheckedChanged += cbImageAutoUseJPEG_CheckedChanged;
-            // 
-            // lblImageFormat
-            // 
-            resources.ApplyResources(lblImageFormat, "lblImageFormat");
-            lblImageFormat.Name = "lblImageFormat";
-            // 
-            // cbImageFileExist
-            // 
-            cbImageFileExist.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cbImageFileExist.FormattingEnabled = true;
-            resources.ApplyResources(cbImageFileExist, "cbImageFileExist");
-            cbImageFileExist.Name = "cbImageFileExist";
-            cbImageFileExist.SelectedIndexChanged += cbImageFileExist_SelectedIndexChanged;
-            // 
-            // lblImageFileExist
-            // 
-            resources.ApplyResources(lblImageFileExist, "lblImageFileExist");
-            lblImageFileExist.Name = "lblImageFileExist";
-            // 
-            // nudImageAutoUseJPEGSize
-            // 
-            resources.ApplyResources(nudImageAutoUseJPEGSize, "nudImageAutoUseJPEGSize");
-            nudImageAutoUseJPEGSize.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
-            nudImageAutoUseJPEGSize.Minimum = new decimal(new int[] { 100, 0, 0, 0 });
-            nudImageAutoUseJPEGSize.Name = "nudImageAutoUseJPEGSize";
-            nudImageAutoUseJPEGSize.Value = new decimal(new int[] { 2048, 0, 0, 0 });
-            nudImageAutoUseJPEGSize.ValueChanged += nudImageAutoUseJPEGSize_ValueChanged;
-            // 
-            // lblImageSizeLimitHint
-            // 
-            resources.ApplyResources(lblImageSizeLimitHint, "lblImageSizeLimitHint");
-            lblImageSizeLimitHint.Name = "lblImageSizeLimitHint";
-            // 
-            // nudImageJPEGQuality
-            // 
-            resources.ApplyResources(nudImageJPEGQuality, "nudImageJPEGQuality");
-            nudImageJPEGQuality.Name = "nudImageJPEGQuality";
-            nudImageJPEGQuality.Value = new decimal(new int[] { 90, 0, 0, 0 });
-            nudImageJPEGQuality.ValueChanged += nudImageJPEGQuality_ValueChanged;
-            // 
-            // cbImageFormat
-            // 
-            cbImageFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cbImageFormat.FormattingEnabled = true;
-            resources.ApplyResources(cbImageFormat, "cbImageFormat");
-            cbImageFormat.Name = "cbImageFormat";
-            cbImageFormat.SelectedIndexChanged += cbImageFormat_SelectedIndexChanged;
-            // 
-            // lblImageJPEGQualityHint
-            // 
-            resources.ApplyResources(lblImageJPEGQualityHint, "lblImageJPEGQualityHint");
-            lblImageJPEGQualityHint.Name = "lblImageJPEGQualityHint";
-            // 
-            // lblImageGIFQuality
-            // 
-            resources.ApplyResources(lblImageGIFQuality, "lblImageGIFQuality");
-            lblImageGIFQuality.Name = "lblImageGIFQuality";
-            // 
-            // lblImageJPEGQuality
-            // 
-            resources.ApplyResources(lblImageJPEGQuality, "lblImageJPEGQuality");
-            lblImageJPEGQuality.Name = "lblImageJPEGQuality";
-            // 
-            // cbImageGIFQuality
-            // 
-            cbImageGIFQuality.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cbImageGIFQuality.FormattingEnabled = true;
-            resources.ApplyResources(cbImageGIFQuality, "cbImageGIFQuality");
-            cbImageGIFQuality.Name = "cbImageGIFQuality";
-            cbImageGIFQuality.SelectedIndexChanged += cbImageGIFQuality_SelectedIndexChanged;
+            imageSettings.Dock = System.Windows.Forms.DockStyle.Top;
+            imageSettings.Name = "imageSettings";
             // 
             // cbOverrideImageSettings
             // 
@@ -2364,8 +2243,6 @@
             tpQuality.PerformLayout();
             pImage.ResumeLayout(false);
             pImage.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)nudImageAutoUseJPEGSize).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudImageJPEGQuality).EndInit();
             tpEffects.ResumeLayout(false);
             tpEffects.PerformLayout();
             tpThumbnail.ResumeLayout(false);
@@ -2450,15 +2327,6 @@
         private System.Windows.Forms.TabPage tpCapture;
         private System.Windows.Forms.TabControl tcImage;
         private System.Windows.Forms.TabPage tpQuality;
-        private System.Windows.Forms.Label lblImageFormat;
-        private System.Windows.Forms.Label lblImageSizeLimitHint;
-        private System.Windows.Forms.ComboBox cbImageFormat;
-        private System.Windows.Forms.Label lblImageJPEGQualityHint;
-        private System.Windows.Forms.Label lblImageJPEGQuality;
-        private System.Windows.Forms.ComboBox cbImageGIFQuality;
-        private System.Windows.Forms.Label lblImageGIFQuality;
-        private System.Windows.Forms.NumericUpDown nudImageJPEGQuality;
-        private System.Windows.Forms.NumericUpDown nudImageAutoUseJPEGSize;
         private System.Windows.Forms.TabPage tpEffects;
         private System.Windows.Forms.TabControl tcCapture;
         private System.Windows.Forms.TabPage tpCaptureGeneral;
@@ -2526,8 +2394,6 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiFileUploaders;
         private System.Windows.Forms.ToolStripMenuItem tsmiURLShorteners;
         private System.Windows.Forms.ToolStripMenuItem tsmiURLSharingServices;
-        private System.Windows.Forms.ComboBox cbImageFileExist;
-        private System.Windows.Forms.Label lblImageFileExist;
         private System.Windows.Forms.TabPage tpThumbnail;
         private System.Windows.Forms.Label lblThumbnailHeight;
         private System.Windows.Forms.Label lblThumbnailWidth;
@@ -2546,6 +2412,7 @@
         private System.Windows.Forms.Label lblCaptureShadowOffset;
         private HelpersLib.TabToTreeView tttvMain;
         private System.Windows.Forms.Panel pImage;
+        private ImageSettingsControl imageSettings;
         private System.Windows.Forms.Panel pCapture;
         private System.Windows.Forms.ComboBox cbCustomUploaders;
         private System.Windows.Forms.CheckBox cbOverrideCustomUploader;
@@ -2603,7 +2470,6 @@
         private System.Windows.Forms.CheckBox cbRegionCaptureIsFixedSize;
         private System.Windows.Forms.NumericUpDown nudRegionCaptureFixedSizeHeight;
         private System.Windows.Forms.CheckBox cbRegionCaptureShowFPS;
-        private System.Windows.Forms.CheckBox cbImageAutoUseJPEG;
         private System.Windows.Forms.Panel pTools;
         private System.Windows.Forms.TextBox txtToolsScreenColorPickerFormat;
         private System.Windows.Forms.Label lblToolsScreenColorPickerFormat;
@@ -2619,8 +2485,6 @@
         private System.Windows.Forms.Label lblUploaderFiltersExtensionsExample;
         private System.Windows.Forms.Label lblUploaderFiltersExtensions;
         private System.Windows.Forms.TextBox txtUploaderFiltersExtensions;
-        private System.Windows.Forms.ComboBox cbImagePNGBitDepth;
-        private System.Windows.Forms.Label lblImagePNGBitDepth;
         private System.Windows.Forms.Button btnWatchFolderEdit;
         private System.Windows.Forms.CheckBox cbFileUploadReplaceProblematicCharacters;
         private System.Windows.Forms.TabPage tpOCR;
@@ -2680,7 +2544,6 @@
         private System.Windows.Forms.Label lblToastWindowFadeDurationSeconds;
         private System.Windows.Forms.Label lblToastWindowDurationSeconds;
         private System.Windows.Forms.Button btnActions;
-        private System.Windows.Forms.CheckBox cbImageAutoJPEGQuality;
         private System.Windows.Forms.Label lblTask;
         private System.Windows.Forms.CheckBox cbToastWindowAutoHide;
         private System.Windows.Forms.NumericUpDown nudRegionCaptureFPSLimit;

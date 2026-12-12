@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="cbLink.Text" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="lblPNGMode.Text" xml:space="preserve">
+    <value>Color mode</value>
+  </data>
+  <data name="lblPNGCompression.Text" xml:space="preserve">
+    <value>Compression level</value>
+  </data>
+  <data name="lblPNGFilter.Text" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="lblJPEGValue.Text" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="cbJPEGFit.Text" xml:space="preserve">
+    <value>Fit JPEG to target size</value>
+  </data>
+  <data name="lblJPEGSubsampling.Text" xml:space="preserve">
+    <value>Chroma subsampling</value>
+  </data>
+  <data name="lblGIFColor.Text" xml:space="preserve">
+    <value>Color quantization</value>
+  </data>
+  <data name="lblBMPDepth.Text" xml:space="preserve">
+    <value>Color depth</value>
+  </data>
+  <data name="lblCompressionType.Text" xml:space="preserve">
+    <value>Compression type</value>
+  </data>
+  <data name="cbLossless.Text" xml:space="preserve">
+    <value>Lossless</value>
+  </data>
+  <data name="lblWebPQuality.Text" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="lblWebPEffort.Text" xml:space="preserve">
+    <value>Compression effort</value>
+  </data>
+  <data name="lblFormat.Text" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="DefaultChoice" xml:space="preserve">
+    <value>{0} (default)</value>
+  </data>
+  <data name="PNGModePreserve" xml:space="preserve">
+    <value>Preserve input</value>
+  </data>
+  <data name="PNGModeAutomatic" xml:space="preserve">
+    <value>Automatic (drop alpha when absent)</value>
+  </data>
+  <data name="PNGModeGrayscale" xml:space="preserve">
+    <value>Grayscale (8 bits per pixel)</value>
+  </data>
+  <data name="JPEGQuality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="JPEGTarget" xml:space="preserve">
+    <value>Target size (KB)</value>
+  </data>
+  <data name="LinkEnabled" xml:space="preserve">
+    <value>Unlink encoder settings from the primary format</value>
+  </data>
+  <data name="LinkDisabled" xml:space="preserve">
+    <value>Link encoder settings to the primary format</value>
+  </data>
+</root>

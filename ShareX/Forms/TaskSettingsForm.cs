@@ -48,7 +48,6 @@ namespace ShareX
             InitializeComponent();
             TaskSettings = hotkeySetting;
             IsDefault = isDefault;
-            InitializeImageEncoderSettings();
             screenRecorderSettings.Bind(TaskSettings.CaptureSettings);
             ShareXResources.ApplyTheme(this, true);
 
@@ -230,20 +229,7 @@ namespace ShareX
 
             #region General
 
-            cbImageFormat.Items.AddRange(Enum.GetNames(typeof(EImageFormat)));
-            cbImageFormat.SelectedIndex = (int)TaskSettings.ImageSettings.ImageFormat;
-            cbImagePNGBitDepth.Items.AddRange(Helpers.GetLocalizedEnumDescriptions<PNGBitDepth>());
-            cbImagePNGBitDepth.SelectedIndex = (int)TaskSettings.ImageSettings.ImagePNGBitDepth;
-            nudImageJPEGQuality.SetValue(TaskSettings.ImageSettings.ImageJPEGQuality);
-            InitializeGIFQualityOptions();
-            cbImageAutoUseJPEG.Checked = TaskSettings.ImageSettings.ImageAutoUseJPEG;
-            nudImageAutoUseJPEGSize.Enabled = TaskSettings.ImageSettings.ImageAutoUseJPEG;
-            cbImageAutoJPEGQuality.Enabled = TaskSettings.ImageSettings.ImageAutoUseJPEG;
-            nudImageAutoUseJPEGSize.SetValue(TaskSettings.ImageSettings.ImageAutoUseJPEGSize);
-            cbImageAutoJPEGQuality.Checked = TaskSettings.ImageSettings.ImageAutoJPEGQuality;
-            cbImageFileExist.Items.Clear();
-            cbImageFileExist.Items.AddRange(Helpers.GetLocalizedEnumDescriptions<FileExistAction>());
-            cbImageFileExist.SelectedIndex = (int)TaskSettings.ImageSettings.FileExistAction;
+            imageSettings.Bind(TaskSettings.ImageSettings);
 
             #endregion General
 
@@ -948,52 +934,6 @@ namespace ShareX
         {
             TaskSettings.UseDefaultImageSettings = !cbOverrideImageSettings.Checked;
             UpdateDefaultSettingVisibility();
-        }
-
-        private void cbImageFormat_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImageFormat = (EImageFormat)cbImageFormat.SelectedIndex;
-            UpdateImageEncoderOptions();
-        }
-
-        private void cbImagePNGBitDepth_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImagePNGBitDepth = (PNGBitDepth)cbImagePNGBitDepth.SelectedIndex;
-        }
-
-        private void nudImageJPEGQuality_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImageJPEGQuality = (int)nudImageJPEGQuality.Value;
-        }
-
-        private void cbImageGIFQuality_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cbImageGIFQuality.SelectedIndex >= 0)
-            {
-                TaskSettings.ImageSettings.ImageGIFQuality = GIFQualityOptions[cbImageGIFQuality.SelectedIndex];
-            }
-        }
-
-        private void cbImageAutoUseJPEG_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImageAutoUseJPEG = cbImageAutoUseJPEG.Checked;
-            nudImageAutoUseJPEGSize.Enabled = TaskSettings.ImageSettings.ImageAutoUseJPEG;
-            cbImageAutoJPEGQuality.Enabled = TaskSettings.ImageSettings.ImageAutoUseJPEG;
-        }
-
-        private void nudImageAutoUseJPEGSize_ValueChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImageAutoUseJPEGSize = (int)nudImageAutoUseJPEGSize.Value;
-        }
-
-        private void cbImageAutoJPEGQuality_CheckedChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.ImageAutoJPEGQuality = cbImageAutoJPEGQuality.Checked;
-        }
-
-        private void cbImageFileExist_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            TaskSettings.ImageSettings.FileExistAction = (FileExistAction)cbImageFileExist.SelectedIndex;
         }
 
         private void cbShowImageEffectsWindowAfterCapture_CheckedChanged(object sender, EventArgs e)
