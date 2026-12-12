@@ -222,7 +222,8 @@ namespace ShareX
             }
             SetImageEncoderSliderRow(lblImageWebPQuality, tbImageWebPQuality, nudImageWebPQuality,
                 webp && !cbImageWebPLossless.Checked, ref top, width);
-            SetImageEncoderSliderRow(lblImageWebPEffort, tbImageWebPEffort, nudImageWebPEffort, webp, ref top, width);
+            SetImageEncoderSliderRow(lblImageWebPEffort, tbImageWebPEffort, nudImageWebPEffort,
+                webp && cbImageWebPLossless.Checked, ref top, width);
 
             top += 10;
             cbImageAutoUseJPEG.AutoSize = false;
