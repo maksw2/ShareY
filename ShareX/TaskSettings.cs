@@ -30,7 +30,6 @@ using ShareX.IndexerLib;
 using ShareX.MediaLib;
 using ShareX.ScreenCaptureLib;
 using ShareX.UploadersLib;
-using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -336,25 +335,53 @@ namespace ShareX
         #endregion
     }
 
-    public class TaskSettingsImage
+    public class TaskSettingsImage : ImageEncodingSettings
     {
         #region Image / General
 
-        public EImageFormat ImageFormat = EImageFormat.PNG;
-        public PNGBitDepth ImagePNGBitDepth = PNGBitDepth.Default;
-        public BMPBitDepth ImageBMPBitDepth = BMPBitDepth.Bit24;
-        public int ImagePNGCompressionLevel = 1;
-        public SKPngEncoderFilterFlags ImagePNGFilter = SKPngEncoderFilterFlags.AllFilters;
-        public int ImageJPEGQuality = 90;
-        public SKJpegEncoderDownsample ImageJPEGSubsampling = SKJpegEncoderDownsample.Downsample420;
-        public GIFQuality ImageGIFQuality = GIFQuality.Adaptive;
-        public int ImageWebPQuality = 90;
-        public bool ImageWebPLossless;
-        public int ImageWebPCompressionEffort = 100;
+        // A null list uses the JPEG fallback from existing task settings.
+        public List<ImageFallbackRule> ImageFallbackRules;
         public bool ImageAutoUseJPEG = true;
         public int ImageAutoUseJPEGSize = 2048;
         public bool ImageAutoJPEGQuality = false;
         public FileExistAction FileExistAction = FileExistAction.Ask;
+
+        internal List<ImageFallbackRule> GetFallbackRules()
+        {
+            if (ImageFallbackRules != null)
+            {
+                return ImageFallbackRules;
+            }
+
+            List<ImageFallbackRule> rules = new List<ImageFallbackRule>();
+            if (ImageAutoUseJPEG && ImageFormat != EImageFormat.JPEG)
+            {
+                ImageFallbackRule rule = new ImageFallbackRule() { Threshold = ImageAutoUseJPEGSize };
+                rule.Settings.CopyEncoderOptionsFrom(this);
+                rule.Settings.ImageJPEGFitToSize = ImageAutoJPEGQuality;
+                rule.Settings.ImageJPEGTargetSize = ImageAutoUseJPEGSize;
+                rule.Settings.ImageJPEGMinimumQuality = 70;
+                rules.Add(rule);
+            }
+
+            return rules;
+        }
+
+        internal void SynchronizeLinkedFallbacks()
+        {
+            if (ImageFallbackRules == null)
+            {
+                return;
+            }
+
+            foreach (ImageFallbackRule rule in ImageFallbackRules)
+            {
+                if (rule?.LinkEncoderOptions == true)
+                {
+                    rule.Settings?.CopyEncoderOptionsFrom(this);
+                }
+            }
+        }
 
         #endregion Image / General
 

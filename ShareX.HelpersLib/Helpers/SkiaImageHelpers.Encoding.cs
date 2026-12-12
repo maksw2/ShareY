@@ -167,7 +167,14 @@ public static partial class SkiaImageHelpers
 
         bool opaqueOutput = depth == PNGBitDepth.Bit24 || depth == PNGBitDepth.Automatic &&
             (bitmap.AlphaType == SKAlphaType.Opaque || !IsImageTransparent(bitmap));
-        if (opaqueOutput && (bitmap.AlphaType != SKAlphaType.Opaque ||
+        if (depth == PNGBitDepth.Grayscale8)
+        {
+            using SKBitmap grayscale = new(new SKImageInfo(bitmap.Width, bitmap.Height, SKColorType.Gray8, SKAlphaType.Opaque));
+            CopyGrayscalePixels(bitmap, grayscale);
+            using SKPixmap pixels = grayscale.PeekPixels();
+            encoded = pixels.Encode(output, options);
+        }
+        else if (opaqueOutput && (bitmap.AlphaType != SKAlphaType.Opaque ||
             bitmap.ColorType is not (SKColorType.Bgra8888 or SKColorType.Rgba8888)))
         {
             using SKBitmap opaque = new(new SKImageInfo(bitmap.Width, bitmap.Height, SKColorType.Bgra8888, SKAlphaType.Opaque));
@@ -200,6 +207,22 @@ public static partial class SkiaImageHelpers
 
         if (!encoded && !output.SizeLimitExceeded) throw new InvalidDataException("Image encoding failed: Png.");
         return encoded;
+    }
+
+    private static unsafe void CopyGrayscalePixels(SKBitmap bitmap, SKBitmap grayscale)
+    {
+        using SkiaPixelBuffer source = new(bitmap, true, PixelAccess.ReadOnly);
+        byte* target = (byte*)grayscale.GetPixels();
+        for (int y = 0; y < source.Height; y++)
+        {
+            Span<byte> row = new(target + y * grayscale.RowBytes, source.Width);
+            for (int x = 0; x < row.Length; x++)
+            {
+                ColorBgra pixel = source.GetPixel(x, y);
+                int gray = (299 * pixel.Red + 587 * pixel.Green + 114 * pixel.Blue + 500) / 1000;
+                row[x] = (byte)((gray * pixel.Alpha + 255 * (255 - pixel.Alpha) + 127) / 255);
+            }
+        }
     }
 
     private sealed class SizeLimitedWStream : SKManagedWStream

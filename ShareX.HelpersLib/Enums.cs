@@ -41,7 +41,8 @@ namespace ShareX.HelpersLib
         Default,
         Automatic,
         Bit32,
-        Bit24
+        Bit24,
+        Grayscale8
     }
 
     public enum BMPBitDepth // Localized

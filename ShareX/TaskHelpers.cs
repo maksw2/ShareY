@@ -382,15 +382,37 @@ namespace ShareX
         {
             using SKBitmap bitmap = SkiaBitmapInterop.ToSKBitmap(img);
             ImageData imageData = new ImageData();
-            EImageFormat imageFormat = Enum.IsDefined(taskSettings.ImageSettings.ImageFormat) ? taskSettings.ImageSettings.ImageFormat : EImageFormat.PNG;
-            bool autoUseJPEG = taskSettings.ImageSettings.ImageAutoUseJPEG && imageFormat != EImageFormat.JPEG;
-            long jpegSizeLimit = (long)taskSettings.ImageSettings.ImageAutoUseJPEGSize * 1000;
-            imageData.ImageStream = SaveImageAsStream(bitmap, imageFormat, taskSettings.ImageSettings.ImagePNGBitDepth,
-                taskSettings.ImageSettings.ImageJPEGQuality, taskSettings.ImageSettings.ImageGIFQuality,
-                GetPNGEncoderOptions(taskSettings.ImageSettings), taskSettings.ImageSettings.ImageJPEGSubsampling,
-                taskSettings.ImageSettings.ImageBMPBitDepth, GetWebPEncoderOptions(taskSettings.ImageSettings),
-                autoUseJPEG ? jpegSizeLimit : long.MaxValue, out bool pngSizeLimitExceeded);
+            TaskSettingsImage settings = taskSettings.ImageSettings;
+            EImageFormat imageFormat = Enum.IsDefined(settings.ImageFormat) ? settings.ImageFormat : EImageFormat.PNG;
             imageData.ImageFormat = imageFormat;
+
+            if (settings.ImageFallbackRules != null)
+            {
+                imageData.ImageStream = SaveImageAsStream(bitmap, imageFormat, settings, long.MaxValue, out _);
+                ImageFallbackRule rule = FindImageFallback(bitmap, imageData.ImageStream.Length, settings.ImageFallbackRules);
+                if (rule != null)
+                {
+                    ImageEncodingSettings encoder = rule.LinkEncoderOptions ? settings : rule.Settings;
+                    MemoryStream fallback = SaveImageAsStream(bitmap, rule.Settings.ImageFormat, encoder, long.MaxValue, out _);
+                    if (fallback.Length > 0)
+                    {
+                        imageData.ImageStream.Dispose();
+                        imageData.ImageStream = fallback;
+                        imageData.ImageFormat = rule.Settings.ImageFormat;
+                    }
+                    else
+                    {
+                        fallback.Dispose();
+                    }
+                }
+
+                return imageData;
+            }
+
+            bool autoUseJPEG = settings.ImageAutoUseJPEG && imageFormat != EImageFormat.JPEG;
+            long jpegSizeLimit = (long)settings.ImageAutoUseJPEGSize * 1000;
+            imageData.ImageStream = SaveImageAsStream(bitmap, imageFormat, settings,
+                autoUseJPEG ? jpegSizeLimit : long.MaxValue, out bool pngSizeLimitExceeded);
 
             if (autoUseJPEG && (pngSizeLimitExceeded || imageData.ImageStream.Length > jpegSizeLimit))
             {
@@ -398,15 +420,15 @@ namespace ShareX
 
                 using (SKBitmap newImage = SkiaImageHelpers.FillBackground(bitmap, Color.White))
                 {
-                    if (taskSettings.ImageSettings.ImageAutoJPEGQuality)
+                    if (settings.ImageAutoJPEGQuality)
                     {
                         imageData.ImageStream = SkiaImageHelpers.SaveJPEGAutoQuality(newImage,
-                            taskSettings.ImageSettings.ImageAutoUseJPEGSize * 1000, 2, 70, 100, taskSettings.ImageSettings.ImageJPEGSubsampling);
+                            (int)Math.Clamp(jpegSizeLimit, 0, int.MaxValue), 2, 70, 100, settings.ImageJPEGSubsampling);
                     }
                     else
                     {
-                        imageData.ImageStream = SkiaImageHelpers.SaveJPEG(newImage, taskSettings.ImageSettings.ImageJPEGQuality,
-                            taskSettings.ImageSettings.ImageJPEGSubsampling);
+                        imageData.ImageStream = SkiaImageHelpers.SaveJPEG(newImage, settings.ImageJPEGQuality,
+                            settings.ImageJPEGSubsampling);
                     }
                 }
 
@@ -414,6 +436,35 @@ namespace ShareX
             }
 
             return imageData;
+        }
+
+        private static ImageFallbackRule FindImageFallback(SKBitmap bitmap, long encodedSize, List<ImageFallbackRule> rules)
+        {
+            bool? hasTransparency = null;
+            foreach (ImageFallbackRule rule in rules)
+            {
+                if (rule?.Settings == null || !Enum.IsDefined(rule.Settings.ImageFormat))
+                {
+                    continue;
+                }
+
+                bool matches = rule.Condition switch
+                {
+                    ImageFallbackCondition.EncodedSizeAbove => encodedSize > (long)rule.Threshold * 1000,
+                    ImageFallbackCondition.WidthAbove => bitmap.Width > rule.Threshold,
+                    ImageFallbackCondition.HeightAbove => bitmap.Height > rule.Threshold,
+                    ImageFallbackCondition.HasTransparency => hasTransparency ??= SkiaImageHelpers.IsImageTransparent(bitmap),
+                    ImageFallbackCondition.IsOpaque => !(hasTransparency ??= SkiaImageHelpers.IsImageTransparent(bitmap)),
+                    _ => false
+                };
+
+                if (matches)
+                {
+                    return rule;
+                }
+            }
+
+            return null;
         }
 
         public static string CreateThumbnail(Bitmap bmp, string folder, string fileName, TaskSettings taskSettings)
@@ -443,19 +494,29 @@ namespace ShareX
         public static MemoryStream SaveImageAsStream(Image img, EImageFormat imageFormat, TaskSettings taskSettings)
         {
             using SKBitmap bitmap = SkiaBitmapInterop.ToSKBitmap(img);
-            return SaveImageAsStream(bitmap, imageFormat, taskSettings.ImageSettings.ImagePNGBitDepth,
-                taskSettings.ImageSettings.ImageJPEGQuality, taskSettings.ImageSettings.ImageGIFQuality,
-                GetPNGEncoderOptions(taskSettings.ImageSettings), taskSettings.ImageSettings.ImageJPEGSubsampling,
-                taskSettings.ImageSettings.ImageBMPBitDepth, GetWebPEncoderOptions(taskSettings.ImageSettings), long.MaxValue, out _);
+            return SaveImageAsStream(bitmap, imageFormat, taskSettings.ImageSettings, long.MaxValue, out _);
         }
 
-        private static SKWebpEncoderOptions GetWebPEncoderOptions(TaskSettingsImage settings)
+        private static MemoryStream SaveImageAsStream(SKBitmap bitmap, EImageFormat format, ImageEncodingSettings settings,
+            long pngSizeLimit, out bool pngSizeLimitExceeded)
         {
-            return SkiaImageHelpers.GetWebPEncoderOptions(settings.ImageWebPQuality, settings.ImageWebPLossless,
-                settings.ImageWebPCompressionEffort);
+            pngSizeLimitExceeded = false;
+            if (format == EImageFormat.JPEG && settings.ImageJPEGFitToSize)
+            {
+                using SKBitmap opaque = SkiaImageHelpers.FillBackground(bitmap, Color.White);
+                int targetSize = (int)Math.Clamp((long)settings.ImageJPEGTargetSize * 1000, 1000, int.MaxValue);
+                return SkiaImageHelpers.SaveJPEGAutoQuality(opaque, targetSize, 2, settings.ImageJPEGMinimumQuality, 100,
+                    settings.ImageJPEGSubsampling);
+            }
+
+            SKWebpEncoderOptions webpOptions = SkiaImageHelpers.GetWebPEncoderOptions(settings.ImageWebPQuality,
+                settings.ImageWebPLossless, settings.ImageWebPCompressionEffort);
+            return SaveImageAsStream(bitmap, format, settings.ImagePNGBitDepth, settings.ImageJPEGQuality,
+                settings.ImageGIFQuality, GetPNGEncoderOptions(settings), settings.ImageJPEGSubsampling,
+                settings.ImageBMPBitDepth, webpOptions, pngSizeLimit, out pngSizeLimitExceeded);
         }
 
-        private static SKPngEncoderOptions GetPNGEncoderOptions(TaskSettingsImage settings)
+        private static SKPngEncoderOptions GetPNGEncoderOptions(ImageEncodingSettings settings)
         {
             SKPngEncoderFilterFlags filter = settings.ImagePNGFilter switch
             {

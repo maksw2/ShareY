@@ -2842,6 +2842,13 @@ namespace ShareX.HelpersLib
 
         public static void SavePNG(Image img, Stream stream, PNGBitDepth bitDepth)
         {
+            if (bitDepth == PNGBitDepth.Grayscale8)
+            {
+                using SKBitmap bitmap = SkiaBitmapInterop.ToSKBitmap(img);
+                SkiaImageHelpers.SavePNG(bitmap, stream, bitDepth);
+                return;
+            }
+
             if (bitDepth == PNGBitDepth.Automatic)
             {
                 if (IsImageTransparent((Bitmap)img))
