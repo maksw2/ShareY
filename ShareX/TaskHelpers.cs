@@ -1832,6 +1832,13 @@ namespace ShareX
 
             string ffmpegPath = taskSettings.CaptureSettings.FFmpegOptions.FFmpegPath;
 
+            if (!FFmpegCLIManager.IsExecutablePath(ffmpegPath))
+            {
+                MessageBox.Show(ScreenRecorderSettingsControl.ExecutableRequired,
+                    "ShareX - " + Resources.FFmpegIsMissing, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
             if (!File.Exists(ffmpegPath))
             {
                 MessageBox.Show(Resources.FFmpegDoesNotExistAtTheFollowingPath + "\r\n" + ffmpegPath,

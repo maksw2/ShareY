@@ -39,19 +39,16 @@ using System.Windows.Forms;
 
 namespace ShareX
 {
-    internal sealed class ScreenRecorderSettingsControl : UserControl
+    public sealed partial class ScreenRecorderSettingsControl : UserControl
     {
         private static readonly ComponentResourceManager resources = new(typeof(TaskSettingsForm));
         private static readonly ComponentResourceManager ffmpegResources = new(typeof(FFmpegOptionsForm));
         private static readonly FFmpegOptions defaultFFmpeg = new();
 
-        private readonly TaskSettingsCapture settings;
+        private readonly List<Action> loadValues = new();
         private readonly List<(Control Control, Func<bool> Visible)> conditionalControls = new();
-        private readonly Font headingFont;
-        private TableLayoutPanel layout;
-        private ComboBox videoSource, audioSource;
-        private TextBox commandPreview;
-        private bool updatingSources, updatingPreview;
+        private TaskSettingsCapture settings;
+        private bool loading, updatingSources, updatingPreview;
         private string probedPath;
         private int deviceRequest;
 
@@ -63,18 +60,26 @@ namespace ShareX
         private bool HasAudio => UseFFmpeg && FFmpeg.IsAudioSourceSelected;
         private bool UseTwoPass => settings.ScreenRecordTwoPassEncoding || (FFmpeg.IsVideoSourceSelected && FFmpeg.IsAnimatedImage);
 
-        public ScreenRecorderSettingsControl(TaskSettingsCapture settings)
+        public ScreenRecorderSettingsControl()
         {
-            this.settings = settings;
+            InitializeComponent();
+            LocalizeControls();
+            BindCaptureSettings();
+            BindVideoSettings();
+            BindAudioSettings();
+            BindGIFSettings();
+            BindTimingSettings();
+            BindCommandSettings();
+
+            VisibleChanged += async (_, _) => await RefreshDevicesAsync();
+            EnabledChanged += async (_, _) => await RefreshDevicesAsync();
+        }
+
+        internal void Bind(TaskSettingsCapture captureSettings)
+        {
+            settings = captureSettings;
             settings.FFmpegOptions ??= new FFmpegOptions();
-            AutoScroll = true;
-            Dock = DockStyle.Fill;
-            headingFont = new Font(Font, FontStyle.Bold);
-
-            BuildSettings();
-
-            VisibleChanged += async (sender, e) => await RefreshDevicesAsync();
-            EnabledChanged += async (sender, e) => await RefreshDevicesAsync();
+            LoadValues();
         }
 
         protected override void Dispose(bool disposing)
@@ -82,85 +87,158 @@ namespace ShareX
             if (disposing)
             {
                 deviceRequest++;
-                headingFont.Dispose();
             }
-
             base.Dispose(disposing);
         }
+
+        internal static string ExecutableRequired => R("ExecutableRequired");
 
         private static string R(string key) => resources.GetString("ScreenRecorder." + key);
         private static string T(string control) => resources.GetString(control + ".Text").TrimEnd(':', '：', ' ', '\u00a0');
         private static string F(string control) => ffmpegResources.GetString(control + ".Text").TrimEnd(':', '：', ' ', '\u00a0');
 
-        private void BuildSettings()
+        private void LocalizeControls()
         {
+            lblBackend.Text = R("Backend");
+            lblCapture.Text = T("tpCapture");
+            lblVideoSource.Text = F("lblVideoSource");
+            cbCursor.Text = T("cbScreenRecorderShowCursor");
+            cbTransparentRegion.Text = T("cbScreenRecordTransparentRegion");
+            cbCamera.Text = R("CameraOverlay");
+            btnRefresh.Text = R("RefreshDevices");
+            btnInstall.Text = F("btnInstallHelperDevices");
+            btnHelp.Text = F("btnHelperDevicesHelp");
+            lblVideo.Text = R("Video");
+            lblVideoFPS.Text = R("FrameRate");
+            lblBuiltInBitrateUnit.Text = F("lblNVENCBitrateK");
+            lblBuiltInBitrate.Text = F("lblNVENCBitrate");
+            cbHardwareEncoder.Text = R("HardwareEncoder");
+            lblVideoEncoder.Text = F("lblVideoEncoder");
+            lblX264Preset.Text = F("lblx264Preset");
+            lblRateControl.Text = R("RateControl");
+            lblCRF.Text = R("CRF");
+            lblX264BitrateUnit.Text = F("lblNVENCBitrateK");
+            lblX264Bitrate.Text = F("lblNVENCBitrate");
+            lblVpxBitrateUnit.Text = F("lblNVENCBitrateK");
+            lblVpxBitrate.Text = F("lblNVENCBitrate");
+            lblXvidQuality.Text = F("lblXvidQscale");
+            lblNvencPreset.Text = F("lblNVENCPreset");
+            lblNvencTune.Text = F("lblNVENCTune");
+            lblNvencBitrateUnit.Text = F("lblNVENCBitrateK");
+            lblNvencBitrate.Text = F("lblNVENCBitrate");
+            lblAmfUsage.Text = F("lblAMFUsage");
+            lblAmfQuality.Text = F("lblAMFQuality");
+            lblAmfBitrateUnit.Text = F("lblNVENCBitrateK");
+            lblAmfBitrate.Text = F("lblNVENCBitrate");
+            lblQsvPreset.Text = F("lblQSVPreset");
+            lblQsvBitrateUnit.Text = F("lblNVENCBitrateK");
+            lblQsvBitrate.Text = F("lblNVENCBitrate");
+            cbTwoPass.Text = R("TwoPassEncoding");
+            lblAudio.Text = R("Audio");
+            cbSystemAudio.Text = R("SystemAudio");
+            cbMicrophone.Text = R("Microphone");
+            lblAudioSource.Text = F("lblAudioSource");
+            lblAudioEncoder.Text = F("lblAudioEncoder");
+            lblAacBitrate.Text = F("lblAACBitrate");
+            lblOpusBitrate.Text = F("lblOpusBitrate");
+            lblVorbisQuality.Text = F("lblVorbisQuality");
+            lblMp3Quality.Text = F("lblMP3Quality");
+            lblGIFFPS.Text = R("FrameRate");
+            lblPalette.Text = F("lblGIFStatsMode");
+            lblDither.Text = F("lblGIFDither");
+            lblBayerScale.Text = R("BayerScale");
+            lblTiming.Text = R("StartAndStop");
+            lblStartMode.Text = R("Start");
+            lblDelayUnit.Text = T("lblScreenRecorderStartDelay");
+            lblDelay.Text = R("StartDelay");
+            cbFixedDuration.Text = R("LimitDuration");
+            lblDurationUnit.Text = T("lblScreenRecorderFixedDuration");
+            cbConfirmAbort.Text = T("cbScreenRecordConfirmAbort");
+            lblFFmpegCommand.Text = R("FFmpegCommand");
+            cbOverridePath.Text = F("cbUseCustomFFmpegPath");
+            btnBrowse.Text = F("btnFFmpegBrowse");
+            lblExecutable.Text = R("ExecutablePath");
+            lblArguments.Text = F("lblCommandLineArgs");
+            cbCustomCommands.Text = R("EditCommand");
+            lblPreview.Text = R("CommandPreview");
+            btnReset.Text = F("btnResetOptions");
+            btnBrowse.AccessibleName = R("BrowseFFmpeg");
+            btnHelp.AccessibleName = F("lblHelperDevices");
+            commandPreview.AccessibleName = lblPreview.Text;
+            nudDuration.AccessibleName = cbFixedDuration.Text;
+
+            foreach (Control control in layout.Controls)
+            {
+                int row = layout.GetRow(control);
+                if (layout.GetColumn(control) == 1 && string.IsNullOrEmpty(control.AccessibleName) &&
+                    layout.GetControlFromPosition(0, row) is Label label)
+                {
+                    control.AccessibleName = label.Text;
+                    if (control is FlowLayoutPanel { Controls.Count: > 0 } flow)
+                    {
+                        flow.Controls[0].AccessibleName = label.Text;
+                    }
+                }
+            }
+        }
+
+        private void LoadValues()
+        {
+            loading = true;
             deviceRequest++;
             probedPath = null;
-            SuspendLayout();
-            layout?.Dispose();
-            conditionalControls.Clear();
-            commandPreview = null;
-            layout = new TableLayoutPanel
-            {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Top,
-                ColumnCount = 2,
-                Padding = new Padding(8, 6, 8, 8)
-            };
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43));
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 57));
             layout.SuspendLayout();
-            Controls.Add(layout);
-
-            AddChoices(R("Backend"), new[] { (true, R("Native")), (false, "FFmpeg") }, UseNative, true, async value =>
+            try
             {
-                settings.ScreenRecordUseNative = value;
+                foreach (Action load in loadValues)
+                {
+                    load();
+                }
+
+                txtExecutable.Text = FFmpeg.CLIPath;
+                txtArguments.Text = FFmpeg.UserArgs;
+                SetDeviceChoices(null);
                 UpdateSettings();
-                await RefreshDevicesAsync();
-            });
-
-            AddCaptureSettings();
-            AddVideoSettings();
-            AddAudioSettings();
-            AddGIFSettings();
-            AddTimingSettings();
-            AddCommandSettings();
-            SetDeviceChoices(null);
-
-            UpdateSettings();
-            layout.ResumeLayout(true);
-            ResumeLayout(true);
+            }
+            finally
+            {
+                layout.ResumeLayout(true);
+                loading = false;
+            }
         }
 
-        private void AddCaptureSettings()
+        private void BindCaptureSettings()
         {
-            AddHeading(T("tpCapture"));
-            videoSource = AddSource(F("lblVideoSource"), value => FFmpeg.VideoSource = value, () => UseFFmpeg);
-            AddCheck(T("cbScreenRecorderShowCursor"), settings.ScreenRecordShowCursor, value => settings.ScreenRecordShowCursor = value);
-            AddCheck(T("cbScreenRecordTransparentRegion"), settings.ScreenRecordTransparentRegion, value => settings.ScreenRecordTransparentRegion = value);
-            AddCheck(R("CameraOverlay"), settings.ScreenRecordCamera, value => settings.ScreenRecordCamera = value, () => UseNative);
+            BindChoices(cbBackend, new[] { (true, R("Native")), (false, "FFmpeg") }, () => UseNative, true,
+                value => settings.ScreenRecordUseNative = value);
+            cbBackend.SelectedIndexChanged += async (_, _) =>
+            {
+                if (!loading) await RefreshDevicesAsync();
+            };
 
-            FlowLayoutPanel actions = ButtonRow();
-            actions.Controls.Add(ActionButton(R("RefreshDevices"), async () => await RefreshDevicesAsync(true)));
+            BindSource(cbVideoSource, value => FFmpeg.VideoSource = value);
+            BindCheck(cbCursor, () => settings.ScreenRecordShowCursor, value => settings.ScreenRecordShowCursor = value);
+            BindCheck(cbTransparentRegion, () => settings.ScreenRecordTransparentRegion, value => settings.ScreenRecordTransparentRegion = value);
+            BindCheck(cbCamera, () => settings.ScreenRecordCamera, value => settings.ScreenRecordCamera = value);
+            ShowWhen(() => UseNative, cbCamera);
+            ShowWhen(() => UseFFmpeg, lblVideoSource, cbVideoSource, deviceActions);
+
+            btnRefresh.Click += async (_, _) => await RefreshDevicesAsync(true);
 #if !MicrosoftStore
-            actions.Controls.Add(ActionButton(F("btnInstallHelperDevices"), async () => await InstallHelperDevicesAsync()));
-            Button help = ActionButton(F("btnHelperDevicesHelp"),
-                () => URLHelpers.OpenURL("https://github.com/rdp/screen-capture-recorder-to-video-windows-free"));
-            help.AccessibleName = F("lblHelperDevices");
-            actions.Controls.Add(help);
+            btnInstall.Click += async (_, _) => await InstallHelperDevicesAsync();
+            btnHelp.Click += (_, _) => URLHelpers.OpenURL("https://github.com/rdp/screen-capture-recorder-to-video-windows-free");
+#else
+            btnInstall.Visible = false;
+            btnHelp.Visible = false;
 #endif
-            AddRow(null, actions, () => UseFFmpeg);
         }
 
-        private void AddVideoSettings()
+        private void BindVideoSettings()
         {
-            AddHeading(R("Video"), () => UseNative || HasVideo);
-            AddNumber(R("FrameRate"), settings.ScreenRecordFPS, 1, HelpersOptions.DevMode ? 300 : 60,
-                value => settings.ScreenRecordFPS = value, () => UseNative || HasVideo);
-            AddBitrate(settings.ScreenRecordVideoBitrate, value => settings.ScreenRecordVideoBitrate = value, () => UseNative, 200000);
-            AddCheck(R("HardwareEncoder"), settings.ScreenRecordRequireHardwareEncoder,
-                value => settings.ScreenRecordRequireHardwareEncoder = value, () => UseNative);
+            nudVideoFPS.Maximum = HelpersOptions.DevMode ? 300 : 60;
+            BindNumber(nudVideoFPS, () => settings.ScreenRecordFPS, value => settings.ScreenRecordFPS = (int)value);
+            BindNumber(nudBuiltInBitrate, () => settings.ScreenRecordVideoBitrate, value => settings.ScreenRecordVideoBitrate = (int)value);
+            BindCheck(cbHardwareEncoder, () => settings.ScreenRecordRequireHardwareEncoder, value => settings.ScreenRecordRequireHardwareEncoder = value);
 
             var videoEncoders = Enum.GetValues<FFmpegVideoCodec>().Select(codec =>
             {
@@ -168,163 +246,155 @@ namespace ShareX
                 string extension = new FFmpegOptions { VideoCodec = codec }.Extension.ToUpperInvariant();
                 return (codec, description.Equals(extension, StringComparison.OrdinalIgnoreCase) ? description : description + ", " + extension);
             });
-            AddChoices(F("lblVideoEncoder"), videoEncoders, FFmpeg.VideoCodec, defaultFFmpeg.VideoCodec,
-                value => FFmpeg.VideoCodec = value, () => HasVideo);
+            BindChoices(cbVideoEncoder, videoEncoders, () => FFmpeg.VideoCodec, defaultFFmpeg.VideoCodec,
+                value => FFmpeg.VideoCodec = value);
+            BindEnum(cbX264Preset, () => FFmpeg.x264_Preset, defaultFFmpeg.x264_Preset, value => FFmpeg.x264_Preset = value);
+            BindChoices(cbRateControl, new[] { (false, R("ConstantQuality")), (true, F("lblNVENCBitrate")) },
+                () => FFmpeg.x264_Use_Bitrate, defaultFFmpeg.x264_Use_Bitrate, value => FFmpeg.x264_Use_Bitrate = value);
+            BindNumber(nudCRF, () => FFmpeg.x264_CRF, value => FFmpeg.x264_CRF = (int)value);
+            BindNumber(nudX264Bitrate, () => FFmpeg.x264_Bitrate, value => FFmpeg.x264_Bitrate = (int)value);
+            BindNumber(nudVpxBitrate, () => FFmpeg.VPx_Bitrate, value => FFmpeg.VPx_Bitrate = (int)value);
+            BindNumber(nudXvidQuality, () => FFmpeg.XviD_QScale, value => FFmpeg.XviD_QScale = (int)value);
+            BindEnum(cbNvencPreset, () => FFmpeg.NVENC_Preset, defaultFFmpeg.NVENC_Preset, value => FFmpeg.NVENC_Preset = value);
+            BindEnum(cbNvencTune, () => FFmpeg.NVENC_Tune, defaultFFmpeg.NVENC_Tune, value => FFmpeg.NVENC_Tune = value);
+            BindNumber(nudNvencBitrate, () => FFmpeg.NVENC_Bitrate, value => FFmpeg.NVENC_Bitrate = (int)value);
+            BindEnum(cbAmfUsage, () => FFmpeg.AMF_Usage, defaultFFmpeg.AMF_Usage, value => FFmpeg.AMF_Usage = value);
+            BindEnum(cbAmfQuality, () => FFmpeg.AMF_Quality, defaultFFmpeg.AMF_Quality, value => FFmpeg.AMF_Quality = value);
+            BindNumber(nudAmfBitrate, () => FFmpeg.AMF_Bitrate, value => FFmpeg.AMF_Bitrate = (int)value);
+            BindEnum(cbQsvPreset, () => FFmpeg.QSV_Preset, defaultFFmpeg.QSV_Preset, value => FFmpeg.QSV_Preset = value);
+            BindNumber(nudQsvBitrate, () => FFmpeg.QSV_Bitrate, value => FFmpeg.QSV_Bitrate = (int)value);
+            BindCheck(cbTwoPass, () => settings.ScreenRecordTwoPassEncoding, value => settings.ScreenRecordTwoPassEncoding = value);
 
+            ShowWhen(() => UseNative || HasVideo, lblVideo, lblVideoFPS, nudVideoFPS);
+            ShowWhen(() => UseNative, lblBuiltInBitrate, flowBuiltInBitrate, cbHardwareEncoder);
+            ShowWhen(() => HasVideo, lblVideoEncoder, cbVideoEncoder);
             bool X264() => VideoCodecIs(FFmpegVideoCodec.libx264, FFmpegVideoCodec.libx265);
-            bool NVENC() => VideoCodecIs(FFmpegVideoCodec.h264_nvenc, FFmpegVideoCodec.hevc_nvenc);
-            bool AMF() => VideoCodecIs(FFmpegVideoCodec.h264_amf, FFmpegVideoCodec.hevc_amf);
-            bool QuickSync() => VideoCodecIs(FFmpegVideoCodec.h264_qsv, FFmpegVideoCodec.hevc_qsv);
-
-            AddEnum(F("lblx264Preset"), FFmpeg.x264_Preset, defaultFFmpeg.x264_Preset, value => FFmpeg.x264_Preset = value, X264);
-            AddChoices(R("RateControl"), new[] { (false, R("ConstantQuality")), (true, F("lblNVENCBitrate")) },
-                FFmpeg.x264_Use_Bitrate, defaultFFmpeg.x264_Use_Bitrate, value => FFmpeg.x264_Use_Bitrate = value, X264);
-            AddNumber(R("CRF"), FFmpeg.x264_CRF, FFmpegCLIManager.x264_min, FFmpegCLIManager.x264_max,
-                value => FFmpeg.x264_CRF = value, () => X264() && !FFmpeg.x264_Use_Bitrate);
-            AddBitrate(FFmpeg.x264_Bitrate, value => FFmpeg.x264_Bitrate = value, () => X264() && FFmpeg.x264_Use_Bitrate);
-            AddBitrate(FFmpeg.VPx_Bitrate, value => FFmpeg.VPx_Bitrate = value, () => VideoCodecIs(FFmpegVideoCodec.libvpx, FFmpegVideoCodec.libvpx_vp9));
-            AddNumber(F("lblXvidQscale"), FFmpeg.XviD_QScale, FFmpegCLIManager.xvid_min, FFmpegCLIManager.xvid_max,
-                value => FFmpeg.XviD_QScale = value, () => VideoCodecIs(FFmpegVideoCodec.libxvid));
-            AddEnum(F("lblNVENCPreset"), FFmpeg.NVENC_Preset, defaultFFmpeg.NVENC_Preset, value => FFmpeg.NVENC_Preset = value, NVENC);
-            AddEnum(F("lblNVENCTune"), FFmpeg.NVENC_Tune, defaultFFmpeg.NVENC_Tune, value => FFmpeg.NVENC_Tune = value, NVENC);
-            AddBitrate(FFmpeg.NVENC_Bitrate, value => FFmpeg.NVENC_Bitrate = value, NVENC);
-            AddEnum(F("lblAMFUsage"), FFmpeg.AMF_Usage, defaultFFmpeg.AMF_Usage, value => FFmpeg.AMF_Usage = value, AMF);
-            AddEnum(F("lblAMFQuality"), FFmpeg.AMF_Quality, defaultFFmpeg.AMF_Quality, value => FFmpeg.AMF_Quality = value, AMF);
-            AddBitrate(FFmpeg.AMF_Bitrate, value => FFmpeg.AMF_Bitrate = value, AMF);
-            AddEnum(F("lblQSVPreset"), FFmpeg.QSV_Preset, defaultFFmpeg.QSV_Preset, value => FFmpeg.QSV_Preset = value, QuickSync);
-            AddBitrate(FFmpeg.QSV_Bitrate, value => FFmpeg.QSV_Bitrate = value, QuickSync);
-
-            AddCheck(R("TwoPassEncoding"), settings.ScreenRecordTwoPassEncoding, value => settings.ScreenRecordTwoPassEncoding = value,
-                () => HasVideo && !FFmpeg.IsAnimatedImage);
+            ShowWhen(X264, lblX264Preset, cbX264Preset, lblRateControl, cbRateControl);
+            ShowWhen(() => X264() && !FFmpeg.x264_Use_Bitrate, lblCRF, nudCRF);
+            ShowWhen(() => X264() && FFmpeg.x264_Use_Bitrate, lblX264Bitrate, flowX264Bitrate);
+            ShowWhen(() => VideoCodecIs(FFmpegVideoCodec.libvpx, FFmpegVideoCodec.libvpx_vp9), lblVpxBitrate, flowVpxBitrate);
+            ShowWhen(() => VideoCodecIs(FFmpegVideoCodec.libxvid), lblXvidQuality, nudXvidQuality);
+            ShowWhen(() => VideoCodecIs(FFmpegVideoCodec.h264_nvenc, FFmpegVideoCodec.hevc_nvenc),
+                lblNvencPreset, cbNvencPreset, lblNvencTune, cbNvencTune, lblNvencBitrate, flowNvencBitrate);
+            ShowWhen(() => VideoCodecIs(FFmpegVideoCodec.h264_amf, FFmpegVideoCodec.hevc_amf),
+                lblAmfUsage, cbAmfUsage, lblAmfQuality, cbAmfQuality, lblAmfBitrate, flowAmfBitrate);
+            ShowWhen(() => VideoCodecIs(FFmpegVideoCodec.h264_qsv, FFmpegVideoCodec.hevc_qsv),
+                lblQsvPreset, cbQsvPreset, lblQsvBitrate, flowQsvBitrate);
+            ShowWhen(() => HasVideo && !FFmpeg.IsAnimatedImage, cbTwoPass);
         }
 
-        private void AddAudioSettings()
+        private void BindAudioSettings()
         {
-            AddHeading(R("Audio"), () => UseNative || ShowFFmpegAudio);
-            AddCheck(R("SystemAudio"), settings.ScreenRecordSystemAudio, value => settings.ScreenRecordSystemAudio = value, () => UseNative);
-            AddCheck(R("Microphone"), settings.ScreenRecordMicrophone, value => settings.ScreenRecordMicrophone = value, () => UseNative);
+            BindCheck(cbSystemAudio, () => settings.ScreenRecordSystemAudio, value => settings.ScreenRecordSystemAudio = value);
+            BindCheck(cbMicrophone, () => settings.ScreenRecordMicrophone, value => settings.ScreenRecordMicrophone = value);
+            BindSource(cbAudioSource, value => FFmpeg.AudioSource = value);
+            BindEnum(cbAudioEncoder, () => FFmpeg.AudioCodec, defaultFFmpeg.AudioCodec, value => FFmpeg.AudioCodec = value);
+            BindChoices(cbAacBitrate, Helpers.Range(64, 320, 32).Select(value => (value, FormatBitrate(value))), () => FFmpeg.AAC_Bitrate,
+                defaultFFmpeg.AAC_Bitrate, value => FFmpeg.AAC_Bitrate = value);
+            BindChoices(cbOpusBitrate, Helpers.Range(32, 512, 32).Select(value => (value, FormatBitrate(value))), () => FFmpeg.Opus_Bitrate,
+                defaultFFmpeg.Opus_Bitrate, value => FFmpeg.Opus_Bitrate = value);
+            BindChoices(cbVorbisQuality, Helpers.Range(0, 10).Select(value => (value, value.ToString())), () => FFmpeg.Vorbis_QScale,
+                defaultFFmpeg.Vorbis_QScale, value => FFmpeg.Vorbis_QScale = value);
+            BindChoices(cbMp3Quality, Helpers.Range(9, 0).Select(value => (value, value.ToString())), () => FFmpeg.MP3_QScale,
+                defaultFFmpeg.MP3_QScale, value => FFmpeg.MP3_QScale = value);
 
-            audioSource = AddSource(F("lblAudioSource"), value => FFmpeg.AudioSource = value, () => ShowFFmpegAudio);
-            AddEnum(F("lblAudioEncoder"), FFmpeg.AudioCodec, defaultFFmpeg.AudioCodec, value => FFmpeg.AudioCodec = value, () => HasAudio);
-            AddChoices(F("lblAACBitrate"), Helpers.Range(64, 320, 32).Select(value => (value, FormatBitrate(value))), FFmpeg.AAC_Bitrate,
-                defaultFFmpeg.AAC_Bitrate, value => FFmpeg.AAC_Bitrate = value, () => AudioCodecIs(FFmpegAudioCodec.libvoaacenc));
-            AddChoices(F("lblOpusBitrate"), Helpers.Range(32, 512, 32).Select(value => (value, FormatBitrate(value))), FFmpeg.Opus_Bitrate,
-                defaultFFmpeg.Opus_Bitrate, value => FFmpeg.Opus_Bitrate = value, () => AudioCodecIs(FFmpegAudioCodec.libopus));
-            AddChoices(F("lblVorbisQuality"), Helpers.Range(0, 10).Select(value => (value, value.ToString())), FFmpeg.Vorbis_QScale,
-                defaultFFmpeg.Vorbis_QScale, value => FFmpeg.Vorbis_QScale = value, () => AudioCodecIs(FFmpegAudioCodec.libvorbis));
-            AddChoices(F("lblMP3Quality"), Helpers.Range(9, 0).Select(value => (value, value.ToString())), FFmpeg.MP3_QScale,
-                defaultFFmpeg.MP3_QScale, value => FFmpeg.MP3_QScale = value, () => AudioCodecIs(FFmpegAudioCodec.libmp3lame));
+            ShowWhen(() => UseNative || ShowFFmpegAudio, lblAudio);
+            ShowWhen(() => UseNative, cbSystemAudio, cbMicrophone);
+            ShowWhen(() => ShowFFmpegAudio, lblAudioSource, cbAudioSource);
+            ShowWhen(() => HasAudio, lblAudioEncoder, cbAudioEncoder);
+            ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libvoaacenc), lblAacBitrate, cbAacBitrate);
+            ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libopus), lblOpusBitrate, cbOpusBitrate);
+            ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libvorbis), lblVorbisQuality, cbVorbisQuality);
+            ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libmp3lame), lblMp3Quality, cbMp3Quality);
         }
 
-        private void AddGIFSettings()
+        private void BindGIFSettings()
         {
-            AddHeading("GIF");
-            AddNumber(R("FrameRate"), settings.GIFFPS, 1, HelpersOptions.DevMode ? 60 : 30, value => settings.GIFFPS = value);
-            AddChoices(F("lblGIFStatsMode"), new[]
+            nudGIFFPS.Maximum = HelpersOptions.DevMode ? 60 : 30;
+            BindNumber(nudGIFFPS, () => settings.GIFFPS, value => settings.GIFFPS = (int)value);
+            BindChoices(cbPalette, new[]
             {
                 (FFmpegPaletteGenStatsMode.full, R("PaletteFull")),
                 (FFmpegPaletteGenStatsMode.diff, R("PaletteDiff")),
                 (FFmpegPaletteGenStatsMode.single, R("PaletteSingle"))
-            }, FFmpeg.GIFStatsMode, defaultFFmpeg.GIFStatsMode, value => FFmpeg.GIFStatsMode = value, () => UseFFmpeg);
-            AddChoices(F("lblGIFDither"), Enum.GetValues<FFmpegPaletteUseDither>().Select(value =>
+            }, () => FFmpeg.GIFStatsMode, defaultFFmpeg.GIFStatsMode, value => FFmpeg.GIFStatsMode = value);
+            BindChoices(cbDither, Enum.GetValues<FFmpegPaletteUseDither>().Select(value =>
                 (value, value == FFmpegPaletteUseDither.none ? R("None") : value.GetDescription())),
-                FFmpeg.GIFDither, defaultFFmpeg.GIFDither, value => FFmpeg.GIFDither = value, () => UseFFmpeg);
-            AddNumber(R("BayerScale"), FFmpeg.GIFBayerScale, 0, 5, value => FFmpeg.GIFBayerScale = value,
-                () => UseFFmpeg && FFmpeg.GIFDither == FFmpegPaletteUseDither.bayer);
+                () => FFmpeg.GIFDither, defaultFFmpeg.GIFDither, value => FFmpeg.GIFDither = value);
+            BindNumber(nudBayerScale, () => FFmpeg.GIFBayerScale, value => FFmpeg.GIFBayerScale = (int)value);
+
+            ShowWhen(() => UseFFmpeg, lblPalette, cbPalette, lblDither, cbDither);
+            ShowWhen(() => UseFFmpeg && FFmpeg.GIFDither == FFmpegPaletteUseDither.bayer, lblBayerScale, nudBayerScale);
         }
 
-        private void AddTimingSettings()
+        private void BindTimingSettings()
         {
-            AddHeading(R("StartAndStop"));
-            AddChoices(R("Start"), new[] { (true, R("Automatic")), (false, R("Manual")) },
-                settings.ScreenRecordAutoStart, true, value => settings.ScreenRecordAutoStart = value);
-            AddRow(R("StartDelay"), WithUnit(DecimalInput(settings.ScreenRecordStartDelay, 0, 60,
-                value => settings.ScreenRecordStartDelay = value), T("lblScreenRecorderStartDelay")), () => settings.ScreenRecordAutoStart);
-            NumericUpDown duration = DecimalInput(settings.ScreenRecordDuration, 1, 60, value => settings.ScreenRecordDuration = value);
-            duration.Enabled = settings.ScreenRecordFixedDuration;
-            CheckBox fixedDuration = Check(R("LimitDuration"), settings.ScreenRecordFixedDuration, value =>
-            {
-                settings.ScreenRecordFixedDuration = value;
-                duration.Enabled = value;
-            });
-            duration.AccessibleName = R("LimitDuration");
-            AddControlRow(fixedDuration, WithUnit(duration, T("lblScreenRecorderFixedDuration")));
-            AddCheck(T("cbScreenRecordConfirmAbort"), settings.ScreenRecordAskConfirmationOnAbort,
-                value => settings.ScreenRecordAskConfirmationOnAbort = value);
+            BindChoices(cbStartMode, new[] { (true, R("Automatic")), (false, R("Manual")) },
+                () => settings.ScreenRecordAutoStart, true, value => settings.ScreenRecordAutoStart = value);
+            BindNumber(nudDelay, () => (decimal)settings.ScreenRecordStartDelay, value => settings.ScreenRecordStartDelay = (float)value);
+            BindNumber(nudDuration, () => (decimal)settings.ScreenRecordDuration, value => settings.ScreenRecordDuration = (float)value);
+            BindCheck(cbFixedDuration, () => settings.ScreenRecordFixedDuration, value => settings.ScreenRecordFixedDuration = value);
+            BindCheck(cbConfirmAbort, () => settings.ScreenRecordAskConfirmationOnAbort, value => settings.ScreenRecordAskConfirmationOnAbort = value);
+
+            ShowWhen(() => settings.ScreenRecordAutoStart, lblDelay, flowDelay);
         }
 
-        private void AddCommandSettings()
+        private void BindCommandSettings()
         {
-            AddHeading(R("FFmpegCommand"), () => UseFFmpeg);
-            AddCheck(F("cbUseCustomFFmpegPath"), FFmpeg.OverrideCLIPath, async value =>
+            BindCheck(cbOverridePath, () => FFmpeg.OverrideCLIPath, value => FFmpeg.OverrideCLIPath = value);
+            cbOverridePath.CheckedChanged += async (_, _) =>
             {
-                FFmpeg.OverrideCLIPath = value;
-                UpdateSettings();
-                await RefreshDevicesAsync();
-            }, () => UseFFmpeg);
+                if (!loading) await RefreshDevicesAsync();
+            };
 
-            TextBox path = new TextBox { Text = FFmpeg.CLIPath, Dock = DockStyle.Fill };
-            path.TextChanged += (sender, e) => FFmpeg.CLIPath = path.Text;
-            path.Validated += async (sender, e) => await RefreshDevicesAsync();
-            Button browse = ActionButton(F("btnFFmpegBrowse"), async () =>
+            txtExecutable.TextChanged += (_, _) =>
             {
-                if (FileHelpers.BrowseFile(R("BrowseFFmpeg"), path, Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), true,
+                if (!loading && settings != null) FFmpeg.CLIPath = txtExecutable.Text;
+            };
+            txtExecutable.Validated += async (_, _) => await RefreshDevicesAsync();
+            btnBrowse.Click += async (_, _) =>
+            {
+                if (FileHelpers.BrowseFile(R("BrowseFFmpeg"), txtExecutable, Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), true,
                     R("ExecutableFiles") + " (*.exe)|*.exe"))
                 {
                     await RefreshDevicesAsync();
                 }
-            });
-            browse.AccessibleName = R("BrowseFFmpeg");
-            TableLayoutPanel pathPicker = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 2
             };
-            pathPicker.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            pathPicker.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            pathPicker.Controls.Add(path, 0, 0);
-            pathPicker.Controls.Add(browse, 1, 0);
-            AddRow(R("ExecutablePath"), pathPicker, () => UseFFmpeg && FFmpeg.OverrideCLIPath);
-
-            TextBox userArgs = new TextBox { Text = FFmpeg.UserArgs, Dock = DockStyle.Fill };
-            userArgs.TextChanged += (sender, e) =>
+            txtArguments.TextChanged += (_, _) =>
             {
-                FFmpeg.UserArgs = userArgs.Text;
+                if (loading || settings == null) return;
+                FFmpeg.UserArgs = txtArguments.Text;
                 UpdateCommandPreview();
             };
-            AddRow(F("lblCommandLineArgs"), userArgs, () => UseFFmpeg);
-            AddCheck(R("EditCommand"), FFmpeg.UseCustomCommands, value =>
+            BindCheck(cbCustomCommands, () => FFmpeg.UseCustomCommands, value =>
             {
                 FFmpeg.UseCustomCommands = value;
                 if (value && string.IsNullOrEmpty(FFmpeg.CustomCommands))
                 {
                     FFmpeg.CustomCommands = PreviewOptions().GetFFmpegArgs(true) ?? "";
                 }
-            }, () => UseFFmpeg && !UseTwoPass);
-
-            commandPreview = new TextBox
+            });
+            commandPreview.TextChanged += (_, _) =>
             {
-                Multiline = true, ScrollBars = ScrollBars.Both, WordWrap = false, Dock = DockStyle.Fill,
-                Height = 84, AccessibleName = R("CommandPreview")
-            };
-            commandPreview.TextChanged += (sender, e) =>
-            {
-                if (!updatingPreview && FFmpeg.UseCustomCommands)
+                if (!updatingPreview && settings != null && FFmpeg.UseCustomCommands)
                 {
                     FFmpeg.CustomCommands = commandPreview.Text;
                 }
             };
-            AddRow(R("CommandPreview"), commandPreview, () => UseFFmpeg);
-            AddRow(null, ActionButton(F("btnResetOptions"), async () =>
+            btnReset.Click += async (_, _) =>
             {
                 if (MessageBox.Show(this, R("ResetFFmpeg"), Resources.Confirmation, MessageBoxButtons.YesNo,
                     MessageBoxIcon.Information) == DialogResult.Yes)
                 {
                     settings.FFmpegOptions = new FFmpegOptions { OverrideCLIPath = FFmpeg.OverrideCLIPath, CLIPath = FFmpeg.CLIPath };
-                    BuildSettings();
-                    ShareXResources.ApplyCustomThemeToControl(this);
+                    LoadValues();
                     await RefreshDevicesAsync(true);
                 }
-            }), () => UseFFmpeg);
+            };
+
+            ShowWhen(() => UseFFmpeg, lblFFmpegCommand, cbOverridePath, lblArguments, txtArguments, lblPreview, commandPreview, btnReset);
+            ShowWhen(() => UseFFmpeg && FFmpeg.OverrideCLIPath, lblExecutable, pathPicker);
+            ShowWhen(() => UseFFmpeg && !UseTwoPass, cbCustomCommands);
         }
 
         private ScreenRecordingOptions PreviewOptions()
@@ -345,7 +415,7 @@ namespace ShareX
 
         private void UpdateCommandPreview()
         {
-            if (!UseFFmpeg || commandPreview == null) return;
+            if (!UseFFmpeg) return;
 
             updatingPreview = true;
             try
@@ -367,6 +437,7 @@ namespace ShareX
             {
                 control.Visible = visible();
             }
+            nudDuration.Enabled = settings.ScreenRecordFixedDuration;
             layout.ResumeLayout(true);
             UpdateCommandPreview();
         }
@@ -374,10 +445,9 @@ namespace ShareX
         private bool VideoCodecIs(params FFmpegVideoCodec[] codecs) => HasVideo && codecs.Contains(FFmpeg.VideoCodec);
         private bool AudioCodecIs(FFmpegAudioCodec codec) => HasAudio && FFmpeg.AudioCodec == codec;
 
-        private ComboBox AddSource(string label, Action<string> change, Func<bool> visible)
+        private void BindSource(ComboBox combo, Action<string> change)
         {
-            ComboBox combo = DropDown();
-            combo.SelectedIndexChanged += (sender, e) =>
+            combo.SelectedIndexChanged += (_, _) =>
             {
                 if (!updatingSources && combo.SelectedItem is Choice<string> item)
                 {
@@ -385,8 +455,6 @@ namespace ShareX
                     UpdateSettings();
                 }
             };
-            AddRow(label, combo, visible);
-            return combo;
         }
 
         private void SetDeviceChoices(DirectShowDevices devices)
@@ -407,8 +475,8 @@ namespace ShareX
             updatingSources = true;
             try
             {
-                SetDeviceChoices(videoSource, videoDevices, FFmpeg.VideoSource, defaultFFmpeg.VideoSource);
-                SetDeviceChoices(audioSource, audioDevices, FFmpeg.AudioSource, defaultFFmpeg.AudioSource);
+                SetDeviceChoices(cbVideoSource, videoDevices, FFmpeg.VideoSource, defaultFFmpeg.VideoSource);
+                SetDeviceChoices(cbAudioSource, audioDevices, FFmpeg.AudioSource, defaultFFmpeg.AudioSource);
             }
             finally
             {
@@ -439,7 +507,7 @@ namespace ShareX
 
         private async Task RefreshDevicesAsync(bool force = false, bool selectInstalledDevices = false)
         {
-            if (IsDisposed || Disposing || layout.Disposing || !Visible || !Enabled || !UseFFmpeg) return;
+            if (settings == null || IsDisposed || Disposing || !Visible || !Enabled || !UseFFmpeg) return;
 
             string path;
             try
@@ -457,7 +525,7 @@ namespace ShareX
             probedPath = path;
             int request = ++deviceRequest;
             DirectShowDevices devices = null;
-            if (File.Exists(path))
+            if (FFmpegCLIManager.IsExecutablePath(path) && File.Exists(path))
             {
                 try
                 {
@@ -487,6 +555,7 @@ namespace ShareX
             UpdateSettings();
         }
 
+#if !MicrosoftStore
         private async Task InstallHelperDevicesAsync()
         {
             string filePath = FileHelpers.GetAbsolutePath("recorder-devices-0.12.10-setup.exe");
@@ -511,141 +580,80 @@ namespace ShareX
                 if (!IsDisposed) MessageBox.Show(this, e.Message, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+#endif
 
-        private void AddEnum<T>(string label, T value, T defaultValue, Action<T> change, Func<bool> visible) where T : struct, Enum =>
-            AddChoices(label, Enum.GetValues<T>().Select(item => (item, item.GetDescription())), value, defaultValue, change, visible);
+        private void BindEnum<T>(ComboBox combo, Func<T> selected, T defaultValue, Action<T> change) where T : struct, Enum =>
+            BindChoices(combo, Enum.GetValues<T>().Select(value => (value, value.GetDescription())), selected, defaultValue, change);
 
-        private void AddChoices<T>(string label, IEnumerable<(T Value, string Label)> choices, T selected, T defaultValue,
-            Action<T> change, Func<bool> visible = null)
+        private void BindChoices<T>(ComboBox combo, IEnumerable<(T Value, string Label)> choices, Func<T> selected, T defaultValue, Action<T> change)
         {
-            ComboBox combo = DropDown();
             EqualityComparer<T> comparer = EqualityComparer<T>.Default;
             foreach (var (value, caption) in choices)
             {
-                int index = combo.Items.Add(new Choice<T>(value, DisplayChoice(caption, comparer.Equals(value, defaultValue))));
-                if (comparer.Equals(value, selected))
-                {
-                    combo.SelectedIndex = index;
-                }
+                combo.Items.Add(new Choice<T>(value, DisplayChoice(caption, comparer.Equals(value, defaultValue))));
             }
 
-            if (combo.SelectedIndex < 0)
+            loadValues.Add(() =>
             {
-                combo.SelectedIndex = combo.Items.Cast<Choice<T>>().ToList().FindIndex(item => comparer.Equals(item.Value, defaultValue));
-            }
-
-            combo.SelectedIndexChanged += (sender, e) =>
+                T value = selected();
+                var items = combo.Items.Cast<Choice<T>>().ToList();
+                int index = items.FindIndex(item => comparer.Equals(item.Value, value));
+                combo.SelectedIndex = index >= 0 ? index : items.FindIndex(item => comparer.Equals(item.Value, defaultValue));
+            });
+            combo.SelectedIndexChanged += (_, _) =>
             {
-                if (combo.SelectedItem is Choice<T> item)
+                if (!loading && settings != null && combo.SelectedItem is Choice<T> item)
                 {
                     change(item.Value);
                     UpdateSettings();
                 }
             };
-            AddRow(label, combo, visible);
         }
 
-        private string DisplayChoice(string label, bool isDefault) => isDefault ? string.Format(R("DefaultChoice"), label) : label;
+        private void BindCheck(CheckBox box, Func<bool> value, Action<bool> change)
+        {
+            loadValues.Add(() => box.Checked = value());
+            box.CheckedChanged += (_, _) =>
+            {
+                if (loading || settings == null) return;
+                change(box.Checked);
+                UpdateSettings();
+            };
+        }
+
+        private void BindNumber(NumericUpDown number, Func<decimal> value, Action<decimal> change)
+        {
+            loadValues.Add(() => number.SetValue(value()));
+            number.ValueChanged += (_, _) =>
+            {
+                if (loading || settings == null) return;
+                change(number.Value);
+                UpdateCommandPreview();
+            };
+        }
+
+        private void ShowWhen(Func<bool> visible, params Control[] controls)
+        {
+            foreach (Control control in controls)
+            {
+                conditionalControls.Add((control, visible));
+            }
+        }
+
+        private static string FormatBitrate(int value) => string.Format("{0} {1}", value, F("lblNVENCBitrateK"));
+        private static string DisplayChoice(string label, bool isDefault) => isDefault ? string.Format(R("DefaultChoice"), label) : label;
+
         private sealed record Choice<T>(T Value, string Label)
         {
             public override string ToString() => Label;
         }
 
-        private static ComboBox DropDown()
+        private void ChoiceDropDown(object sender, EventArgs e)
         {
-            ComboBox combo = new() { Dock = DockStyle.Fill, DropDownStyle = ComboBoxStyle.DropDownList };
-            combo.DropDown += (sender, e) =>
-            {
-                int textWidth = combo.Items.Cast<object>().Select(item => TextRenderer.MeasureText(item.ToString(), combo.Font).Width)
-                    .DefaultIfEmpty().Max();
-                combo.DropDownWidth = Math.Max(combo.Width, textWidth + SystemInformation.VerticalScrollBarWidth);
-            };
-            return combo;
-        }
-        private static FlowLayoutPanel ButtonRow() => new() { Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-        private static Button ActionButton(string text, Action action)
-        {
-            Button button = new Button { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Text = text, UseVisualStyleBackColor = true };
-            button.Click += (sender, e) => action();
-            return button;
-        }
-
-        private void AddHeading(string text, Func<bool> visible = null) =>
-            AddRow(null, new Label { Text = text, Font = headingFont, AutoSize = true, Margin = new Padding(3, 10, 3, 3) }, visible);
-
-        private void AddCheck(string text, bool value, Action<bool> change, Func<bool> visible = null) =>
-            AddRow(null, Check(text, value, change), visible);
-
-        private CheckBox Check(string text, bool value, Action<bool> change)
-        {
-            CheckBox checkBox = new CheckBox { AutoSize = true, Checked = value, Text = text, UseVisualStyleBackColor = true, Anchor = AnchorStyles.Left };
-            checkBox.CheckedChanged += (sender, e) =>
-            {
-                change(checkBox.Checked);
-                UpdateSettings();
-            };
-            return checkBox;
-        }
-
-        private void AddNumber(string label, int value, int min, int max, Action<int> change, Func<bool> visible = null) =>
-            AddRow(label, NumericInput(value, min, max, 0, 1, number => change((int)number)), visible);
-
-        private static string FormatBitrate(int value) => string.Format("{0} {1}", value, F("lblNVENCBitrateK"));
-
-        private void AddBitrate(int value, Action<int> change, Func<bool> visible, int max = 100000) =>
-            AddRow(F("lblNVENCBitrate"), WithUnit(NumericInput(value, 100, max, 0, 100, number => change((int)number)),
-                F("lblNVENCBitrateK")), visible);
-
-        private NumericUpDown DecimalInput(float value, decimal min, decimal max, Action<float> change) =>
-            NumericInput((decimal)value, min, max, 1, 0.5m, number => change((float)number));
-
-        private NumericUpDown NumericInput(decimal value, decimal min, decimal max, int decimalPlaces, decimal increment, Action<decimal> change)
-        {
-            NumericUpDown numeric = new NumericUpDown
-            {
-                Minimum = min, Maximum = max, Value = Math.Clamp(value, min, max), DecimalPlaces = decimalPlaces,
-                Increment = increment, Width = 96, Anchor = AnchorStyles.Left
-            };
-            numeric.ValueChanged += (sender, e) =>
-            {
-                change(numeric.Value);
-                UpdateCommandPreview();
-            };
-            return numeric;
-        }
-
-        private static FlowLayoutPanel WithUnit(Control input, string unit)
-        {
-            FlowLayoutPanel row = ButtonRow();
-            row.Controls.Add(input);
-            row.Controls.Add(new Label { Text = unit, AutoSize = true, Anchor = AnchorStyles.Left });
-            return row;
-        }
-
-        private void AddRow(string label, Control control, Func<bool> visible = null)
-        {
-            if (string.IsNullOrEmpty(control.AccessibleName)) control.AccessibleName = label;
-            AddControlRow(string.IsNullOrEmpty(label) ? null : new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left }, control, visible);
-        }
-
-        private void AddControlRow(Control label, Control control, Func<bool> visible = null)
-        {
-            int index = layout.RowCount++;
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-
-            if (label != null)
-            {
-                layout.Controls.Add(label, 0, index);
-                layout.Controls.Add(control, 1, index);
-                if (visible != null) conditionalControls.Add((label, visible));
-            }
-            else
-            {
-                layout.Controls.Add(control, 0, index);
-                layout.SetColumnSpan(control, 2);
-            }
-
-            if (visible != null) conditionalControls.Add((control, visible));
+            ComboBox combo = (ComboBox)sender;
+            int textWidth = combo.Items.Cast<object>().Select(item => TextRenderer.MeasureText(item.ToString(), combo.Font).Width)
+                .DefaultIfEmpty().Max();
+            combo.DropDownWidth = Math.Max(combo.Width, textWidth + SystemInformation.VerticalScrollBarWidth);
         }
     }
 }

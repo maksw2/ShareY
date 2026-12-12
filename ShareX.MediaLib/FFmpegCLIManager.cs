@@ -84,6 +84,16 @@ namespace ShareX.MediaLib
             return Run(FFmpegPath, args);
         }
 
+        public static bool IsExecutablePath(string path)
+        {
+            return string.Equals(Path.GetExtension(path), ".exe", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public override int Open(string path, string args = null)
+        {
+            return IsExecutablePath(path) ? base.Open(path, args) : -1;
+        }
+
         protected bool Run(string path, string args)
         {
             StopRequested = false;

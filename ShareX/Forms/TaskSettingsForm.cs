@@ -49,7 +49,7 @@ namespace ShareX
             TaskSettings = hotkeySetting;
             IsDefault = isDefault;
             InitializeImageEncoderSettings();
-            tpScreenRecorder.Controls.Add(new ScreenRecorderSettingsControl(TaskSettings.CaptureSettings));
+            screenRecorderSettings.Bind(TaskSettings.CaptureSettings);
             ShareXResources.ApplyTheme(this, true);
 
             tsmiURLShorteners.Image = ShareXResources.IsDarkTheme ? Resources.edit_scale_white : Resources.edit_scale;

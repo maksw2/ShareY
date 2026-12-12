@@ -211,6 +211,7 @@
             nudRegionCaptureMagnifierPixelCount = new System.Windows.Forms.NumericUpDown();
             nudRegionCaptureMagnifierPixelSize = new System.Windows.Forms.NumericUpDown();
             tpScreenRecorder = new System.Windows.Forms.TabPage();
+            screenRecorderSettings = new ScreenRecorderSettingsControl();
             tpOCR = new System.Windows.Forms.TabPage();
             btnCaptureOCRHelp = new System.Windows.Forms.Button();
             cbCaptureOCRAutoCopy = new System.Windows.Forms.CheckBox();
@@ -1706,9 +1707,15 @@
             // tpScreenRecorder
             // 
             tpScreenRecorder.BackColor = System.Drawing.SystemColors.Window;
+            tpScreenRecorder.Controls.Add(screenRecorderSettings);
             resources.ApplyResources(tpScreenRecorder, "tpScreenRecorder");
             tpScreenRecorder.Name = "tpScreenRecorder";
-            // 
+            //
+            // screenRecorderSettings
+            //
+            screenRecorderSettings.Dock = System.Windows.Forms.DockStyle.Fill;
+            screenRecorderSettings.Name = "screenRecorderSettings";
+            //
             // tpOCR
             // 
             tpOCR.Controls.Add(btnCaptureOCRHelp);
@@ -2465,6 +2472,7 @@
         private System.Windows.Forms.CheckBox cbCaptureTransparent;
         private System.Windows.Forms.TabPage tpRegionCapture;
         private System.Windows.Forms.TabPage tpScreenRecorder;
+        private ScreenRecorderSettingsControl screenRecorderSettings;
         private System.Windows.Forms.TabPage tpTask;
         private System.Windows.Forms.TabPage tpActions;
         private System.Windows.Forms.Button btnActionsEdit;
