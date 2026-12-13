@@ -831,4 +831,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Kameraeinblendung</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>Erste verfügbare Kamera</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Kamera nicht verfügbar</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>Gerät für Systemaudio</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Standardmikrofon</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Standardausgabegerät</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Nicht verfügbares Mikrofon</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Nicht verfügbares Ausgabegerät</value>
+  </data>
 </root>

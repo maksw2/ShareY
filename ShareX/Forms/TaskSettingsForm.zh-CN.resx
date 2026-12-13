@@ -831,4 +831,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>视频</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>摄像头叠加</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>摄像头</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>第一个可用摄像头</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>摄像头不可用</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>系统音频设备</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>默认麦克风</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>默认输出设备</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>不可用的麦克风</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>不可用的输出设备</value>
+  </data>
 </root>

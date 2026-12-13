@@ -7755,4 +7755,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Camera overlay</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>First available camera</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Camera unavailable</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>System audio device</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Default microphone</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Default output device</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Unavailable microphone</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Unavailable output device</value>
+  </data>
 </root>

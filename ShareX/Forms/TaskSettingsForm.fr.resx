@@ -831,4 +831,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Vidéo</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Incrustation de caméra</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Caméra</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>Première caméra disponible</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Caméra indisponible</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>Périphérique audio du système</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Microphone par défaut</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Périphérique de sortie par défaut</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Microphone indisponible</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Périphérique de sortie indisponible</value>
+  </data>
 </root>

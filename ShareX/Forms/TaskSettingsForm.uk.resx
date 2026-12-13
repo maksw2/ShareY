@@ -831,4 +831,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Відео</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Накладання камери</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>Перша доступна камера</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Камера недоступна</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Мікрофон</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>Пристрій системного звуку</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Типовий мікрофон</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Типовий пристрій виведення</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Недоступний мікрофон</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Недоступний пристрій виведення</value>
+  </data>
 </root>

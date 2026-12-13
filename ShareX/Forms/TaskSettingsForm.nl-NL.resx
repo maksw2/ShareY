@@ -832,4 +832,34 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Camerabeeld over opname</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>Eerste beschikbare camera</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Camera niet beschikbaar</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Microfoon</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>Apparaat voor systeemaudio</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Standaardmicrofoon</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Standaarduitvoerapparaat</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Niet-beschikbare microfoon</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Niet-beschikbaar uitvoerapparaat</value>
+  </data>
 </root>

@@ -831,4 +831,34 @@
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>الفيديو</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>تراكب الكاميرا</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>أول كاميرا متاحة</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>الكاميرا غير متاحة</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>جهاز صوت النظام</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>الميكروفون الافتراضي</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>جهاز الإخراج الافتراضي</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>ميكروفون غير متاح</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>جهاز إخراج غير متاح</value>
+  </data>
 </root>

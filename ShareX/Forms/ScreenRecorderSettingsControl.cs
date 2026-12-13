@@ -27,6 +27,7 @@ using ShareX.HelpersLib;
 using ShareX.MediaLib;
 using ShareX.Properties;
 using ShareX.ScreenCaptureLib;
+using ShareX.ScreenRecordingLib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -51,6 +52,9 @@ namespace ShareX
         private bool loading, updatingSources, updatingPreview;
         private string probedPath;
         private int deviceRequest;
+        private int builtInDeviceRequest;
+        private bool updatingBuiltInDevices;
+        private BuiltInDevices builtInDevices = BuiltInDevices.Empty;
 
         private FFmpegOptions FFmpeg => settings.FFmpegOptions;
         private bool UseNative => settings.ScreenRecordUseNative;
@@ -67,12 +71,13 @@ namespace ShareX
             BindCaptureSettings();
             BindVideoSettings();
             BindAudioSettings();
+            BindCameraSettings();
             BindGIFSettings();
             BindTimingSettings();
             BindCommandSettings();
 
-            VisibleChanged += async (_, _) => await RefreshDevicesAsync();
-            EnabledChanged += async (_, _) => await RefreshDevicesAsync();
+            VisibleChanged += async (_, _) => await RefreshCaptureDevicesAsync();
+            EnabledChanged += async (_, _) => await RefreshCaptureDevicesAsync();
         }
 
         internal void Bind(TaskSettingsCapture captureSettings)
@@ -87,6 +92,7 @@ namespace ShareX
             if (disposing)
             {
                 deviceRequest++;
+                builtInDeviceRequest++;
             }
             base.Dispose(disposing);
         }
@@ -105,6 +111,10 @@ namespace ShareX
             cbCursor.Text = T("cbScreenRecorderShowCursor");
             cbTransparentRegion.Text = T("cbScreenRecordTransparentRegion");
             cbCamera.Text = R("CameraOverlay");
+            lblCamera.Text = R("Camera");
+            lblSystemAudioDevice.Text = R("SystemAudioDevice");
+            lblMicrophoneDevice.Text = R("MicrophoneDevice");
+            lblCameraDevice.Text = R("CameraDevice");
             btnRefresh.Text = R("RefreshDevices");
             btnInstall.Text = F("btnInstallHelperDevices");
             btnHelp.Text = F("btnHelperDevicesHelp");
@@ -186,6 +196,7 @@ namespace ShareX
         {
             loading = true;
             deviceRequest++;
+            builtInDeviceRequest++;
             probedPath = null;
             layout.SuspendLayout();
             try
@@ -198,6 +209,7 @@ namespace ShareX
                 txtExecutable.Text = FFmpeg.CLIPath;
                 txtArguments.Text = FFmpeg.UserArgs;
                 SetDeviceChoices(null);
+                UpdateBuiltInDeviceChoices();
                 UpdateSettings();
             }
             finally
@@ -213,18 +225,16 @@ namespace ShareX
                 value => settings.ScreenRecordUseNative = value);
             cbBackend.SelectedIndexChanged += async (_, _) =>
             {
-                if (!loading) await RefreshDevicesAsync();
+                if (!loading) await RefreshCaptureDevicesAsync();
             };
 
             BindSource(cbVideoSource, value => FFmpeg.VideoSource = value);
             BindCheck(cbCursor, () => settings.ScreenRecordShowCursor, value => settings.ScreenRecordShowCursor = value);
             BindCheck(cbTransparentRegion, () => settings.ScreenRecordTransparentRegion, value => settings.ScreenRecordTransparentRegion = value);
-            BindCheck(cbCamera, () => settings.ScreenRecordCamera, value => settings.ScreenRecordCamera = value);
-            ShowWhen(() => UseNative, cbCamera);
-            ShowWhen(() => UseFFmpeg, lblVideoSource, cbVideoSource, deviceActions);
-
-            btnRefresh.Click += async (_, _) => await RefreshDevicesAsync(true);
+            ShowWhen(() => UseFFmpeg, lblVideoSource, cbVideoSource);
+            btnRefresh.Click += async (_, _) => await RefreshCaptureDevicesAsync(true);
 #if !MicrosoftStore
+            ShowWhen(() => UseFFmpeg, btnInstall, btnHelp);
             btnInstall.Click += async (_, _) => await InstallHelperDevicesAsync();
             btnHelp.Click += (_, _) => URLHelpers.OpenURL("https://github.com/rdp/screen-capture-recorder-to-video-windows-free");
 #else
@@ -300,12 +310,24 @@ namespace ShareX
 
             ShowWhen(() => UseNative || ShowFFmpegAudio, lblAudio);
             ShowWhen(() => UseNative, cbSystemAudio, cbMicrophone);
+            ShowWhen(() => UseNative && settings.ScreenRecordSystemAudio, lblSystemAudioDevice, cbSystemAudioDevice);
+            ShowWhen(() => UseNative && settings.ScreenRecordMicrophone, lblMicrophoneDevice, cbMicrophoneDevice);
+            BindBuiltInDevice(cbSystemAudioDevice, value => settings.ScreenRecordSystemAudioDeviceId = value);
+            BindBuiltInDevice(cbMicrophoneDevice, value => settings.ScreenRecordMicrophoneDeviceId = value);
             ShowWhen(() => ShowFFmpegAudio, lblAudioSource, cbAudioSource);
             ShowWhen(() => HasAudio, lblAudioEncoder, cbAudioEncoder);
             ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libvoaacenc), lblAacBitrate, cbAacBitrate);
             ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libopus), lblOpusBitrate, cbOpusBitrate);
             ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libvorbis), lblVorbisQuality, cbVorbisQuality);
             ShowWhen(() => AudioCodecIs(FFmpegAudioCodec.libmp3lame), lblMp3Quality, cbMp3Quality);
+        }
+
+        private void BindCameraSettings()
+        {
+            BindCheck(cbCamera, () => settings.ScreenRecordCamera, value => settings.ScreenRecordCamera = value);
+            BindBuiltInDevice(cbCameraDevice, value => settings.ScreenRecordCameraDeviceId = value);
+            ShowWhen(() => UseNative, lblCamera, cbCamera);
+            ShowWhen(() => UseNative && settings.ScreenRecordCamera, lblCameraDevice, cbCameraDevice);
         }
 
         private void BindGIFSettings()
@@ -503,6 +525,102 @@ namespace ShareX
             }
             combo.SelectedIndex = index;
             combo.EndUpdate();
+        }
+
+        private Task RefreshCaptureDevicesAsync(bool force = false)
+        {
+            if (settings == null || IsDisposed || Disposing || !Visible || !Enabled) return Task.CompletedTask;
+            return UseNative ? RefreshBuiltInDevicesAsync() : RefreshDevicesAsync(force);
+        }
+
+        private async Task RefreshBuiltInDevicesAsync()
+        {
+            int request = ++builtInDeviceRequest;
+            BuiltInDevices devices = await Task.Run(() => new BuiltInDevices(
+                ReadDevices(AudioCaptureDevices.GetSystemAudioDevices),
+                ReadDevices(AudioCaptureDevices.GetMicrophones),
+                ReadDevices(CameraCaptureDevices.GetCameras)));
+            if (IsDisposed || request != builtInDeviceRequest || !UseNative) return;
+
+            builtInDevices = devices;
+            UpdateBuiltInDeviceChoices();
+        }
+
+        private static IReadOnlyList<T> ReadDevices<T>(Func<IReadOnlyList<T>> getDevices)
+        {
+            try
+            {
+                return getDevices();
+            }
+            catch (Exception e)
+            {
+                DebugHelper.WriteException(e);
+                return Array.Empty<T>();
+            }
+        }
+
+        private void BindBuiltInDevice(ComboBox combo, Action<string> change)
+        {
+            combo.SelectedIndexChanged += (_, _) =>
+            {
+                if (!updatingBuiltInDevices && combo.SelectedItem is Choice<string> item)
+                {
+                    change(item.Value);
+                }
+            };
+        }
+
+        private void UpdateBuiltInDeviceChoices()
+        {
+            updatingBuiltInDevices = true;
+            try
+            {
+                SetBuiltInDeviceChoices(cbSystemAudioDevice, builtInDevices.Outputs.Select(d => (d.Id, d.Name)),
+                    settings.ScreenRecordSystemAudioDeviceId, R("DefaultSystemAudio"), R("UnavailableSystemAudio"));
+                SetBuiltInDeviceChoices(cbMicrophoneDevice, builtInDevices.Microphones.Select(d => (d.Id, d.Name)),
+                    settings.ScreenRecordMicrophoneDeviceId, R("DefaultMicrophone"), R("UnavailableMicrophone"));
+                SetBuiltInDeviceChoices(cbCameraDevice, builtInDevices.Cameras.Select(d => (d.Id, d.Name)),
+                    settings.ScreenRecordCameraDeviceId, DisplayChoice(R("FirstCamera"), true), R("UnavailableCamera"));
+            }
+            finally
+            {
+                updatingBuiltInDevices = false;
+            }
+        }
+
+        private static void SetBuiltInDeviceChoices(ComboBox combo, IEnumerable<(string Id, string Name)> devices,
+            string selected, string defaultLabel, string unavailableLabel)
+        {
+            combo.BeginUpdate();
+            try
+            {
+                combo.Items.Clear();
+                combo.Items.Add(new Choice<string>(null, defaultLabel));
+                int index = 0;
+                foreach (var (id, name) in devices)
+                {
+                    int deviceIndex = combo.Items.Add(new Choice<string>(id, name));
+                    if (string.Equals(id, selected, StringComparison.OrdinalIgnoreCase)) index = deviceIndex;
+                }
+
+                if (index == 0 && !string.IsNullOrEmpty(selected))
+                {
+                    index = combo.Items.Add(new Choice<string>(selected, unavailableLabel));
+                }
+
+                combo.SelectedIndex = index;
+            }
+            finally
+            {
+                combo.EndUpdate();
+            }
+        }
+
+        private sealed record BuiltInDevices(IReadOnlyList<AudioCaptureDevice> Outputs,
+            IReadOnlyList<AudioCaptureDevice> Microphones, IReadOnlyList<CameraCaptureDevice> Cameras)
+        {
+            internal static readonly BuiltInDevices Empty = new(Array.Empty<AudioCaptureDevice>(),
+                Array.Empty<AudioCaptureDevice>(), Array.Empty<CameraCaptureDevice>());
         }
 
         private async Task RefreshDevicesAsync(bool force = false, bool selectInstalledDevices = false)

@@ -832,4 +832,34 @@ en el portapapeles</value>
   <data name="ScreenRecorder.Video" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="ScreenRecorder.Camera" xml:space="preserve">
+    <value>Superposición de cámara</value>
+  </data>
+  <data name="ScreenRecorder.CameraDevice" xml:space="preserve">
+    <value>Cámara</value>
+  </data>
+  <data name="ScreenRecorder.FirstCamera" xml:space="preserve">
+    <value>Primera cámara disponible</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableCamera" xml:space="preserve">
+    <value>Cámara no disponible</value>
+  </data>
+  <data name="ScreenRecorder.MicrophoneDevice" xml:space="preserve">
+    <value>Micrófono</value>
+  </data>
+  <data name="ScreenRecorder.SystemAudioDevice" xml:space="preserve">
+    <value>Dispositivo de audio del sistema</value>
+  </data>
+  <data name="ScreenRecorder.DefaultMicrophone" xml:space="preserve">
+    <value>Micrófono predeterminado</value>
+  </data>
+  <data name="ScreenRecorder.DefaultSystemAudio" xml:space="preserve">
+    <value>Dispositivo de salida predeterminado</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableMicrophone" xml:space="preserve">
+    <value>Micrófono no disponible</value>
+  </data>
+  <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
+    <value>Dispositivo de salida no disponible</value>
+  </data>
 </root>
