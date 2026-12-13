@@ -19,17 +19,8 @@
   <data name="btnDown.Text" xml:space="preserve">
     <value>Move down</value>
   </data>
-  <data name="lblCondition.Text" xml:space="preserve">
-    <value>Condition</value>
-  </data>
-  <data name="lblThreshold.Text" xml:space="preserve">
-    <value>Threshold</value>
-  </data>
   <data name="grpFallback.Text" xml:space="preserve">
     <value>Fallback rules</value>
-  </data>
-  <data name="lblRuleOrder.Text" xml:space="preserve">
-    <value>Rules are checked in order. The first matching rule is used.</value>
   </data>
   <data name="lblFileExists.Text" xml:space="preserve">
     <value>If the file already exists</value>
@@ -55,13 +46,31 @@
   <data name="DimensionThreshold" xml:space="preserve">
     <value>Size (pixels)</value>
   </data>
-  <data name="SizeRule" xml:space="preserve">
-    <value>{0} {1:N0} KB → {2}</value>
+  <data name="lblConditions.Text" xml:space="preserve">
+    <value>Conditions (all must match)</value>
   </data>
-  <data name="DimensionRule" xml:space="preserve">
-    <value>{0} {1:N0} px → {2}</value>
+  <data name="btnAddCondition.Text" xml:space="preserve">
+    <value>Add condition</value>
   </data>
-  <data name="TransparencyRule" xml:space="preserve">
+  <data name="Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="RemoveCondition" xml:space="preserve">
+    <value>Remove condition</value>
+  </data>
+  <data name="SizeUnit" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="DimensionUnit" xml:space="preserve">
+    <value>px</value>
+  </data>
+  <data name="ConditionJoin" xml:space="preserve">
+    <value> and </value>
+  </data>
+  <data name="FallbackSummary" xml:space="preserve">
     <value>{0} → {1}</value>
+  </data>
+  <data name="ThresholdSummary" xml:space="preserve">
+    <value>{0} {1:N0} {2}</value>
   </data>
 </root>

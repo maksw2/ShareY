@@ -441,24 +441,25 @@ namespace ShareX
         private static ImageFallbackRule FindImageFallback(SKBitmap bitmap, long encodedSize, List<ImageFallbackRule> rules)
         {
             bool? hasTransparency = null;
-            foreach (ImageFallbackRule rule in rules)
-            {
-                if (rule?.Settings == null || !Enum.IsDefined(rule.Settings.ImageFormat))
-                {
-                    continue;
-                }
 
-                bool matches = rule.Condition switch
+            bool Matches(ImageFallbackPredicate predicate)
+            {
+                if (predicate == null) return false;
+
+                return predicate.Condition switch
                 {
-                    ImageFallbackCondition.EncodedSizeAbove => encodedSize > (long)rule.Threshold * 1000,
-                    ImageFallbackCondition.WidthAbove => bitmap.Width > rule.Threshold,
-                    ImageFallbackCondition.HeightAbove => bitmap.Height > rule.Threshold,
+                    ImageFallbackCondition.EncodedSizeAbove => encodedSize > (long)predicate.Threshold * 1000,
+                    ImageFallbackCondition.WidthAbove => bitmap.Width > predicate.Threshold,
+                    ImageFallbackCondition.HeightAbove => bitmap.Height > predicate.Threshold,
                     ImageFallbackCondition.HasTransparency => hasTransparency ??= SkiaImageHelpers.IsImageTransparent(bitmap),
                     ImageFallbackCondition.IsOpaque => !(hasTransparency ??= SkiaImageHelpers.IsImageTransparent(bitmap)),
                     _ => false
                 };
+            }
 
-                if (matches)
+            foreach (ImageFallbackRule rule in rules)
+            {
+                if (rule?.Settings != null && Enum.IsDefined(rule.Settings.ImageFormat) && rule.GetConditions().All(Matches))
                 {
                     return rule;
                 }

@@ -25,6 +25,7 @@
 
 using ShareX.HelpersLib;
 using SkiaSharp;
+using System.Collections.Generic;
 
 namespace ShareX
 {
@@ -72,11 +73,29 @@ namespace ShareX
         IsOpaque
     }
 
-    public class ImageFallbackRule
+    public class ImageFallbackPredicate
     {
         public ImageFallbackCondition Condition;
         public int Threshold = 2048;
+    }
+
+    public class ImageFallbackRule
+    {
+        // Presets saved with a single condition use these fields.
+        public ImageFallbackCondition Condition;
+        public int Threshold = 2048;
+        public List<ImageFallbackPredicate> Conditions;
         public bool LinkEncoderOptions;
         public ImageEncodingSettings Settings = new ImageEncodingSettings() { ImageFormat = EImageFormat.JPEG };
+
+        internal IReadOnlyList<ImageFallbackPredicate> GetConditions()
+        {
+            if (Conditions is { Count: > 0 })
+            {
+                return Conditions;
+            }
+
+            return new[] { new ImageFallbackPredicate { Condition = Condition, Threshold = Threshold } };
+        }
     }
 }

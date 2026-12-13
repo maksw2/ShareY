@@ -27,7 +27,6 @@ using ShareX.HelpersLib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
@@ -37,10 +36,10 @@ namespace ShareX
     public partial class ImageSettingsControl : UserControl
     {
         private static readonly ComponentResourceManager TextResources = new(typeof(ImageSettingsControl));
-        private static readonly ImageFallbackCondition[] Conditions = Enum.GetValues<ImageFallbackCondition>();
 
         private TaskSettingsImage settings;
         private List<ImageFallbackRule> rules;
+        private List<ImageFallbackPredicate> conditions;
         private bool updating;
 
         private ImageFallbackRule SelectedRule => lstRules.SelectedIndex >= 0 ? rules[lstRules.SelectedIndex] : null;
@@ -54,11 +53,6 @@ namespace ShareX
             if (!string.IsNullOrEmpty(fileExists))
             {
                 lblFileExists.Text = fileExists.TrimEnd(' ', ':', '：');
-            }
-
-            foreach (ImageFallbackCondition condition in Conditions)
-            {
-                cbCondition.Items.Add(GetText(condition.ToString()));
             }
 
             cbFileExists.Items.AddRange(Helpers.GetLocalizedEnumDescriptions<FileExistAction>());
@@ -116,16 +110,6 @@ namespace ShareX
                 if (!updating) ShowSelectedRule();
             };
 
-            cbCondition.SelectedIndexChanged += (_, _) =>
-            {
-                if (cbCondition.SelectedIndex >= 0)
-                {
-                    ChangeSelectedRule(rule => rule.Condition = Conditions[cbCondition.SelectedIndex]);
-                    UpdateThreshold();
-                }
-            };
-
-            nudThreshold.ValueChanged += (_, _) => ChangeSelectedRule(rule => rule.Threshold = (int)nudThreshold.Value);
             btnAdd.Click += (_, _) =>
             {
                 rules.Add(new ImageFallbackRule());
@@ -140,11 +124,6 @@ namespace ShareX
             };
             btnUp.Click += (_, _) => MoveRule(-1);
             btnDown.Click += (_, _) => MoveRule(1);
-            settingsLayout.SizeChanged += (_, _) =>
-            {
-                int width = settingsLayout.ClientSize.Width - settingsLayout.Padding.Horizontal - lblRuleOrder.Margin.Horizontal;
-                lblRuleOrder.MaximumSize = new Size(Math.Max(100, width), 0);
-            };
         }
 
         internal void Bind(TaskSettingsImage imageSettings)
@@ -182,30 +161,80 @@ namespace ShareX
         private void ShowSelectedRule()
         {
             updating = true;
-            fallbackLayout.SuspendLayout();
+            grpFallback.SuspendLayout();
             ImageFallbackRule rule = SelectedRule;
             int index = lstRules.SelectedIndex;
-            conditionLayout.Visible = fallbackEncoder.Visible = btnRemove.Enabled = rule != null;
+            bool hasRule = rule != null;
+            conditionLayout.Visible = fallbackEncoder.Visible = btnRemove.Enabled = hasRule;
             btnUp.Enabled = index > 0;
             btnDown.Enabled = index >= 0 && index < rules.Count - 1;
             if (rule != null)
             {
-                cbCondition.SelectedIndex = Math.Max(0, Array.IndexOf(Conditions, rule.Condition));
-                nudThreshold.SetValue(rule.Threshold);
+                conditions = rule.GetConditions().Where(condition => condition != null).ToList();
+                if (conditions.Count == 0) conditions.Add(new ImageFallbackPredicate());
+                ShowConditionRows();
                 fallbackEncoder.Bind(rule.Settings, rule.LinkEncoderOptions);
-                UpdateThreshold();
             }
 
-            fallbackLayout.ResumeLayout(true);
+            grpFallback.ResumeLayout(true);
             updating = false;
         }
 
-        private void UpdateThreshold()
+        private void ShowConditionRows()
         {
-            ImageFallbackCondition? condition = SelectedRule?.Condition;
-            bool size = condition == ImageFallbackCondition.EncodedSizeAbove;
-            lblThreshold.Visible = nudThreshold.Visible = size || condition is ImageFallbackCondition.WidthAbove or ImageFallbackCondition.HeightAbove;
-            lblThreshold.Text = GetText(size ? "SizeThreshold" : "DimensionThreshold");
+            conditionRows.SuspendLayout();
+            try
+            {
+                foreach (Control child in conditionRows.Controls.Cast<Control>().Where(child => child != firstConditionEditor).ToArray())
+                {
+                    child.Dispose();
+                }
+
+                conditionRows.RowCount = conditions.Count;
+                for (int i = 0; i < conditions.Count; i++)
+                {
+                    ImageFallbackPredicate condition = conditions[i];
+                    ImageFallbackConditionEditor editor = i == 0 ? firstConditionEditor : new ImageFallbackConditionEditor();
+                    editor.Bind(condition, conditions.Count > 1, SaveConditions, () => RemoveCondition(condition));
+
+                    if (i > 0)
+                    {
+                        editor.Dock = DockStyle.Fill;
+                        conditionRows.Controls.Add(editor, 0, i);
+                        ShareXResources.ApplyCustomThemeToControl(editor);
+                    }
+                }
+            }
+            finally
+            {
+                conditionRows.ResumeLayout(true);
+            }
+        }
+
+        private void btnAddCondition_Click(object sender, EventArgs e)
+        {
+            conditions.Add(new ImageFallbackPredicate());
+            SaveConditions();
+            ShowConditionRows();
+        }
+
+        private void RemoveCondition(ImageFallbackPredicate condition)
+        {
+            if (conditions.Count <= 1) return;
+
+            conditions.Remove(condition);
+            SaveConditions();
+            ShowConditionRows();
+        }
+
+        private void SaveConditions()
+        {
+            ChangeSelectedRule(rule =>
+            {
+                rule.Conditions = new List<ImageFallbackPredicate>(conditions);
+                rule.Condition = conditions[0].Condition;
+                rule.Threshold = conditions[0].Threshold;
+            });
         }
 
         private void ChangeSelectedRule(Action<ImageFallbackRule> change = null)
@@ -237,18 +266,25 @@ namespace ShareX
 
         private static string Describe(ImageFallbackRule rule)
         {
-            string condition = GetText(rule.Condition.ToString()) ?? rule.Condition.ToString();
-            string format = rule.Settings.ImageFormat.ToString();
-            return rule.Condition switch
-            {
-                ImageFallbackCondition.EncodedSizeAbove => DescribeRule("SizeRule", condition, rule.Threshold, format),
-                ImageFallbackCondition.WidthAbove or ImageFallbackCondition.HeightAbove => DescribeRule("DimensionRule", condition, rule.Threshold, format),
-                _ => DescribeRule("TransparencyRule", condition, format)
-            };
+            string tests = string.Join(GetText("ConditionJoin"), rule.GetConditions()
+                .Where(predicate => predicate != null).Select(DescribeCondition));
+            return string.Format(CultureInfo.CurrentCulture, GetText("FallbackSummary"), tests, rule.Settings.ImageFormat);
         }
 
-        private static string DescribeRule(string key, params object[] args) => string.Format(CultureInfo.CurrentCulture, GetText(key), args);
+        private static string DescribeCondition(ImageFallbackPredicate predicate)
+        {
+            string condition = GetText(predicate.Condition.ToString()) ?? predicate.Condition.ToString();
+            string unit = predicate.Condition switch
+            {
+                ImageFallbackCondition.EncodedSizeAbove => GetText("SizeUnit"),
+                ImageFallbackCondition.WidthAbove or ImageFallbackCondition.HeightAbove => GetText("DimensionUnit"),
+                _ => null
+            };
 
-        private static string GetText(string key) => TextResources.GetString(key, CultureInfo.CurrentUICulture);
+            return unit == null ? condition : string.Format(CultureInfo.CurrentCulture,
+                GetText("ThresholdSummary"), condition, predicate.Threshold, unit);
+        }
+
+        internal static string GetText(string key) => TextResources.GetString(key, CultureInfo.CurrentUICulture);
     }
 }
