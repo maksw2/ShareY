@@ -862,4 +862,28 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
     <value>Niet-beschikbaar uitvoerapparaat</value>
   </data>
+  <data name="ScreenRecorder.CameraCircle" xml:space="preserve">
+    <value>Cirkel</value>
+  </data>
+  <data name="ScreenRecorder.CameraRectangle" xml:space="preserve">
+    <value>Rechthoek</value>
+  </data>
+  <data name="ScreenRecorder.CameraShape" xml:space="preserve">
+    <value>Vorm</value>
+  </data>
+  <data name="ScreenRecorder.CameraWidth" xml:space="preserve">
+    <value>Breedte (% van opname)</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopLeft" xml:space="preserve">
+    <value>Linksboven</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopRight" xml:space="preserve">
+    <value>Rechtsboven</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomLeft" xml:space="preserve">
+    <value>Linksonder</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomRight" xml:space="preserve">
+    <value>Rechtsonder</value>
+  </data>
 </root>

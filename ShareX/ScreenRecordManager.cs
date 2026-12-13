@@ -266,6 +266,10 @@ namespace ShareX
                         MicrophoneDeviceId = settings.ScreenRecordMicrophoneDeviceId,
                         CaptureCamera = settings.ScreenRecordCamera,
                         CameraDeviceId = settings.ScreenRecordCameraDeviceId,
+                        CameraShape = Enum.IsDefined(settings.ScreenRecordCameraShape) ? settings.ScreenRecordCameraShape : CameraOverlayShape.Rectangle,
+                        CameraWidthPercent = Math.Clamp(settings.ScreenRecordCameraWidthPercent, 5, 50),
+                        CameraPosition = Enum.IsDefined(settings.ScreenRecordCameraPosition)
+                            ? settings.ScreenRecordCameraPosition : CameraOverlayPosition.BottomRight,
                         RequireHardwareEncoder = settings.ScreenRecordRequireHardwareEncoder,
                         IncludeCursor = settings.ScreenRecordShowCursor,
                         Duration = settings.ScreenRecordFixedDuration ? TimeSpan.FromSeconds(settings.ScreenRecordDuration) : TimeSpan.Zero

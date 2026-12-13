@@ -861,4 +861,28 @@
   <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
     <value>Dispozitiv de ieșire indisponibil</value>
   </data>
+  <data name="ScreenRecorder.CameraCircle" xml:space="preserve">
+    <value>Cerc</value>
+  </data>
+  <data name="ScreenRecorder.CameraRectangle" xml:space="preserve">
+    <value>Dreptunghi</value>
+  </data>
+  <data name="ScreenRecorder.CameraShape" xml:space="preserve">
+    <value>Formă</value>
+  </data>
+  <data name="ScreenRecorder.CameraWidth" xml:space="preserve">
+    <value>Lățime (% din înregistrare)</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopLeft" xml:space="preserve">
+    <value>Stânga sus</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopRight" xml:space="preserve">
+    <value>Dreapta sus</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomLeft" xml:space="preserve">
+    <value>Stânga jos</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomRight" xml:space="preserve">
+    <value>Dreapta jos</value>
+  </data>
 </root>

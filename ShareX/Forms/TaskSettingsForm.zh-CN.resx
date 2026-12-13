@@ -861,4 +861,28 @@
   <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
     <value>不可用的输出设备</value>
   </data>
+  <data name="ScreenRecorder.CameraCircle" xml:space="preserve">
+    <value>圆形</value>
+  </data>
+  <data name="ScreenRecorder.CameraRectangle" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="ScreenRecorder.CameraShape" xml:space="preserve">
+    <value>形状</value>
+  </data>
+  <data name="ScreenRecorder.CameraWidth" xml:space="preserve">
+    <value>宽度（占录制画面的 %）</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopLeft" xml:space="preserve">
+    <value>左上</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopRight" xml:space="preserve">
+    <value>右上</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomLeft" xml:space="preserve">
+    <value>左下</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomRight" xml:space="preserve">
+    <value>右下</value>
+  </data>
 </root>

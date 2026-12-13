@@ -861,4 +861,28 @@
   <data name="ScreenRecorder.UnavailableSystemAudio" xml:space="preserve">
     <value>Dispositivo di uscita non disponibile</value>
   </data>
+  <data name="ScreenRecorder.CameraCircle" xml:space="preserve">
+    <value>Cerchio</value>
+  </data>
+  <data name="ScreenRecorder.CameraRectangle" xml:space="preserve">
+    <value>Rettangolo</value>
+  </data>
+  <data name="ScreenRecorder.CameraShape" xml:space="preserve">
+    <value>Forma</value>
+  </data>
+  <data name="ScreenRecorder.CameraWidth" xml:space="preserve">
+    <value>Larghezza (% della registrazione)</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopLeft" xml:space="preserve">
+    <value>In alto a sinistra</value>
+  </data>
+  <data name="ScreenRecorder.CameraTopRight" xml:space="preserve">
+    <value>In alto a destra</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomLeft" xml:space="preserve">
+    <value>In basso a sinistra</value>
+  </data>
+  <data name="ScreenRecorder.CameraBottomRight" xml:space="preserve">
+    <value>In basso a destra</value>
+  </data>
 </root>

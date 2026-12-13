@@ -115,6 +115,9 @@ namespace ShareX
             lblSystemAudioDevice.Text = R("SystemAudioDevice");
             lblMicrophoneDevice.Text = R("MicrophoneDevice");
             lblCameraDevice.Text = R("CameraDevice");
+            lblCameraShape.Text = R("CameraShape");
+            lblCameraWidth.Text = R("CameraWidth");
+            lblCameraPosition.Text = R("CameraPosition");
             btnRefresh.Text = R("RefreshDevices");
             btnInstall.Text = F("btnInstallHelperDevices");
             btnHelp.Text = F("btnHelperDevicesHelp");
@@ -327,7 +330,21 @@ namespace ShareX
             BindCheck(cbCamera, () => settings.ScreenRecordCamera, value => settings.ScreenRecordCamera = value);
             BindBuiltInDevice(cbCameraDevice, value => settings.ScreenRecordCameraDeviceId = value);
             ShowWhen(() => UseNative, lblCamera, cbCamera);
-            ShowWhen(() => UseNative && settings.ScreenRecordCamera, lblCameraDevice, cbCameraDevice);
+            BindChoices(cbCameraShape, new[]
+            {
+                (CameraOverlayShape.Rectangle, R("CameraRectangle")),
+                (CameraOverlayShape.Circle, R("CameraCircle"))
+            }, () => settings.ScreenRecordCameraShape, CameraOverlayShape.Rectangle, value => settings.ScreenRecordCameraShape = value);
+            BindNumber(nudCameraWidth, () => settings.ScreenRecordCameraWidthPercent, value => settings.ScreenRecordCameraWidthPercent = (int)value);
+            BindChoices(cbCameraPosition, new[]
+            {
+                (CameraOverlayPosition.TopLeft, R("CameraTopLeft")),
+                (CameraOverlayPosition.TopRight, R("CameraTopRight")),
+                (CameraOverlayPosition.BottomLeft, R("CameraBottomLeft")),
+                (CameraOverlayPosition.BottomRight, R("CameraBottomRight"))
+            }, () => settings.ScreenRecordCameraPosition, CameraOverlayPosition.BottomRight, value => settings.ScreenRecordCameraPosition = value);
+            ShowWhen(() => UseNative && settings.ScreenRecordCamera, lblCameraDevice, cbCameraDevice,
+                lblCameraShape, cbCameraShape, lblCameraWidth, nudCameraWidth, lblCameraPosition, cbCameraPosition);
         }
 
         private void BindGIFSettings()

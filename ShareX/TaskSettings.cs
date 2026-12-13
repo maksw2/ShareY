@@ -29,6 +29,7 @@ using ShareX.ImageEffectsLib;
 using ShareX.IndexerLib;
 using ShareX.MediaLib;
 using ShareX.ScreenCaptureLib;
+using ShareX.ScreenRecordingLib;
 using ShareX.UploadersLib;
 using System;
 using System.Collections.Generic;
@@ -444,6 +445,9 @@ namespace ShareX
         public string ScreenRecordSystemAudioDeviceId;
         public string ScreenRecordMicrophoneDeviceId;
         public string ScreenRecordCameraDeviceId;
+        public CameraOverlayShape ScreenRecordCameraShape = CameraOverlayShape.Rectangle;
+        public int ScreenRecordCameraWidthPercent = 20;
+        public CameraOverlayPosition ScreenRecordCameraPosition = CameraOverlayPosition.BottomRight;
         public bool ScreenRecordAutoStart = true;
         public float ScreenRecordStartDelay = 0f;
         public bool ScreenRecordFixedDuration = false;
