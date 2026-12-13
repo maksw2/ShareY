@@ -46,9 +46,6 @@ namespace ShareX.ScreenCaptureLib
         public bool RestartRequested => Volatile.Read(ref restartRequested) != 0;
         public bool ConsumeRestartRequest() => Interlocked.Exchange(ref restartRequested, 0) != 0;
 
-        private readonly NoFocusBorderButton btnRestart = new NoFocusBorderButton();
-        private readonly ToolStripMenuItem tsmiRestart = new ToolStripMenuItem();
-
         private ScreenRecordingStatus status;
 
         public ScreenRecordingStatus Status
@@ -111,19 +108,6 @@ namespace ShareX.ScreenCaptureLib
             InitializeComponent();
             niTray.Icon = ShareXResources.Icon;
 
-            btnRestart.Text = Resources.ScreenRecordForm_Restart;
-            btnRestart.Font = btnPause.Font;
-            btnRestart.FlatStyle = btnPause.FlatStyle;
-            btnRestart.Size = new Size(Math.Max(btnPause.Width, TextRenderer.MeasureText(btnRestart.Text, btnRestart.Font).Width + 12), btnPause.Height);
-            btnRestart.Location = new Point(btnAbort.Right, 0);
-            btnRestart.MouseClick += (sender, e) => { if (e.Button == MouseButtons.Left) RestartRecording(); };
-            pInfo.Controls.Add(btnRestart);
-            lblTimer.Left += btnRestart.Width;
-
-            tsmiRestart.Text = Resources.ScreenRecordForm_Restart;
-            tsmiRestart.Click += (sender, e) => RestartRecording();
-            cmsMain.Items.Insert(2, tsmiRestart);
-            btnRestart.Enabled = tsmiRestart.Enabled = false;
             ShareXResources.ApplyTheme(this);
 
             borderRectangle = regionRectangle.Offset(1);
@@ -514,6 +498,19 @@ namespace ShareX.ScreenCaptureLib
             {
                 PauseResumeRecording();
             }
+        }
+
+        private void btnRestart_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                RestartRecording();
+            }
+        }
+
+        private void tsmiRestart_Click(object sender, EventArgs e)
+        {
+            RestartRecording();
         }
 
         private void btnAbort_MouseClick(object sender, MouseEventArgs e)

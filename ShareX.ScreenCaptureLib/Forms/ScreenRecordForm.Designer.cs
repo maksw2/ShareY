@@ -21,11 +21,13 @@
             lblTimer = new System.Windows.Forms.Label();
             timerRefresh = new System.Windows.Forms.Timer(components);
             btnAbort = new ShareX.HelpersLib.NoFocusBorderButton();
-            pInfo = new System.Windows.Forms.Panel();
+            btnRestart = new ShareX.HelpersLib.NoFocusBorderButton();
+            pInfo = new System.Windows.Forms.FlowLayoutPanel();
             btnPause = new ShareX.HelpersLib.NoFocusBorderButton();
             cmsMain = new System.Windows.Forms.ContextMenuStrip(components);
             tsmiStart = new System.Windows.Forms.ToolStripMenuItem();
             tsmiPause = new System.Windows.Forms.ToolStripMenuItem();
+            tsmiRestart = new System.Windows.Forms.ToolStripMenuItem();
             tsmiAbort = new System.Windows.Forms.ToolStripMenuItem();
             niTray = new System.Windows.Forms.NotifyIcon(components);
             pInfo.SuspendLayout();
@@ -56,14 +58,26 @@
             btnAbort.Name = "btnAbort";
             btnAbort.MouseClick += btnAbort_MouseClick;
             // 
+            // btnRestart
+            //
+            resources.ApplyResources(btnRestart, "btnRestart");
+            btnRestart.AutoSize = true;
+            btnRestart.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            btnRestart.Enabled = false;
+            btnRestart.Name = "btnRestart";
+            btnRestart.Text = Properties.Resources.ScreenRecordForm_Restart;
+            btnRestart.MouseClick += btnRestart_MouseClick;
+            //
             // pInfo
             // 
             resources.ApplyResources(pInfo, "pInfo");
+            pInfo.Controls.Add(btnStart);
             pInfo.Controls.Add(btnPause);
             pInfo.Controls.Add(btnAbort);
-            pInfo.Controls.Add(btnStart);
+            pInfo.Controls.Add(btnRestart);
             pInfo.Controls.Add(lblTimer);
             pInfo.Name = "pInfo";
+            pInfo.WrapContents = false;
             // 
             // btnPause
             // 
@@ -73,7 +87,7 @@
             // 
             // cmsMain
             // 
-            cmsMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiStart, tsmiPause, tsmiAbort });
+            cmsMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiStart, tsmiPause, tsmiRestart, tsmiAbort });
             cmsMain.Name = "cmsMain";
             resources.ApplyResources(cmsMain, "cmsMain");
             // 
@@ -91,6 +105,13 @@
             resources.ApplyResources(tsmiPause, "tsmiPause");
             tsmiPause.MouseUp += btnPause_MouseClick;
             // 
+            // tsmiRestart
+            //
+            tsmiRestart.Enabled = false;
+            tsmiRestart.Name = "tsmiRestart";
+            tsmiRestart.Text = Properties.Resources.ScreenRecordForm_Restart;
+            tsmiRestart.Click += tsmiRestart_Click;
+            //
             // tsmiAbort
             // 
             tsmiAbort.Image = Properties.Resources.cross;
@@ -116,6 +137,7 @@
             FormClosed += ScreenRecordForm_FormClosed;
             Shown += ScreenRegionForm_Shown;
             pInfo.ResumeLayout(false);
+            pInfo.PerformLayout();
             cmsMain.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -128,9 +150,11 @@
         private System.Windows.Forms.Timer timerRefresh;
         private System.Windows.Forms.Label lblTimer;
         private ShareX.HelpersLib.NoFocusBorderButton btnAbort;
-        private System.Windows.Forms.Panel pInfo;
+        private ShareX.HelpersLib.NoFocusBorderButton btnRestart;
+        private System.Windows.Forms.FlowLayoutPanel pInfo;
         private System.Windows.Forms.ContextMenuStrip cmsMain;
         private System.Windows.Forms.ToolStripMenuItem tsmiStart;
+        private System.Windows.Forms.ToolStripMenuItem tsmiRestart;
         private System.Windows.Forms.ToolStripMenuItem tsmiAbort;
         private System.Windows.Forms.NotifyIcon niTray;
         private HelpersLib.NoFocusBorderButton btnPause;
