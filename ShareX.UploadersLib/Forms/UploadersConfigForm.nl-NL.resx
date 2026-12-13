@@ -1005,4 +1005,7 @@ Een versleutelde bibliotheek gebruiken schakelt delen uit.</value>
   <data name="lvlVgymeUserKey.Text" xml:space="preserve">
     <value>User key:</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API sleutel</value>
+  </data>
 </root>

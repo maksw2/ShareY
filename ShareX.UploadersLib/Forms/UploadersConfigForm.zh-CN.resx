@@ -1005,4 +1005,7 @@
   <data name="lblAzureStorageCacheControl.Text" xml:space="preserve">
     <value>Cache-Control 头:</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API 密钥</value>
+  </data>
 </root>

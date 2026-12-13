@@ -1005,4 +1005,7 @@ Usar una biblioteca cifrada deshabilita el uso compartido.</value>
   <data name="lvlVgymeUserKey.Text" xml:space="preserve">
     <value>Clave de usuario:</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Clave de la API</value>
+  </data>
 </root>

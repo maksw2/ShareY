@@ -1005,4 +1005,7 @@ Das Benutzen einer verschlüsselten Bibliothek deaktiviert das Teilen.</value>
   <data name="chImgurID.Text" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API-Schlüssel</value>
+  </data>
 </root>

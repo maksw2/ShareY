@@ -1005,4 +1005,7 @@
   <data name="lblCheveretoUploadURLExample.Text" xml:space="preserve">
     <value>مثال: http://example.com/api/1/upload</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>مفتاح API</value>
+  </data>
 </root>

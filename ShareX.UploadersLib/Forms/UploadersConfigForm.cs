@@ -47,8 +47,7 @@ namespace ShareX.UploadersLib
         public UploadersConfig Config { get; private set; }
 
         private ImageList uploadersImageList;
-        internal TabPage tpImgFish;
-        internal TabPage tpImmich;
+        private bool destinationFieldsLoaded;
 
         private UploadersConfigForm(UploadersConfig config)
         {
@@ -114,14 +113,6 @@ namespace ShareX.UploadersLib
             {
                 Text += " - " + Config.FilePath;
             }
-
-            tpImgFish = new TabPage("img.fish") { Name = "tpImgFish" };
-            tpImgFish.Controls.Add(new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false, SelectedObject = Config.ImgFishSettings });
-            tcFileUploaders.Controls.Add(tpImgFish);
-
-            tpImmich = new TabPage("Immich") { Name = "tpImmich" };
-            tpImmich.Controls.Add(new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false, SelectedObject = Config.ImmichSettings });
-            tcFileUploaders.Controls.Add(tpImmich);
 
             AddIconToTabs();
 
@@ -190,8 +181,47 @@ namespace ShareX.UploadersLib
             }
         }
 
+        private void LoadNewFileUploaderSettings()
+        {
+            destinationFieldsLoaded = false;
+            Config.ImgFishSettings ??= new ImgFishSettings();
+            Config.ImmichSettings ??= new ImmichSettings();
+
+            txtImgFishAPIKey.Text = Config.ImgFishSettings.APIKey;
+            nudImgFishFileIDLength.SetValue(Config.ImgFishSettings.FileIDLength);
+
+            txtImmichURL.Text = Config.ImmichSettings.URL;
+            txtImmichAPIKey.Text = Config.ImmichSettings.APIKey;
+            cbImmichAutoCreateShareableLink.Checked = Config.ImmichSettings.AutoCreateShareableLink;
+            cbImmichShowMetadata.Checked = Config.ImmichSettings.ShowMetadata;
+            destinationFieldsLoaded = true;
+        }
+
+        private void NewFileUploaderSettingsChanged(object sender, EventArgs e)
+        {
+            if (!destinationFieldsLoaded) return;
+
+            if (sender == txtImgFishAPIKey) Config.ImgFishSettings.APIKey = txtImgFishAPIKey.Text;
+            else if (sender == nudImgFishFileIDLength) Config.ImgFishSettings.FileIDLength = (int)nudImgFishFileIDLength.Value;
+            else if (sender == txtImmichURL) Config.ImmichSettings.URL = txtImmichURL.Text;
+            else if (sender == txtImmichAPIKey) Config.ImmichSettings.APIKey = txtImmichAPIKey.Text;
+            else if (sender == cbImmichAutoCreateShareableLink) Config.ImmichSettings.AutoCreateShareableLink = cbImmichAutoCreateShareableLink.Checked;
+            else if (sender == cbImmichShowMetadata) Config.ImmichSettings.ShowMetadata = cbImmichShowMetadata.Checked;
+        }
+
+        private void llImgFishHelp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            URLHelpers.OpenURL("https://img.fish/api/");
+        }
+
+        private void llImmichHelp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            URLHelpers.OpenURL("https://docs.immich.app/features/user-settings/");
+        }
+
         private void LoadSettings()
         {
+            LoadNewFileUploaderSettings();
             LoadImageUploaderSettings();
             LoadTextUploaderSettings();
             LoadFileUploaderSettings();

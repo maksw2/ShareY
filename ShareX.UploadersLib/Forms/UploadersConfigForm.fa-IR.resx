@@ -1005,4 +1005,7 @@ For example, if your bucket is called "bucket.example.com" then URL will be "htt
   <data name="tpImageUploaders.Text" xml:space="preserve">
     <value>تصویر بارگذاریers</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>کلید API</value>
+  </data>
 </root>

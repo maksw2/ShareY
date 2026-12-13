@@ -1005,4 +1005,7 @@ Titkosított könyvtár használata letiltja a megosztást.</value>
   <data name="lvlVgymeUserKey.Text" xml:space="preserve">
     <value>Felhasználói kulcs:</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API-kulcs</value>
+  </data>
 </root>

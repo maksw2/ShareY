@@ -13884,4 +13884,34 @@ Using an encrypted library disables sharing.</value>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="tpImgFish.Text" xml:space="preserve">
+    <value>img.fish</value>
+  </data>
+  <data name="tpImmich.Text" xml:space="preserve">
+    <value>Immich</value>
+  </data>
+  <data name="lblImgFishAPIKey.Text" xml:space="preserve">
+    <value>API key (optional)</value>
+  </data>
+  <data name="lblImgFishFileIDLength.Text" xml:space="preserve">
+    <value>File ID length</value>
+  </data>
+  <data name="lblImmichURL.Text" xml:space="preserve">
+    <value>Server URL</value>
+  </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="cbImmichAutoCreateShareableLink.Text" xml:space="preserve">
+    <value>Create a shareable link automatically</value>
+  </data>
+  <data name="cbImmichShowMetadata.Text" xml:space="preserve">
+    <value>Show metadata in shared links</value>
+  </data>
+  <data name="llImgFishHelp.Text" xml:space="preserve">
+    <value>img.fish API help</value>
+  </data>
+  <data name="llImmichHelp.Text" xml:space="preserve">
+    <value>Immich account and API key help</value>
+  </data>
 </root>

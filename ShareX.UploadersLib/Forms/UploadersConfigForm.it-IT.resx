@@ -1005,4 +1005,7 @@ Ad esempio, se il bucket si chiama "bucket.example.com", l'URL sarà "http://buc
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Elimina dopo la lettura</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Chiave API</value>
+  </data>
 </root>

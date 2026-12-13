@@ -1005,4 +1005,7 @@ Używanie zaszyfrowanej biblioteki wyłącza udostępnianie.</value>
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Usuń po przeczytaniu</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Klucz API</value>
+  </data>
 </root>

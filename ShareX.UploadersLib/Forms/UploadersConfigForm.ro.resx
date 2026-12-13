@@ -1005,4 +1005,7 @@ Folosirea unei biblioteci criptate dezactivează partajarea.</value>
   <data name="$this.Text" xml:space="preserve">
     <value>ShareX - Destination setări</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Cheie API</value>
+  </data>
 </root>

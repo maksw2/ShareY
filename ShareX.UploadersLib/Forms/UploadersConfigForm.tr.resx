@@ -1005,4 +1005,7 @@ Mesela klasör ismi "bucket.example.com" ise o zaman adres "http://bucket.exampl
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Okunduktan sonra yok et</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API anahtarı</value>
+  </data>
 </root>

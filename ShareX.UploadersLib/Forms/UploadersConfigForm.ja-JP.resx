@@ -1005,4 +1005,7 @@
   <data name="chImgurID.Text" xml:space="preserve">
     <value>ID</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API キー</value>
+  </data>
 </root>

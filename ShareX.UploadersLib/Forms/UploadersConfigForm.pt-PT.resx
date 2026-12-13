@@ -1005,4 +1005,7 @@ Utilizar uma biblioteca encriptada desactiva compartilhamento.</value>
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Destruir após leitura</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Chave da API</value>
+  </data>
 </root>

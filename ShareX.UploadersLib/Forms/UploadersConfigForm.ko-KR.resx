@@ -1005,4 +1005,7 @@
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>읽은 후 삭제</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API 키</value>
+  </data>
 </root>

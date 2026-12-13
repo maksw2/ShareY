@@ -1003,4 +1003,7 @@ Menggunakan pustaka terenkripsi menonaktifkan berbagi.</value>
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Hapus setelah dibaca</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>Kunci API</value>
+  </data>
 </root>

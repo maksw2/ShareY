@@ -1005,4 +1005,7 @@ Sử dụng thư viện được mã hóa sẽ vô hiệu hóa chia sẻ.</value
   <data name="cbPrivateBinBurnAfterReading.Text" xml:space="preserve">
     <value>Hủy sau khi đọc</value>
   </data>
+  <data name="lblImmichAPIKey.Text" xml:space="preserve">
+    <value>API key</value>
+  </data>
 </root>
