@@ -316,7 +316,7 @@ namespace ShareX
             }
 
             MessageBox.Show(Resources.ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_,
-                "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static void Uninstall()

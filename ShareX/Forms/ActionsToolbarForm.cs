@@ -77,7 +77,7 @@ namespace ShareX
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
-            Text = "ShareX - Actions toolbar";
+            Text = ShareXResources.Name + " - Actions toolbar";
             TopMost = Program.Settings.ActionsToolbarStayTopMost;
 
             Shown += ActionsToolbarForm_Shown;

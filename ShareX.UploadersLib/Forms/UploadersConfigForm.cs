@@ -910,11 +910,11 @@ namespace ShareX.UploadersLib
             {
                 if (imageShackUploader.GetAccessTokenAsync().GetAwaiter().GetResult())
                 {
-                    MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Resources.UploadersConfigForm_Login_successful, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
-                    MessageBox.Show(Resources.UploadersConfigForm_Login_failed, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(Resources.UploadersConfigForm_Login_failed, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)
@@ -1545,7 +1545,7 @@ namespace ShareX.UploadersLib
             }
             else
             {
-                MessageBox.Show(Resources.UploadersConfigForm_FTPOpenClient_Unable_to_find_valid_FTP_account_, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Resources.UploadersConfigForm_FTPOpenClient_Unable_to_find_valid_FTP_account_, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -1704,7 +1704,7 @@ namespace ShareX.UploadersLib
             MessageBox.Show(@"Unfortunately, Google has forced us to use a more restrictive API scope, which does not allow us to see files or folders anymore. Because of this, we cannot provide folder listing and selection anymore.
 
 However, there is a workaround. You can navigate to the Google Drive website in your browser, open the folder you want to upload to, and then copy the folder ID from the browser's address bar to here.",
-"ShareX - Google Drive", MessageBoxButtons.OK, MessageBoxIcon.Question);
+ShareXResources.Name + " - Google Drive", MessageBoxButtons.OK, MessageBoxIcon.Question);
         }
 
         private void btnGoogleDriveRefreshFolders_Click(object sender, EventArgs e)
@@ -2397,11 +2397,11 @@ However, there is a workaround. You can navigate to the Google Drive website in 
 
             if (checkReturned)
             {
-                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Error, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.UploadersConfigForm_Error, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2422,11 +2422,11 @@ However, there is a workaround. You can navigate to the Google Drive website in 
 
             if (checkReturned)
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Resources.UploadersConfigForm_Login_successful, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Error, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.UploadersConfigForm_Error, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2459,11 +2459,11 @@ However, there is a workaround. You can navigate to the Google Drive website in 
                         btnRefreshSeafileAccInfo.PerformClick();
                         Config.SeafileRepoID = sf.GetOrMakeDefaultLibraryAsync(authToken).GetAwaiter().GetResult();
                         txtSeafileUploadLocationRefresh.PerformClick();
-                        MessageBox.Show(Resources.UploadersConfigForm_Login_successful, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(Resources.UploadersConfigForm_Login_successful, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
                     {
-                        MessageBox.Show(Resources.UploadersConfigForm_Login_failed, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(Resources.UploadersConfigForm_Login_failed, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 catch (Exception ex)
@@ -2497,7 +2497,7 @@ However, there is a workaround. You can navigate to the Google Drive website in 
 
             if (SeafileCheckAccInfoResponse == null)
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Login_failed, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.UploadersConfigForm_Login_failed, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             txtSeafileAccInfoEmail.Text = SeafileCheckAccInfoResponse.email;
@@ -2577,11 +2577,11 @@ However, there is a workaround. You can navigate to the Google Drive website in 
 
             if (checkReturned)
             {
-                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Error, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.UploadersConfigForm_Error, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -2605,11 +2605,11 @@ However, there is a workaround. You can navigate to the Google Drive website in 
 
             if (checkReturned)
             {
-                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Resources.UploadersConfigForm_TestFTPAccount_Connected_, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                MessageBox.Show(Resources.UploadersConfigForm_Error, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.UploadersConfigForm_Error, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

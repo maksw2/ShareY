@@ -137,7 +137,7 @@ namespace ShareX
                 {
                     string message = isGif ? Resources.FFmpegGIFVideoSourceRequired :
                         Resources.FFmpeg_FFmpeg_video_and_audio_source_both_can_t_be__None__;
-                    MessageBox.Show(message, "ShareX - " + Resources.FFmpeg_FFmpeg_error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(message, ShareXResources.Name + " - " + Resources.FFmpeg_FFmpeg_error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -413,7 +413,7 @@ namespace ShareX
             {
                 if (!string.IsNullOrEmpty(error))
                 {
-                    MessageBox.Show(error, "ShareX - Screen recording", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(error, ShareXResources.Name + " - Screen recording", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 if (!aborted && completed && File.Exists(path) && TaskHelpers.ShowAfterCaptureForm(taskSettings, out string customFileName, null, path))
                 {

@@ -696,7 +696,7 @@ namespace ShareX
             string filePath = FileHelpers.GetAbsolutePath("recorder-devices-0.12.10-setup.exe");
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
             {
-                MessageBox.Show(this, string.Format(R("DeviceInstallerMissing"), filePath), "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, string.Format(R("DeviceInstallerMissing"), filePath), ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -712,7 +712,7 @@ namespace ShareX
             catch (Exception e)
             {
                 DebugHelper.WriteException(e);
-                if (!IsDisposed) MessageBox.Show(this, e.Message, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!IsDisposed) MessageBox.Show(this, e.Message, ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 #endif

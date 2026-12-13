@@ -167,7 +167,7 @@ namespace ShareX
                 message = e.Message;
             }
 
-            TaskHelpers.ShowNotificationTip(message, "ShareX - " + Resources.FailedToSaveSettings, 5000);
+            TaskHelpers.ShowNotificationTip(message, ShareXResources.Name + " - " + Resources.FailedToSaveSettings, 5000);
         }
 
         public static void LoadUploadersConfig(bool fallbackSupport = true)
@@ -482,7 +482,7 @@ namespace ShareX
             catch (Exception e)
             {
                 DebugHelper.WriteException(e);
-                MessageBox.Show("Error while exporting backup:\r\n" + e, "ShareX - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error while exporting backup:\r\n" + e, ShareXResources.Name + " - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -515,7 +515,7 @@ namespace ShareX
             catch (Exception e)
             {
                 DebugHelper.WriteException(e);
-                MessageBox.Show("Error while importing backup:\r\n" + e, "ShareX - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error while importing backup:\r\n" + e, ShareXResources.Name + " - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {

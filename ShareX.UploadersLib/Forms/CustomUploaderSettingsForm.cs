@@ -286,7 +286,7 @@ namespace ShareX.UploadersLib
             catch (Exception e)
             {
                 DebugHelper.WriteException(e);
-                MessageBox.Show(Resources.ExportFailed + "\n\n" + e, "ShareX - " + "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Resources.ExportFailed + "\n\n" + e, ShareXResources.Name + " - " + "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -338,7 +338,7 @@ namespace ShareX.UploadersLib
                     }
                 }
 
-                MessageBox.Show($"{updated} custom uploader files updated.", "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"{updated} custom uploader files updated.", ShareXResources.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -735,7 +735,7 @@ namespace ShareX.UploadersLib
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show(e.Message, "ShareX - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(e.Message, ShareXResources.Name + " - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -752,7 +752,7 @@ namespace ShareX.UploadersLib
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show(e.Message, "ShareX - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(e.Message, ShareXResources.Name + " - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -863,14 +863,14 @@ namespace ShareX.UploadersLib
             {
                 if (string.IsNullOrEmpty(uploader.RequestURL))
                 {
-                    MessageBox.Show(Resources.UploadersConfigForm_eiCustomUploaders_ExportRequested_RequestURLMustBeConfigured, "ShareX - " + Resources.UploadersConfigForm_Error,
+                    MessageBox.Show(Resources.UploadersConfigForm_eiCustomUploaders_ExportRequested_RequestURLMustBeConfigured, ShareXResources.Name + " - " + Resources.UploadersConfigForm_Error,
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
 
                 if (uploader.DestinationType == CustomUploaderDestinationType.None)
                 {
-                    MessageBox.Show(Resources.UploadersConfigForm_eiCustomUploaders_ExportRequested_DestinationTypeMustBeConfigured, "ShareX - " + Resources.UploadersConfigForm_Error,
+                    MessageBox.Show(Resources.UploadersConfigForm_eiCustomUploaders_ExportRequested_DestinationTypeMustBeConfigured, ShareXResources.Name + " - " + Resources.UploadersConfigForm_Error,
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return null;
                 }
@@ -910,7 +910,7 @@ namespace ShareX.UploadersLib
 
         private void tsmiClearUploaders_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show(Resources.UploadersConfigForm_Remove_all_custom_uploaders_Confirmation, "ShareX",
+            if (MessageBox.Show(Resources.UploadersConfigForm_Remove_all_custom_uploaders_Confirmation, ShareXResources.Name,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 CustomUploaderClearUploaders();

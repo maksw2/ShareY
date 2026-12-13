@@ -1258,7 +1258,7 @@ namespace ShareX
         {
             if (ScreenRecordManager.IsRecording)
             {
-                if (MessageBox.Show(Resources.ShareXCannotBeClosedWhileScreenRecordingIsActive, "ShareX",
+                if (MessageBox.Show(Resources.ShareXCannotBeClosedWhileScreenRecordingIsActive, ShareXResources.Name,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 {
                     ScreenRecordManager.AbortRecording();
@@ -1329,7 +1329,7 @@ namespace ShareX
 
                 if (Program.Settings.FirstTimeMinimizeToTray)
                 {
-                    TaskHelpers.ShowNotificationTip(Resources.ShareXIsMinimizedToTheSystemTray, "ShareX", 8000);
+                    TaskHelpers.ShowNotificationTip(Resources.ShareXIsMinimizedToTheSystemTray, ShareXResources.Name, 8000);
                     Program.Settings.FirstTimeMinimizeToTray = false;
                 }
             }
