@@ -45,12 +45,6 @@ namespace ShareX
             cbShellContextMenuButton.Checked = IntegrationHelpers.CheckShellContextMenuButton();
             cbSendToMenu.Checked = IntegrationHelpers.CheckSendToMenuButton();
 
-#if STEAM
-            cbSteamInApp.Checked = IntegrationHelpers.CheckSteamShowInApp();
-#else
-            cbSteamInApp.Visible = false;
-#endif
-
             loaded = true;
         }
 
@@ -83,12 +77,5 @@ namespace ShareX
             }
         }
 
-        private void cbSteamInApp_CheckedChanged(object sender, EventArgs e)
-        {
-            if (loaded)
-            {
-                IntegrationHelpers.SteamShowInApp(cbSteamInApp.Checked);
-            }
-        }
     }
 }

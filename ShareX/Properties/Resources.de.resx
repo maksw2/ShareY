@@ -255,9 +255,6 @@ Klicke auf 'Nein', um den derzeitigen Upload abzubrechen und den automatischen U
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>URL teilen ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Um die Einstellungen zu Übernehmen muss ShareY über Steam neu gestartet werden.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL zum Down- und Upload</value>
   </data>
@@ -334,9 +331,6 @@ Bist du sicher?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Deutsch</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Chrome-Unterstützung deaktiviert.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Text-Upload-Test</value>
   </data>
@@ -383,9 +377,6 @@ Sie können sie später im Menü „Aufgaben nach der Aufnahme“ deaktivieren.<
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Start</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Chrome-Unterstützung aktiviert.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Aufgabe beendet</value>

@@ -135,7 +135,4 @@
   <data name="lblNote.Text" xml:space="preserve">
     <value>Vous pourrez retrouver ces paramètres dans le menu « Paramètres de l'application » -&gt; « Intégration ».</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Lorsque ShareX est ouvert, afficher le statut « Dans une application » sur Steam</value>
-  </data>
 </root>

@@ -189,26 +189,14 @@
   <data name="cbPlaySoundAfterCapture.Text" xml:space="preserve">
     <value>キャプチャー後に音を鳴らす</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG のビット深度:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>次のファイルサイズより大きい時はJPEG画像形式を使用する:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>画像形式:</value>
   </data>
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>ファイルが存在する場合:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>KB</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF 画質:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG 画質:</value>
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>効果</value>
@@ -351,20 +339,11 @@
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>録画にマウスカーソルを含める</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>録画オプション...</value>
-  </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>秒</value>
   </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>秒</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>録画 FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>録画時間を固定:</value>
   </data>
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>ファイル名の命名</value>
@@ -603,23 +582,14 @@
   <data name="cbShowImageEffectsWindowAfterCapture.Text" xml:space="preserve">
     <value>キャプチャー後に画像エフェクトのウィンドウを表示する</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>録画開始を遅らせる:</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>録画を中断するときに確認する</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>透明な領域選択を使う</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>指定のファイルサイズになるように画質を自動で調整する</value>
-  </data>
   <data name="btnActions.Text" xml:space="preserve">
     <value>説明を開く...</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>無劣化のエンコードで録画後、ユーザーのエンコードオプションを適用</value>
   </data>
   <data name="cbToastWindowAutoHide.Text" xml:space="preserve">
     <value>キャプチャー時に自動で非表示</value>
@@ -657,14 +627,8 @@
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>中央の十字線を表示</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
   <data name="tpOCR.Text" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>レガシー画像エディターを使用</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>PNG 圧縮レベル:</value>

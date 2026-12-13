@@ -53,8 +53,6 @@ namespace ShareX
         public const ShareXBuild Build =
 #if RELEASE
             ShareXBuild.Release;
-#elif STEAM
-            ShareXBuild.Steam;
 #elif MicrosoftStore
             ShareXBuild.MicrosoftStore;
 #elif DEBUG
@@ -119,7 +117,6 @@ namespace ShareX
         public static bool SilentRun { get; private set; }
         public static bool Sandbox { get; private set; }
         public static bool IsAdmin { get; private set; }
-        public static bool SteamFirstTimeConfig { get; private set; }
         public static bool IgnoreHotkeyWarning { get; private set; }
         public static bool PuushMode { get; private set; }
 
@@ -164,7 +161,6 @@ namespace ShareX
             AppName, PersonalPathConfigFileName);
 
         private static readonly string PortableCheckFilePath = FileHelpers.GetAbsolutePath("Portable");
-        public static readonly string SteamInAppFilePath = FileHelpers.GetAbsolutePath("Steam");
 
         private static string CustomPersonalPath { get; set; }
 
@@ -276,10 +272,6 @@ namespace ShareX
             CLI = new ShareXCLIManager(args);
             CLI.ParseCommands();
 
-#if STEAM
-            if (CheckUninstall()) return; // Steam will run ShareX with -Uninstall when uninstalling
-#endif
-
             SystemOptions.UpdateSystemOptions();
             UpdatePersonalPath();
 
@@ -338,10 +330,6 @@ namespace ShareX
             SilentRun = CLI.IsCommandExist("silent", "s");
 #if MicrosoftStore
             SilentRun = SilentRun || AppInstance.GetActivatedEventArgs()?.Kind == ActivationKind.StartupTask;
-#endif
-
-#if STEAM
-            SteamFirstTimeConfig = CLI.IsCommandExist("SteamConfig");
 #endif
 
             IgnoreHotkeyWarning = CLI.IsCommandExist("NoHotkeys");
@@ -656,23 +644,6 @@ namespace ShareX
             }
         }
 
-        private static bool CheckUninstall()
-        {
-            if (CLI.IsCommandExist("uninstall"))
-            {
-                try
-                {
-                    IntegrationHelpers.Uninstall();
-                }
-                catch
-                {
-                }
-
-                return true;
-            }
-
-            return false;
-        }
 
         private static bool CheckPuushMode()
         {
@@ -690,7 +661,6 @@ namespace ShareX
             if (Portable) flags.Add(nameof(Portable));
             if (SilentRun) flags.Add(nameof(SilentRun));
             if (Sandbox) flags.Add(nameof(Sandbox));
-            if (SteamFirstTimeConfig) flags.Add(nameof(SteamFirstTimeConfig));
             if (IgnoreHotkeyWarning) flags.Add(nameof(IgnoreHotkeyWarning));
             if (SystemOptions.DisableUpdateCheck) flags.Add(nameof(SystemOptions.DisableUpdateCheck));
             if (SystemOptions.DisableUpload) flags.Add(nameof(SystemOptions.DisableUpload));

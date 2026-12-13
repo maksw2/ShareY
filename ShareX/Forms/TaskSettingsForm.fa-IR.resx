@@ -234,12 +234,6 @@
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>تاخیر ضبط:</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>تنظیمات ضبط فیلم صفحه ...</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>تنظیم FPS:</value>
-  </data>
   <data name="tpScreenRecorder.Text" xml:space="preserve">
     <value>ضبط کننده فیلم صفحه</value>
   </data>
@@ -300,20 +294,11 @@
   <data name="tpGeneral.Text" xml:space="preserve">
     <value>عمومی</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>عمق رنگ PNG:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>فرمت عکس:</value>
   </data>
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>اگر فایل وجود داشت:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>کیلوبابت</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>کیفیت JPEG:</value>
   </data>
   <data name="btnImageEffects.Text" xml:space="preserve">
     <value>تنظیمات افکت های عکس ...</value>
@@ -335,9 +320,6 @@
   </data>
   <data name="lblRegionCaptureMouseRightClickAction.Text" xml:space="preserve">
     <value>عمل راست کلیک موس:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>مدت ثابت:</value>
   </data>
   <data name="lblOCRDefaultLanguage.Text" xml:space="preserve">
     <value>زبان پیش فرض:</value>
@@ -480,12 +462,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>اعلان‌ها</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>تنظیم خودکار کیفیت JPEG برای نزدیک نگه داشتن اندازه تصویر به اندازه مشخص‌شده</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>اگر اندازه تصویر بزرگ‌تر از اندازه مشخص‌شده است از JPEG به‌عنوان قالب تصویر استفاده شود:</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>بازنویسی تنظیمات تصویر</value>
   </data>
@@ -585,17 +561,8 @@
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>استفاده از انتخاب ناحیه شفاف</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>ضبط با کدگذاری بدون اتلاف و سپس اعمال گزینه کدگذاری کاربر</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>در هنگام لغو، تأیید خواسته شود</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>شروع ضبط پس از:</value>
-  </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>FPS گیف:</value>
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>بستن پنجره OCR پس از باز کردن پیوند سرویس</value>
@@ -635,9 +602,6 @@
   </data>
   <data name="lblNameFormatPattern.Text" xml:space="preserve">
     <value>Name pattern for ضبط or کلیپ‌بورد بارگذاری:</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>استفاده از ویرایشگر تصویر قدیمی</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>قالب انتخابگر رنگ صفحه (Ctrl + کلیک):</value>

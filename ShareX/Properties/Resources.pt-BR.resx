@@ -251,9 +251,6 @@ Pressione "Não" para cancelar e desabilitar o upload automático.</value>
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Compartilhar URL ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Para que as alterações tenham efeito o programa precisa ser reaberto na Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL para baixar arquivo e enviar</value>
   </data>
@@ -336,9 +333,6 @@ Tem certeza de que quer continuar?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Alemão</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Suporte ao Chrome desabilitado.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Teste de upload de texto</value>
   </data>
@@ -388,9 +382,6 @@ Você pode desativar posteriormente no menu "Tarefas após a captura".</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Iniciar</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Suporte ao Chrome habilitado.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Tarefa concluída</value>

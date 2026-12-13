@@ -129,9 +129,6 @@
   <data name="lblNote.Text" xml:space="preserve">
     <value>你可以在「應用程式設定 -&gt; 整合分頁」中找到這些設定。</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>當 ShareX 開啟時，在 Steam 狀態顯示 ShareX</value>
-  </data>
   <data name="lblTitle.Text" xml:space="preserve">
     <value>ShareX 首次設定</value>
   </data>

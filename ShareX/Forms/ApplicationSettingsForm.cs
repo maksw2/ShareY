@@ -119,7 +119,7 @@ namespace ShareX
             cbTrayLeftClickAction.SelectedIndex = (int)Program.Settings.TrayLeftClickAction;
             cbTrayMiddleClickAction.SelectedIndex = (int)Program.Settings.TrayMiddleClickAction;
 
-#if STEAM || MicrosoftStore
+#if MicrosoftStore
             cbAutoCheckUpdate.Visible = false;
             lblUpdateChannel.Visible = false;
             cbUpdateChannel.Visible = false;
@@ -155,12 +155,6 @@ namespace ShareX
             cbShellContextMenu.Checked = IntegrationHelpers.CheckShellContextMenuButton();
             cbEditWithShareX.Checked = IntegrationHelpers.CheckEditShellContextMenuButton();
             cbSendToMenu.Checked = IntegrationHelpers.CheckSendToMenuButton();
-#endif
-
-#if STEAM
-            cbSteamShowInApp.Checked = IntegrationHelpers.CheckSteamShowInApp();
-#else
-            gbSteam.Visible = false;
 #endif
 
             // Paths
@@ -623,13 +617,6 @@ namespace ShareX
             }
         }
 
-        private void cbSteamShowInApp_CheckedChanged(object sender, EventArgs e)
-        {
-            if (ready)
-            {
-                IntegrationHelpers.SteamShowInApp(cbSteamShowInApp.Checked);
-            }
-        }
 
         #endregion Integration
 

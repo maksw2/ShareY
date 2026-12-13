@@ -258,23 +258,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Имена файлов</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>Кадров в секунду в GIF:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Фиксированная длительность:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Кадров в секунду при записи экрана:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>секунд</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>секунд</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Настройки записи экрана...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Показывать курсор на записи</value>
@@ -308,9 +296,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Эффекты</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Качество JPEG:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Качество GIF:</value>
@@ -429,12 +414,6 @@
   <data name="cbRegionCaptureShowInfo.Text" xml:space="preserve">
     <value>Показывать информацию о позиции и размере</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Если размер изображения больше заданного, использовать формат JPEG:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>кб</value>
-  </data>
   <data name="lblToolsScreenColorPickerFormat.Text" xml:space="preserve">
     <value>Форматирование пипетки:</value>
   </data>
@@ -474,17 +453,11 @@
   <data name="cbOverrideDestinationSettings.Text" xml:space="preserve">
     <value>Переопределить сервисы загрузки</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Битность PNG:</value>
-  </data>
   <data name="btnWatchFolderEdit.Text" xml:space="preserve">
     <value>Изменить...</value>
   </data>
   <data name="cbFileUploadReplaceProblematicCharacters.Text" xml:space="preserve">
     <value>Заменять проблемные для URL символы подчеркиваниями при загрузке</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Записывать без потерь, потом применять пользовательские настройки</value>
   </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Запрашивать подтверждение на отмену</value>
@@ -567,9 +540,6 @@
   <data name="lblToastWindowMiddleClickAction.Text" xml:space="preserve">
     <value>Действие СКМ:</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Автоматически подстраивать качество JPEG, чтобы размер файла держался ближе к заданному</value>
-  </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Форматирование пипетки (Ctrl + клик):</value>
   </data>
@@ -615,9 +585,6 @@
   <data name="cbOverrideUploadSettings.Text" xml:space="preserve">
     <value>Переопределить настройки загрузки</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Начать запись через:</value>
-  </data>
   <data name="cbShowImageEffectsWindowAfterCapture.Text" xml:space="preserve">
     <value>Показывать окно эффектов после захвата</value>
   </data>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Показывать центральный прицел</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Использовать устаревший редактор изображений</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Уровень сжатия PNG:</value>

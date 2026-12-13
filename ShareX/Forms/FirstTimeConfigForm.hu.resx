@@ -126,9 +126,6 @@
   <data name="cbSendToMenu.Text" xml:space="preserve">
     <value>ShareX megjelenítése a "Küldés" menüben</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>While ShareX is megnyitás, show "In-app" in Steam</value>
-  </data>
   <data name="btnOK.Text" xml:space="preserve">
     <value>OK</value>
   </data>

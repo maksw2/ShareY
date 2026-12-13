@@ -255,23 +255,11 @@
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>Sử dụng múi giờ tùy chỉnh:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>Tốc độ khung hình/giây (FPS) của GIF:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Thời gian cố định:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Số khung hình trên giây (FPS) khi ghi lại màn hình:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>giây</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>giây</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Tùy chọn ghi lại màn hình...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Hiện con trỏ khi đang ghi lại</value>
@@ -305,9 +293,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Hiệu ứng</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Chất lượng ảnh JPEG:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Chất lượng ảnh GIF:</value>
@@ -432,9 +417,6 @@
   <data name="RegionCaptureSnapSizesHeight.Text" xml:space="preserve">
     <value>Cao:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="lblRegionCaptureMouse4ClickAction.Text" xml:space="preserve">
     <value>Tác vụ khi nhấp phím chuột 4:</value>
   </data>
@@ -446,9 +428,6 @@
   </data>
   <data name="lblRegionCaptureMouseRightClickAction.Text" xml:space="preserve">
     <value>Tác vụ khi nhấp phím chuột phải:</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Độ sâu bit PNG:</value>
   </data>
   <data name="btnUploaderFiltersRemove.Text" xml:space="preserve">
     <value>Xóa bỏ</value>
@@ -462,9 +441,6 @@
   <data name="cbOverrideAfterCaptureSettings.Text" xml:space="preserve">
     <value>Vượt quyền cài đặt sau khi chụp</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Nếu kích thước ảnh lớn hơn kích thước chỉ định thì sử dụng định dạng ảnh JPEG:</value>
-  </data>
   <data name="lblRegionCaptureMagnifierPixelCount.Text" xml:space="preserve">
     <value>Số lượng điểm ảnh phóng đại:</value>
   </data>
@@ -473,9 +449,6 @@
   </data>
   <data name="lblCaptureCustomRegion.Text" xml:space="preserve">
     <value>Vùng được thiết lập trước:</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Ghi hình dùng nén không mất mát/lossless, sau đó áp dụng lựa chọn của người dùng cho việc nén</value>
   </data>
   <data name="cbFileUploadReplaceProblematicCharacters.Text" xml:space="preserve">
     <value>Thay thế các kí tự có khả năng xảy ra vấn đề trong URL bằng dấu gạch dưới khi tải lên</value>
@@ -525,9 +498,6 @@
   <data name="cbDisableNotificationsOnFullscreen.Text" xml:space="preserve">
     <value>Tắt thông báo trên toàn màn hình</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Điều chỉnh chất lượng JPEG tự động để giữ cho kích thước hình ảnh gần với kích thước được chỉ định</value>
-  </data>
   <data name="cbOverrideActions.Text" xml:space="preserve">
     <value>Ghi đè các hành động</value>
   </data>
@@ -560,9 +530,6 @@
   </data>
   <data name="cbRegionCaptureActiveMonitorMode.Text" xml:space="preserve">
     <value>Hạn chế chụp vùng và con trỏ trong màn hình đang hoạt động</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Bắt đầu ghi sau:</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Sử dụng lựa chọn vùng trong suốt</value>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Close OCR cửa sổ after opening service link</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Dùng trình chỉnh sửa ảnh cũ</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Mức nén PNG:</value>

@@ -243,15 +243,6 @@
   <data name="lblNameFormatPatternPreview.Text" xml:space="preserve">
     <value>Előnézet:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Fix hossz:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Képernyő felvétel FPS:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>másodperc</value>
   </data>
@@ -287,9 +278,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Effektek</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG minőség:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF minőség:</value>
@@ -417,18 +405,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Értesítéss</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Adjust JPEG minőség automatikusally to keep kép méret closer to the specified méret</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG bitmélység:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>JPEG használata képformátumként, ha a kép mérete nagyobb a megadott méretnél:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Override kép beállítások</value>
   </data>
@@ -546,20 +522,11 @@
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Átlátszó területkijelölés használata</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Rögzítés veszteségmentes kódolással, majd a felhasználói kódolási beállítás alkalmazása</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Megerősítés kérése megszakításkor</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Kurzor megjelenítése felvétel közben</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Képernyőfelvétel beállítások...</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Indítás felvétel after:</value>
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Automatikusally másolás eredmények to vágólap</value>
@@ -632,9 +599,6 @@
   </data>
   <data name="tpUploaderFilters.Text" xml:space="preserve">
     <value>Feltöltéser filters</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Régi képszerkesztő használata</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Képernyő szín picker formátum (Ctrl + click):</value>

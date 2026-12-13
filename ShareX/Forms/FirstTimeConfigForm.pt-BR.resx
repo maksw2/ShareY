@@ -129,9 +129,6 @@
   <data name="cbShellContextMenuButton.Text" xml:space="preserve">
     <value>Mostrar botão "Enviar com ShareX" no menu contextual do Windows Explorer</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Mostrar "Em aplicativo" na Steam enquanto o programa estiver executando</value>
-  </data>
   <data name="lblNote.Text" xml:space="preserve">
     <value>Você pode achar estas configurações em "Configs. do programa -&gt; Integração".</value>
   </data>

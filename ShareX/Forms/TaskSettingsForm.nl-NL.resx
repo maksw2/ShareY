@@ -255,23 +255,11 @@
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>Gebruik aangepaste tijdzone:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Vaste duur:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FFmpeg FPS:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>seconden</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>seconden</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>FFmpeg opties...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Toon de muis op de opname</value>
@@ -306,9 +294,6 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Effecten</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG kwaliteit:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF kwaliteit:</value>
@@ -499,18 +484,6 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Meldings</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Adjust JPEG kwaliteit automatischally to keep afbeelding grootte closer to the specified grootte</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG-bitdiepte:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Use JPEG as afbeelding indeling if afbeelding grootte is bigger than the specified grootte:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Overschrijven afbeelding instellingen</value>
   </data>
@@ -580,14 +553,8 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Use transparant gebied selection</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Opnemen met verliesloze codering en daarna gebruikerscodering toepassen</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Om bevestiging vragen bij afbreken</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Starten opname after:</value>
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Automatisch kopiëren resultaataten to klembord</value>
@@ -639,9 +606,6 @@ groter zijn dan de afmetingen van een miniatuurversie</value>
   </data>
   <data name="tpUploaderFilters.Text" xml:space="preserve">
     <value>Uploadener filters</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Oude afbeeldingseditor gebruiken</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Scherm kleur picker indeling (Ctrl + klik):</value>

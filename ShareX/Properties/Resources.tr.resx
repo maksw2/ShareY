@@ -257,9 +257,6 @@ ShareY'i yeniden başlatmak ister misiniz?</value>
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Adres paylaş ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Ayarların geçerli olabilmesi için ShareY in Steam den yeniden açılması gerekmektedir.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>Adresten dosya indir ve yükle</value>
   </data>
@@ -345,9 +342,6 @@ Devam etmek istediğinizden emin misiniz?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Almanca</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Chrome desteği devre dışı bırakıldı.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Metin yükleme testi</value>
   </data>
@@ -400,9 +394,6 @@ Daha sonra "Yakalama sonrası" menüsünden devre dışı bırakabilirsiniz.</va
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Başlat</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Chrome desteği aktif edildi.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Görev tamamlandı</value>

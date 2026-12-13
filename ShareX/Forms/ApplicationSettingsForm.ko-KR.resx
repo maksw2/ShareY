@@ -255,24 +255,6 @@
   <data name="lblTrayLeftClickAction.Text" xml:space="preserve">
     <value>트레이 아이콘 일반 클릭시:</value>
   </data>
-  <data name="cbFirefoxAddonSupport.Text" xml:space="preserve">
-    <value>파이어폭스 애드온 지원 활성화</value>
-  </data>
-  <data name="btnFirefoxOpenAddonPage.Text" xml:space="preserve">
-    <value>ShareY 파이어폭스 애드온 설치하기...</value>
-  </data>
-  <data name="gbFirefox.Text" xml:space="preserve">
-    <value>파이어폭스 애드온</value>
-  </data>
-  <data name="cbChromeExtensionSupport.Text" xml:space="preserve">
-    <value>크롬 확장 기능 지원 활성화</value>
-  </data>
-  <data name="btnChromeOpenExtensionPage.Text" xml:space="preserve">
-    <value>ShareY 크롬 확장 기능 설치하기...</value>
-  </data>
-  <data name="gbChrome.Text" xml:space="preserve">
-    <value>크롬 확장 기능</value>
-  </data>
   <data name="tpIntegration.Text" xml:space="preserve">
     <value>연계 기능</value>
   </data>
@@ -317,9 +299,6 @@
   </data>
   <data name="btnEditQuickTaskMenu.Text" xml:space="preserve">
     <value>간편 작업 메뉴 편집...</value>
-  </data>
-  <data name="cbSteamShowInApp.Text" xml:space="preserve">
-    <value>ShareY가 열려 있을 때 스팀에서 실행 중이라고 띄우기</value>
   </data>
   <data name="btnCheckDevBuild.Text" xml:space="preserve">
     <value>dev build 설치...</value>

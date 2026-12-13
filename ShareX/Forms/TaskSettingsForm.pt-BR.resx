@@ -258,23 +258,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Nomeação de arquivos</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>QPS do GIF:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Duração fixa:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>QPS da gravação de tela:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>segundos</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>segundos</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opções de gravações de tela...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Mostrar cursor na gravação</value>
@@ -308,9 +296,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Efeitos</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Qualidade do JPEG:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Qualidade do GIF:</value>
@@ -435,9 +420,6 @@
   <data name="cbRegionCaptureMultiRegionMode.Text" xml:space="preserve">
     <value>Usar modo multirregião que também permitirá redimensionar e reposicionar regiões</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Se o tamanho da imagem for maior que o especificado, utilizar JPEG como formato de imagem:</value>
-  </data>
   <data name="btnActions.Text" xml:space="preserve">
     <value>Ações...</value>
   </data>
@@ -458,9 +440,6 @@
   </data>
   <data name="cbFileUploadReplaceProblematicCharacters.Text" xml:space="preserve">
     <value>Substituir caracteres problemáticos por sublinhado ao realizar upload</value>
-  </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Ajustar automaticamente a qualidade do JPEG, mantendo tamanho próximo do especificado</value>
   </data>
   <data name="cbOverrideActions.Text" xml:space="preserve">
     <value>Sobrescrever ações</value>
@@ -504,17 +483,11 @@
   <data name="cbRegionCaptureActiveMonitorMode.Text" xml:space="preserve">
     <value>Restrinja a captura da região e o cursor no monitor ativo</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Inicializar gravação após:</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Confirmar ao cancelar operação</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Usar seleção de região transparente</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Gravar usando codificação sem perdas (lossless), e aplicar configuração de codificação do usuário</value>
   </data>
   <data name="cbShowImageEffectsWindowAfterCapture.Text" xml:space="preserve">
     <value>Mostrar tela de efeitos de imagem ao capturar tela</value>
@@ -618,9 +591,6 @@
   <data name="lblUploaderFiltersDestination.Text" xml:space="preserve">
     <value>Uploaders:</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Bits por pixel (bpp):</value>
-  </data>
   <data name="cbCaptureOCRSilent.Text" xml:space="preserve">
     <value>Processar OCR silenciosamente</value>
   </data>
@@ -635,9 +605,6 @@
   </data>
   <data name="btnAutoIncrementNumber.Text" xml:space="preserve">
     <value>Modificar</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Fechar janela após abrir link de serviço</value>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Mostrar mira central</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Usar editor de imagens legado</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Nível de compressão PNG:</value>

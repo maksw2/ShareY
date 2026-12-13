@@ -219,9 +219,6 @@ Prima 'Não' para cancelar o envio actual e desativar o envio automático de ima
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Partilhar hiperligação ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Para que as definições sejam alteradas ShareY necessita de ser re-aberto pela Steam</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>Hiperligação para transferência e envio</value>
   </data>
@@ -280,9 +277,6 @@ Têm a certeza que deseja continuar?</value>
   <data name="ThisFeatureWillNotWorkWhenDisableUploadOptionIsEnabled" xml:space="preserve">
     <value>Esta função não irá funcionar quando a opção "DesativarEnvio" estiver activada!</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Suporte ao Chrome desactivado.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Teste de envio de texto</value>
   </data>
@@ -309,9 +303,6 @@ Têm a certeza que deseja continuar?</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Iniciar</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Suporte ao Chrome activado.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Tarefa concluída</value>

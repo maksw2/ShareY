@@ -258,23 +258,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Nommage des fichiers</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>IPS des GIFs :</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Durée fixée :</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>IPS de l'enregistrement d'écran :</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>secondes</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>secondes</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Options de l'enregistrement de l'écran...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Montrer le curseur durant l'enregistrement</value>
@@ -308,9 +296,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Effets</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Qualité JPEG :</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Qualité GIF :</value>
@@ -369,9 +354,6 @@
   <data name="lblUploaderFiltersExtensions.Text" xml:space="preserve">
     <value>Filtre d'extension :</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>ko</value>
-  </data>
   <data name="lblRegionCaptureFixedSizeHeight.Text" xml:space="preserve">
     <value>Hauteur :</value>
   </data>
@@ -422,9 +404,6 @@
   </data>
   <data name="btnUploaderFiltersUpdate.Text" xml:space="preserve">
     <value>Mettre à jour</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Si l'image est plus lourde que la taille spécifiée alors utiliser le format JPEG :</value>
   </data>
   <data name="cbRegionCaptureUseSquareMagnifier.Text" xml:space="preserve">
     <value>Utiliser une forme de loupe carrée au lieu de ronde</value>
@@ -503,12 +482,6 @@
   </data>
   <data name="lblActionsNote.Text" xml:space="preserve">
     <value>Note : Vous pouvez activer/désactiver des actions depuis "Tâches après la capture -&gt; Effectuer des actions".</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Profondeur de bits PNG :</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Enregistrer en utilisant un encodage sans perte puis appliquer les options d'encodage de l'utilisateur</value>
   </data>
   <data name="cbFileUploadReplaceProblematicCharacters.Text" xml:space="preserve">
     <value>Remplacer les caractères problématiques dans les URL par des underscores lors de la mise en ligne</value>
@@ -609,9 +582,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notifications</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Ajuster la qualité JPEG automatiquement afin de conserver une taille d'image au plus proche de la taille spécifiée</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Ecraser les paramètres d'image</value>
   </data>
@@ -636,9 +606,6 @@
   <data name="lblRegionCaptureFPSLimit.Text" xml:space="preserve">
     <value>Limite d'IPS :</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Démarrer l'enregistrement après :</value>
-  </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Fermer la fenêtre d'OCR après avoir ouvert le lien du service</value>
   </data>
@@ -659,9 +626,6 @@
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Afficher le réticule central</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Utiliser l’ancien éditeur d’images</value>
   </data>
   <data name="btnActions.Text" xml:space="preserve">
     <value>Actions...</value>

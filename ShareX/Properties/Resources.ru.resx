@@ -257,9 +257,6 @@
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Отправка ссылки ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Чтобы применить настройки, ShareY нужно заново открыть в Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>Ссылка для закачки перед загрузкой</value>
   </data>
@@ -345,9 +342,6 @@
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Немецкий</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Поддержка Chrome отключена.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Проверка загрузки текста</value>
   </data>
@@ -400,9 +394,6 @@
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Старт</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Поддержка Chrome включена.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Задача выполнена</value>

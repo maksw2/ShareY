@@ -352,17 +352,7 @@ namespace ShareX
                 lvUploads.Items[lvUploads.Items.Count - 1].EnsureVisible();
             }
 
-            if (Program.SteamFirstTimeConfig)
-            {
-                using (FirstTimeConfigForm firstTimeConfigForm = new FirstTimeConfigForm())
-                {
-                    firstTimeConfigForm.ShowDialog();
-                }
-            }
-            else
-            {
-                this.ForceActivate();
-            }
+            this.ForceActivate();
         }
 
         private async Task InitHotkeys()

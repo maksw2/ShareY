@@ -129,9 +129,6 @@
   <data name="cbShellContextMenuButton.Text" xml:space="preserve">
     <value>Показывать пункт "Загрузить с помощью ShareX" в контекстном меню проводника Windows</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Пока ShareX открыт, показывать в Steam статус "В приложении"</value>
-  </data>
   <data name="lblNote.Text" xml:space="preserve">
     <value>Эти настройки можно найти в "Настройки приложения -&gt; раздел Интеграция".</value>
   </data>

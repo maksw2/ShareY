@@ -254,23 +254,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>檔案命名</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>固定時長：</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>螢幕錄製幀率：</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>秒</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>秒</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>螢幕錄製選項...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>在錄製時顯示游標</value>
@@ -304,9 +292,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>效果</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG 品質：</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF 品質：</value>
@@ -349,9 +334,6 @@
   </data>
   <data name="btnAfterCapture.Text" xml:space="preserve">
     <value>擷取後...</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>如果圖片大小比指定大小大，則使用 JPEG 格式：</value>
   </data>
   <data name="btnCaptureCustomRegionSelectRectangle.Text" xml:space="preserve">
     <value>選擇區域...</value>
@@ -470,14 +452,8 @@
   <data name="lblActionsNote.Text" xml:space="preserve">
     <value>備註：你可以在「擷取後的排程 -&gt; 執行動作」啟用/停用動作。</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG 位元深度：</value>
-  </data>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>截圖倒數計時：</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>使用無損編碼錄製，接著套用使用者的編碼選項</value>
   </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>取消前跳出確認提示</value>
@@ -518,9 +494,6 @@
   <data name="cbFileUploadUseNamePattern.Text" xml:space="preserve">
     <value>上傳檔案時使用名稱格式而非實際檔名</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>自動調整 JPEG 品質以使圖片大小更接近指定大小</value>
-  </data>
   <data name="cbOverrideActions.Text" xml:space="preserve">
     <value>覆寫動作</value>
   </data>
@@ -554,9 +527,6 @@
   <data name="cbRegionCaptureActiveMonitorMode.Text" xml:space="preserve">
     <value>將區域擷取和游標限制於目前的顯示器中</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>倒數後開始錄製：</value>
-  </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>使用透明選取區</value>
   </data>
@@ -583,9 +553,6 @@
   </data>
   <data name="gbToastWindow.Text" xml:space="preserve">
     <value>彈出通知</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
   </data>
   <data name="lblRegionCaptureFPSLimit.Text" xml:space="preserve">
     <value>幀率限制：</value>
@@ -661,9 +628,6 @@
   </data>
   <data name="cbCaptureAutoHideDesktopIcons.Text" xml:space="preserve">
     <value>自動隱藏桌面圖示</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>使用舊版圖片編輯器</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>PNG 壓縮級別：</value>

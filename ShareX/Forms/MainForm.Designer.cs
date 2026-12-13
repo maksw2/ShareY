@@ -972,7 +972,7 @@
             // cmsTaskInfo
             // 
             cmsTaskInfo.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiShowErrors, tsmiStopUpload, tsmiOpen, tsmiCopy, tsmiUploadSelectedFile, tsmiDownloadSelectedURL, tsmiEditSelectedFile, tsmiBeautifyImage, tsmiAddImageEffects, tsmiPinSelectedFile, tsmiRunAction, tsmiDeleteSelectedItem, tsmiDeleteSelectedFile, tsmiShortenSelectedURL, tsmiShareSelectedURL, tsmiAnalyzeImage, tsmiGoogleLens, tsmiBingVisualSearch, tsmiShowQRCode, tsmiOCRImage, tsmiCombineImages, tsmiShowResponse, tsmiClearList, tssUploadInfo1, tsmiSwitchTaskViewMode });
-            cmsTaskInfo.Name = "cmsHistory";
+            cmsTaskInfo.Name = "cmsTaskInfo";
             resources.ApplyResources(cmsTaskInfo, "cmsTaskInfo");
             cmsTaskInfo.Closing += cmsTaskInfo_Closing;
             cmsTaskInfo.PreviewKeyDown += cmsTaskInfo_PreviewKeyDown;

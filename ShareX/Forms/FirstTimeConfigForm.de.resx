@@ -126,9 +126,6 @@
   <data name="cbShellContextMenuButton.Text" xml:space="preserve">
     <value>"Mit ShareX hochladen"-Eintrag im Kontextmenü anzeigen</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>"In-App" in Steam anzeigen, während ShareX geöffnet ist</value>
-  </data>
   <data name="lblTitle.Text" xml:space="preserve">
     <value>ShareX-Erstkonfiguration</value>
   </data>

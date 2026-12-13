@@ -234,26 +234,14 @@
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>Se il File Esiste:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>KB</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Qualità GIF:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Qualità JPG:</value>
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Effetti</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Profondità Bit PNG:</value>
-  </data>
   <data name="lblImageEffectsNote.Text" xml:space="preserve">
     <value>Puoi abilitare/disabilitare gli effetti immagine da: "Operazioni Dopo la Cattura" -&gt; "Aggiungi Effetti Immagine"</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Se la dimesione dell'immagine è maggiore di quella specificata, usa il formato JPEG:</value>
   </data>
   <data name="cbImageEffectOnlyRegionCapture.Text" xml:space="preserve">
     <value>Applica Effetti solo alla Regione Catturata</value>
@@ -348,17 +336,11 @@
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Mostra il Cursore Durante la Registrazione</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opzioni Registrazione...</value>
-  </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>secondi</value>
   </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>secondi</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FPS Registrazione:</value>
   </data>
   <data name="chActionsPath.Text" xml:space="preserve">
     <value>Percorso</value>
@@ -438,17 +420,11 @@
   <data name="tpUploadClipboard.Text" xml:space="preserve">
     <value>Carica Appunti</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>FPS GIF:</value>
-  </data>
   <data name="cbRegionCaptureDetectWindows.Text" xml:space="preserve">
     <value>Determina Regioni Finestra e Consenti Cattura al Passaggio del Cursore</value>
   </data>
   <data name="cbRegionCaptureMultiRegionMode.Text" xml:space="preserve">
     <value>Usa Modalità Multi Regione, che consente anche Ridimensionamento e Spostamento delle Regioni</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Durata Fissa:</value>
   </data>
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Denominazione File</value>
@@ -552,9 +528,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notifiche</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Regola automaticamente la qualità JPEG per mantenere la dimensione immagine vicina a quella specificata</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Sostituisci impostazioni immagine</value>
   </data>
@@ -591,14 +564,8 @@
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Usa selezione area trasparente</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Registra con codifica lossless e poi applica l'opzione di codifica utente</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Chiedi conferma all'interruzione</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Avvia registrazione dopo:</value>
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Copia automaticamente i risultati negli appunti</value>
@@ -638,9 +605,6 @@
   </data>
   <data name="cbClipboardUploadURLContents.Text" xml:space="preserve">
     <value>Se gli appunti contengono un URL file, scaricalo e caricalo</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Usa editor immagini legacy</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Formato selettore colore schermo (Ctrl + clic):</value>

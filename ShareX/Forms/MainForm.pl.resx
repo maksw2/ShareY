@@ -732,9 +732,6 @@
   <data name="tsmiTrayImageBeautifier.Text" xml:space="preserve">
     <value>Upiększacz obrazu...</value>
   </data>
-  <data name="tsmiImageComparer.Text" xml:space="preserve">
-    <value>Porównywarka obrazów...</value>
-  </data>
   <data name="tsmiAI.Text" xml:space="preserve">
     <value>Analizuj obraz...</value>
   </data>
@@ -756,9 +753,6 @@
   <data name="tsmiGoogleLens.Text" xml:space="preserve">
     <value>Google Lens...</value>
   </data>
-  <data name="tsmiTrayImageComparer.Text" xml:space="preserve">
-    <value>Porównywarka obrazów...</value>
-  </data>
   <data name="tsmiTrayAI.Text" xml:space="preserve">
     <value>Analizuj obraz...</value>
   </data>
@@ -773,11 +767,5 @@
   </data>
   <data name="cDescription.HeaderText" xml:space="preserve">
     <value>Opis</value>
-  </data>
-  <data name="tsmiBackgroundRemover.Text" xml:space="preserve">
-    <value>Narzędzie do usuwania tła...</value>
-  </data>
-  <data name="tsmiTrayBackgroundRemover.Text" xml:space="preserve">
-    <value>Narzędzie do usuwania tła...</value>
   </data>
 </root>

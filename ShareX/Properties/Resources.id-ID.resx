@@ -227,9 +227,6 @@ Tekan 'Tidak' untuk membatalkan unggahan saat ini dan nonaktifkan otomatis mengu
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Bagikan URL ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Agar pengaturan diterapkan, ShareY perlu dibuka kembali dari Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL untuk mengunduh dan mengunggah</value>
   </data>
@@ -285,9 +282,6 @@ Apakah anda yakin ingin melanjutkan?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Bahasa Jerman</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Dukungan Chrome dinonaktifkan.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Uji unggahan teks</value>
   </data>
@@ -317,9 +311,6 @@ Apakah anda yakin ingin melanjutkan?</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Mulai</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Dukungan Chrome diaktifkan.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Tugas selesai</value>

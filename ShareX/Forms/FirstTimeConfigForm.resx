@@ -209,36 +209,6 @@
   <data name="&gt;&gt;cbSendToMenu.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
-  <data name="cbSteamInApp.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="cbSteamInApp.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="cbSteamInApp.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 128</value>
-  </data>
-  <data name="cbSteamInApp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>294, 21</value>
-  </data>
-  <data name="cbSteamInApp.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>While ShareX is open, show "In-app" in Steam</value>
-  </data>
-  <data name="&gt;&gt;cbSteamInApp.Name" xml:space="preserve">
-    <value>cbSteamInApp</value>
-  </data>
-  <data name="&gt;&gt;cbSteamInApp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;cbSteamInApp.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;cbSteamInApp.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
   <data name="btnOK.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>

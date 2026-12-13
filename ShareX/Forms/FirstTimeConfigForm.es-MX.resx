@@ -126,9 +126,6 @@
   <data name="cbSendToMenu.Text" xml:space="preserve">
     <value>Mostrar ShareX en el menú de "Enviar a"</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Mientras ShareX está abierto, mostrar estado de "En aplicación" en Steam</value>
-  </data>
   <data name="btnOK.Text" xml:space="preserve">
     <value>Aceptar</value>
   </data>

@@ -254,9 +254,6 @@ Nhấn "Không" để hủy tiến trình tải lên hiện tại và tắt ch�
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Chia sẻ URL ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Để thiết lập có tác dụng ShareY cần được mở lại từ Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL để tải xuống và tải lên</value>
   </data>
@@ -339,9 +336,6 @@ Bạn có muốn tiếp tục?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Tiếng Đức</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Hỗ trợ Chrome đã tắt</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Kiểm tra tải lên đoạn văn bản</value>
   </data>
@@ -391,9 +385,6 @@ Sau đó, bạn có thể tắt nó từ menu "Sau khi chụp tác vụ".</value
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Bắt đầu</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Hỗ trợ Chrome được bật</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Tác vụ đã hoàn thành</value>

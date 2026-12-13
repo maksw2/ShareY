@@ -129,9 +129,6 @@
   <data name="cbShellContextMenuButton.Text" xml:space="preserve">
     <value>Mostrar botão "Enviar com ShareX" no menu de contexto do Windows</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Enquanto aberto, mostrar "In-app" na Steam</value>
-  </data>
   <data name="lblNote.Text" xml:space="preserve">
     <value>Essas definições podem ser encontradas em "Definições de Aplicação -&gt; separador Integração".</value>
   </data>

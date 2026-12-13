@@ -197,9 +197,6 @@ Klik op "Nee" om de huidige upload te annuleren en het automatisch uploaden uit 
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Deel link ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Om de instellingen toe te passen moet ShareY vanuit Steam heropgestart worden.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL om te downloaden en dan te uploaden</value>
   </data>
@@ -249,9 +246,6 @@ Ben je zeker dat je door wilt gaan?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Duits</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Chrome ondersteuning is uitgeschakeld.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Tekst upload test</value>
   </data>
@@ -272,9 +266,6 @@ Ben je zeker dat je door wilt gaan?</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Start</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Chrome ondersteuning is ingeschakeld.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Taak afgewerkt</value>

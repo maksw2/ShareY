@@ -258,9 +258,6 @@ Naciśnij 'Nie', aby anulować bieżące przesyłanie i wyłączyć automatyczne
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Udostępnij link ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Aby ustawienia zaczęły obowiązywać, należy ponownie uruchomić ShareY ze Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>Link do pobierania i wysyłania</value>
   </data>
@@ -346,9 +343,6 @@ Jesteś pewien, że chcesz kontynuować?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Niemiecki</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Obsługa Chrome wyłączona.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Przetestuj przesyłanie tekstu</value>
   </data>
@@ -398,9 +392,6 @@ Możesz je później wyłączyć w menu "Zadania po przechwyceniu".</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Rozpocznij</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Obsługa Chrome włączona.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Zadanie ukończone</value>

@@ -219,26 +219,14 @@
   <data name="cbPlaySoundAfterCapture.Text" xml:space="preserve">
     <value>Відтворити звук після завершення захоплення</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Розрядність PNG:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Якщо розмір зображення більше за зазначений, то використовувати формат JPEG:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>Формат зображення:</value>
   </data>
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>Якщо файл існує:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>кБ</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Якість GIF:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Якість JPEG:</value>
   </data>
   <data name="cbThumbnailIfSmaller.Text" xml:space="preserve">
     <value>Створювати мініатюри лише коли розмір зображення більше ніж розмір мініатюри</value>
@@ -366,32 +354,17 @@
   <data name="tpScreenRecorder.Text" xml:space="preserve">
     <value>Запис екрану</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Записувати без втрат якості, а потім виконати кодування</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Запитувати підтвердження про скасування</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Показати курсор у записі</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Параметри запису екрану...</value>
-  </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>секунд</value>
   </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>секунд</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Запис екрану (кадрів/с):</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Фіксована тривалість:</value>
-  </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>Кадрів за секунду в GIF:</value>
   </data>
   <data name="tpOCR.Text" xml:space="preserve">
     <value>Розпізнавання тексту</value>
@@ -576,17 +549,11 @@
   <data name="cbShowImageEffectsWindowAfterCapture.Text" xml:space="preserve">
     <value>Показувати вікно ефектів після захвату</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Автоматично адаптувати якість JPEG, щоб наблизити розмір зображення до заданого</value>
-  </data>
   <data name="cbRegionCaptureActiveMonitorMode.Text" xml:space="preserve">
     <value>Обмежити захоплення області та курсору в межах активного монітора</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Використовувати прозорий вибір області</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Почати записувати після:</value>
   </data>
   <data name="cbToastWindowAutoHide.Text" xml:space="preserve">
     <value>Автоматично приховувати під час захоплення екрана</value>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Показувати центральний приціл</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Використовувати застарілий редактор зображень</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Рівень стиснення PNG:</value>

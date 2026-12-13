@@ -219,9 +219,6 @@
   <data name="chWatchFolderFilter.Text" xml:space="preserve">
     <value>المرشّح</value>
   </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>مدة ثابتة:</value>
-  </data>
   <data name="cbRegionCaptureIsFixedSize.Text" xml:space="preserve">
     <value>وضع منطقة التسجيل الثابتة:</value>
   </data>
@@ -239,9 +236,6 @@
   </data>
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>تخصيص المنطقة الزمنية:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>استخدام JPEG كصيغة للصور إذا كان حجم الصورة أكبر من:</value>
   </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>ثانية</value>
@@ -269,12 +263,6 @@
   </data>
   <data name="tpScreenRecorder.Text" xml:space="preserve">
     <value>مسجّل الشاشة</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>عدد الإطارات/ثانية لمسجّل الشاشة:</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>خيارات تسجيل الشاشة...</value>
   </data>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>تأخير لقطة الشاشة:</value>
@@ -393,9 +381,6 @@
   <data name="cbPlaySoundAfterUpload.Text" xml:space="preserve">
     <value>إشعار بالصوت بعد انتهاء مهمة</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>عمق ألوان PNG:</value>
-  </data>
   <data name="lblCaptureCustomRegion.Text" xml:space="preserve">
     <value>مساحة محددة مسبقًا:</value>
   </data>
@@ -413,9 +398,6 @@
   </data>
   <data name="cbCaptureOCRSilent.Text" xml:space="preserve">
     <value>تنفيذ OCR بصمت</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>استخدام صيغة خام الفيديو للتسجيل ثم تنفيذ عملية الترميز بعد ذلك</value>
   </data>
   <data name="tpRegionCapture.Text" xml:space="preserve">
     <value>التقاط منطقة</value>
@@ -467,9 +449,6 @@
   </data>
   <data name="lblRegionCaptureSnapSizes.Text" xml:space="preserve">
     <value>الضغط على Alt لجذب مربع التحديد إلى الحواف:</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>بدء التسجيل بعد:</value>
   </data>
   <data name="tpTask.Text" xml:space="preserve">
     <value>المهمة</value>
@@ -567,9 +546,6 @@
   <data name="tpGeneral.Text" xml:space="preserve">
     <value>عام</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>معدل إطارات GIF:</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>جودة GIF:</value>
   </data>
@@ -590,9 +566,6 @@
   </data>
   <data name="btnActions.Text" xml:space="preserve">
     <value>إجراءات...</value>
-  </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>ضبط جودة الصور من النوع JPEG تلقائيًا لتكون قريبة من الحجم المحدد</value>
   </data>
   <data name="chActionsArgs.Text" xml:space="preserve">
     <value>المتغيرات</value>
@@ -630,9 +603,6 @@
   <data name="chWatchFolderIncludeSubdirectories.Text" xml:space="preserve">
     <value>تضمين المجلدات الفرعية</value>
   </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>جودة JPEG:</value>
-  </data>
   <data name="lblToastWindowLeftClickAction.Text" xml:space="preserve">
     <value>عند النقر بزر الفأرة الأيسر:</value>
   </data>
@@ -654,17 +624,11 @@
   <data name="cbPlaySoundAfterAction.Text" xml:space="preserve">
     <value>إشعار بالصوت بعد انتهاء إجراء</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="cbCaptureAutoHideDesktopIcons.Text" xml:space="preserve">
     <value>إخفاء أيقونات سطح المكتب تلقائيًا</value>
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>إظهار علامة التصويب المركزية</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>استخدام محرر الصور القديم</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>مستوى ضغط PNG:</value>

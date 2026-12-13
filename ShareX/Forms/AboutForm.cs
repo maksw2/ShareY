@@ -44,11 +44,7 @@ namespace ShareX
             pLogo.BackColor = Color.FromArgb(35, 35, 35);
             cLogo.BackColor = Color.FromArgb(35, 35, 35);
 
-#if STEAM
-            uclUpdate.Visible = false;
-            lblBuild.Text = "Steam build";
-            lblBuild.Visible = true;
-#elif MicrosoftStore
+#if MicrosoftStore
             uclUpdate.Visible = false;
             lblBuild.Text = "Microsoft Store build";
             lblBuild.Visible = true;

@@ -258,23 +258,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>文件命名</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>固定时长:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>屏幕录制FPS:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>秒</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>秒</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>屏幕录制选项...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>在录像中显示鼠标指针</value>
@@ -308,9 +296,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>特效</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG 质量：</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF 质量：</value>
@@ -353,9 +338,6 @@
   </data>
   <data name="btnAfterCapture.Text" xml:space="preserve">
     <value>截图后...</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>如果图像大于指定大小，则使用 JPEG 格式:</value>
   </data>
   <data name="btnCaptureCustomRegionSelectRectangle.Text" xml:space="preserve">
     <value>选择区域...</value>
@@ -465,9 +447,6 @@
   <data name="tpUploaderFilters.Text" xml:space="preserve">
     <value>上传筛选</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG 位深:</value>
-  </data>
   <data name="btnWatchFolderEdit.Text" xml:space="preserve">
     <value>编辑...</value>
   </data>
@@ -477,9 +456,6 @@
   <data name="lblAutoIncrementNumber.Text" xml:space="preserve">
     <value>自动递增编号：</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="lblRegionCaptureMouse4ClickAction.Text" xml:space="preserve">
     <value>鼠标侧键 1 动作:</value>
   </data>
@@ -488,9 +464,6 @@
   </data>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>截图定时器：</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>使用无损编码录制，并应用用户编码选项</value>
   </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>取消时确认</value>
@@ -576,9 +549,6 @@
   <data name="cbRegionCaptureActiveMonitorMode.Text" xml:space="preserve">
     <value>截图区域及鼠标指针限制于当前显示器</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>开始录制于：</value>
-  </data>
   <data name="cbShowImageEffectsWindowAfterCapture.Text" xml:space="preserve">
     <value>截图后显示图像效果窗口</value>
   </data>
@@ -636,9 +606,6 @@
   <data name="lblToastWindowLeftClickAction.Text" xml:space="preserve">
     <value>左击动作：</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>自动调整 JPEG 品质以使图像大小更接近指定大小</value>
-  </data>
   <data name="lblCaptureCustomWindow.Text" xml:space="preserve">
     <value>预设的窗口标题：</value>
   </data>
@@ -656,9 +623,6 @@
   </data>
   <data name="cbUseRandomImageEffect.Text" xml:space="preserve">
     <value>使用随机的图片效果</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>使用旧版图像编辑器</value>
   </data>
   <data name="cbCaptureAutoHideDesktopIcons.Text" xml:space="preserve">
     <value>自动隐藏桌面图标</value>

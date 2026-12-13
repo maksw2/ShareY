@@ -246,23 +246,11 @@
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>Usar zona horaria personalizada:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Duración fija:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FFmpeg FPS:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>segundos</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>segundos</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opciones de FFmpeg...</value>
   </data>
   <data name="lblThumbnailWidth.Text" xml:space="preserve">
     <value>Anchura:</value>
@@ -294,9 +282,6 @@ Agregar efectos de imagen".</value>
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Efectos</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Calidad de JPEG:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Calidad de GIF:</value>
@@ -424,18 +409,6 @@ Agregar efectos de imagen".</value>
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notificaciones</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Ajustar automáticamente la calidad JPEG para mantener el tamaño de imagen más cerca del tamaño especificado</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Profundidad de bits PNG:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Usar JPEG como formato de imagen si el tamaño de la imagen es mayor que el tamaño especificado:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Anular configuración de imagen</value>
   </data>
@@ -553,17 +526,11 @@ Agregar efectos de imagen".</value>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Usar selección de región transparente</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Grabar usando codificación sin pérdida y luego aplicar la opción de codificación del usuario</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Pedir confirmación al cancelar</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Mostrar cursor en la grabación</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Iniciar grabación después de:</value>
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Copiar resultados automáticamente al portapapeles</value>
@@ -633,9 +600,6 @@ Agregar efectos de imagen".</value>
   </data>
   <data name="tpUploaderFilters.Text" xml:space="preserve">
     <value>Filtros de cargador</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Usar editor de imágenes heredado</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Formato del selector de color de pantalla (Ctrl + clic):</value>

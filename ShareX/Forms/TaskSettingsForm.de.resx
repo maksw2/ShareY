@@ -258,23 +258,11 @@
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Dateibenennung</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Gesetzte Dauer:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Bildschirmaufzeichnungs-FPS:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>Sekunden</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>Sekunden</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Bildschirmaufzeichnungsoptionen...</value>
   </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Mauszeiger in Aufnahme anzeigen</value>
@@ -308,9 +296,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Effekte</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG Qualität:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF Qualität:</value>
@@ -357,14 +342,8 @@
   <data name="btnCaptureCustomRegionSelectRectangle.Text" xml:space="preserve">
     <value>Bereich auswählen...</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Wenn Bild größer als angegeben, nutze das JPEG-Bildformat:</value>
-  </data>
   <data name="lblCaptureCustomRegion.Text" xml:space="preserve">
     <value>Vordefinierter Bereich:</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG Farbtiefe:</value>
   </data>
   <data name="btnWatchFolderEdit.Text" xml:space="preserve">
     <value>Bearbeiten...</value>
@@ -410,9 +389,6 @@
   </data>
   <data name="lblUploaderFiltersExtensionsExample.Text" xml:space="preserve">
     <value>Beispiel: png, jpg, jpeg</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
   </data>
   <data name="cbOverrideDestinationSettings.Text" xml:space="preserve">
     <value>Ziele überschreiben</value>
@@ -483,9 +459,6 @@
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Beim Abbrechen nach Bestätigung fragen</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Mit verlustfreier Encodierung aufnehmen und dann Nutzerkodierungsoptionen anwenden</value>
-  </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Ergebnisse automatisch in die Zwischenablage kopieren</value>
   </data>
@@ -539,9 +512,6 @@
   </data>
   <data name="cbOverrideUploadSettings.Text" xml:space="preserve">
     <value>Upload-Einstellungen überschreiben</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Starte Aufnahme nach:</value>
   </data>
   <data name="cbOverrideActions.Text" xml:space="preserve">
     <value>Aktionen überschreiben</value>
@@ -624,9 +594,6 @@
   <data name="cbShowToastNotificationAfterTaskCompleted.Text" xml:space="preserve">
     <value>Toast-Benachrichtigung nach Abschluss der Aufgabe anzeigen</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Automatische Anpassung der JPEG-Qualität, um die Bildgröße näher an der angegebenen Größe zu halten</value>
-  </data>
   <data name="cbOverrideCaptureSettings.Text" xml:space="preserve">
     <value>Aufnahmeeinstellungen überschreiben</value>
   </data>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Mittiges Fadenkreuz anzeigen</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Alten Bildeditor verwenden</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>PNG-Komprimierungsstufe:</value>

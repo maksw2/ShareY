@@ -401,9 +401,6 @@ Por favor seleccione una tecla de acceso directo diferente o salir de la aplicac
   <data name="AboutForm_AboutForm_Language_nl_NL" xml:space="preserve">
     <value>Neerlandés</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Para que la configuración surta efecto, ShareY debe volver a abrirse desde Steam.</value>
-  </data>
   <data name="ClipboardContentViewer_ClipboardContentViewer_Load_Clipboard_content__Text__Length___0__" xml:space="preserve">
     <value>Contenido del portapapeles: texto (longitud: {0})</value>
   </data>
@@ -447,9 +444,6 @@ Por favor seleccione una tecla de acceso directo diferente o salir de la aplicac
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Alemán</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Compatibilidad con Chrome deshabilitada.</value>
-  </data>
   <data name="InspectWindow_WindowRectangle" xml:space="preserve">
     <value>Rectángulo de la ventana</value>
   </data>
@@ -484,9 +478,6 @@ You can later disable it from "After captura tasks" menú.</value>
   </data>
   <data name="RecentManager_UpdateRecentMenu_Left_click_to_copy_URL_to_clipboard__Right_click_to_open_URL_" xml:space="preserve">
     <value>Izquierda click to copiar URL to portapapeles. Derecha click to abrir URL.</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Compatibilidad con Chrome habilitada.</value>
   </data>
   <data name="AboutForm_AboutForm_Language_hu" xml:space="preserve">
     <value>Húngaro</value>

@@ -186,9 +186,6 @@
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Jakość GIF:</value>
   </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Jakość JPEG:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>Format obrazu:</value>
   </data>
@@ -215,9 +212,6 @@
   </data>
   <data name="lblToastWindowSize.Text" xml:space="preserve">
     <value>Rozmiar:</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opcje nagrywania ekranu...</value>
   </data>
   <data name="btnCaptureCustomRegionSelectRectangle.Text" xml:space="preserve">
     <value>Wybierz region...</value>
@@ -282,9 +276,6 @@
   <data name="lblRegionCaptureSnapSizesWidth.Text" xml:space="preserve">
     <value>Szerokość:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
   <data name="lblAutoIncrementNumber.Text" xml:space="preserve">
     <value>Automatyczny przyrost liczby:</value>
   </data>
@@ -300,9 +291,6 @@
   <data name="cbShowCursor.Text" xml:space="preserve">
     <value>Pokaż kursor na zrzutach ekranu</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Rozpocznij nagrywanie po:</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Poproś o potwierdzenie przy przerywaniu</value>
   </data>
@@ -314,9 +302,6 @@
   </data>
   <data name="lblImageEffectsNote.Text" xml:space="preserve">
     <value>Wskazówka: Efekty obrazu można włączyć/wyłączyć w "Zadania po przechwyceniu -&gt; Dodaj efekty obrazu".</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Głębia bitowa PNG:</value>
   </data>
   <data name="lblCaptureShadowOffset.Text" xml:space="preserve">
     <value>Przesunięcie cienia:</value>
@@ -356,9 +341,6 @@
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Automatycznie kopiuj wyniki do schowka</value>
-  </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Automatycznie dostosuj jakość JPEG, aby rozmiar obrazu był bliższy określonemu rozmiarowi</value>
   </data>
   <data name="tsmiTextUploaders.Text" xml:space="preserve">
     <value>Serwisy tekstu</value>
@@ -477,9 +459,6 @@
   <data name="lblDescription.Text" xml:space="preserve">
     <value>Opis:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="cbRegionCaptureShowMagnifier.Text" xml:space="preserve">
     <value>Pokaż lupę w pobliżu kursora</value>
   </data>
@@ -515,9 +494,6 @@
   </data>
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>Użyj niestandardowej strefy czasowej:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Użyj JPEG jako formatu obrazu, jeśli rozmiar obrazu jest większy niż określony rozmiar:</value>
   </data>
   <data name="cbImageEffectOnlyRegionCapture.Text" xml:space="preserve">
     <value>Zastosuj efekty tylko do przechwytywania regionu</value>
@@ -600,12 +576,6 @@
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Pokaż kursor w nagraniu</value>
   </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Stały czas trwania:</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Nagrywaj przy użyciu enkodowania bezstratnego, a następnie zastosuj opcję enkodowania użytkownika</value>
-  </data>
   <data name="lblRegionCaptureSnapSizes.Text" xml:space="preserve">
     <value>Rozmiary regionu będą się przyciągać przytrzymując klawisz "Alt":</value>
   </data>
@@ -620,9 +590,6 @@
   </data>
   <data name="lblRegionCaptureMouseMiddleClickAction.Text" xml:space="preserve">
     <value>Działanie środkowego kliknięcia myszy:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FPS podczas nagrywania ekranu:</value>
   </data>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>Opóźnienie zrzutu ekranu:</value>
@@ -662,9 +629,6 @@
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Close OCR okno after opening service link</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Użyj starszego edytora obrazów</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Poziom kompresji PNG:</value>

@@ -156,9 +156,6 @@
   <data name="btnRegionCaptureSnapSizesDialogCancel.Text" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opções de gravação do ecrã...</value>
-  </data>
   <data name="btnScreenshotsFolderBrowse.Text" xml:space="preserve">
     <value>Procurar...</value>
   </data>
@@ -219,9 +216,6 @@
   <data name="cbFileUploadUseNamePattern.Text" xml:space="preserve">
     <value>Usar modelo padrão de nome para o envio de ficheiros em vez do nome real do ficheiro</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Se o tamanho de imagem for maior que o específicado então utilizar JPEG como formato:</value>
-  </data>
   <data name="cbImageEffectOnlyRegionCapture.Text" xml:space="preserve">
     <value>Aplicar efeitos apenas em capturas de região</value>
   </data>
@@ -279,17 +273,11 @@
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Confirmar antes de cancelar</value>
   </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Duração fixa:</value>
-  </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Mostrar cursor na gravação</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Utilizar selecção transparente de região</value>
-  </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Gravar utilizando codificação sem perdas e depois aplicar definições de codificação do utilizador</value>
   </data>
   <data name="cbShowCursor.Text" xml:space="preserve">
     <value>Mostrar cursor nas capturas de imagem</value>
@@ -348,9 +336,6 @@
   <data name="lblDescription.Text" xml:space="preserve">
     <value>Descrição:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF FPS:</value>
-  </data>
   <data name="lblImageEffectsNote.Text" xml:space="preserve">
     <value>Nota: Você pode habilitar/desabilitar efeitos de imagem em "Tarefas após captura -&gt; Adicionar efeitos de imagem".</value>
   </data>
@@ -362,15 +347,6 @@
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Qualidade do GIF:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Qualidade do JPEG:</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG bit depth:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
   </data>
   <data name="lblNameFormatPattern.Text" xml:space="preserve">
     <value>Padrão de nome para captura ou envio de ficheiros da área de transferência:</value>
@@ -422,9 +398,6 @@
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>segundos</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FPS da gravação de ecrã:</value>
   </data>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>Atraso na captura:</value>
@@ -594,9 +567,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notificações</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Ajustar automaticamente a qualidade JPEG para manter o tamanho da imagem mais próximo do tamanho especificado</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Substituir definições de imagem</value>
   </data>
@@ -627,9 +597,6 @@
   <data name="cbRegionCaptureShowCenterCrosshair.Text" xml:space="preserve">
     <value>Mostrar mira central</value>
   </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Iniciar gravação após:</value>
-  </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Fechar janela OCR após abrir a ligação do serviço</value>
   </data>
@@ -644,9 +611,6 @@
   </data>
   <data name="cbURLRegexReplace.Text" xml:space="preserve">
     <value>Substituir URL de resultado usando substituições por expressão regular</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Utilizar editor de imagens antigo</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Formato do seletor de cor do ecrã (Ctrl + clique):</value>

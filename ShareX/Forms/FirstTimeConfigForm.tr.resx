@@ -120,9 +120,6 @@
   <data name="btnOK.Text" xml:space="preserve">
     <value>Tamam</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>ShareX açık iken Steam de "Uygulamada" olarak göster</value>
-  </data>
   <data name="lblTitle.Text" xml:space="preserve">
     <value>ShareX ilk açılış ayarları</value>
   </data>

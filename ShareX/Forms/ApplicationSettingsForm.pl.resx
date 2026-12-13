@@ -159,9 +159,6 @@
   <data name="btnExport.Text" xml:space="preserve">
     <value>Eksportuj...</value>
   </data>
-  <data name="btnFirefoxOpenAddonPage.Text" xml:space="preserve">
-    <value>Zainstaluj dodatek ShareY do Firefox...</value>
-  </data>
   <data name="btnOpenPersonalFolderPath.Text" xml:space="preserve">
     <value>Otwórz...</value>
   </data>
@@ -189,9 +186,6 @@
   <data name="btnCheckDevBuild.Text" xml:space="preserve">
     <value>Zainstaluj wersję deweloperską...</value>
   </data>
-  <data name="btnChromeOpenExtensionPage.Text" xml:space="preserve">
-    <value>Zainstaluj rozszerzenie ShareY do Chrome...</value>
-  </data>
   <data name="cbAutomaticallyCleanupLogFiles.Text" xml:space="preserve">
     <value>Automatycznie czyść stare pliki dziennika</value>
   </data>
@@ -212,12 +206,6 @@
   </data>
   <data name="chDescription.Text" xml:space="preserve">
     <value>Opis</value>
-  </data>
-  <data name="gbChrome.Text" xml:space="preserve">
-    <value>Rozszerzenie do Chrome</value>
-  </data>
-  <data name="gbFirefox.Text" xml:space="preserve">
-    <value>Dodatek do Firefox</value>
   </data>
   <data name="gbHistory.Text" xml:space="preserve">
     <value>Historia</value>
@@ -294,9 +282,6 @@
   <data name="cbUseSecondaryUploaders.Text" xml:space="preserve">
     <value>Używaj serwisów drugorzędnych w kolejności preferencji przy ponawianiu prób</value>
   </data>
-  <data name="cbSteamShowInApp.Text" xml:space="preserve">
-    <value>Gdy ShareY jest otwarty, pokaż status "W aplikacji" na Steamie</value>
-  </data>
   <data name="cbTaskbarProgressEnabled.Text" xml:space="preserve">
     <value>Pokaż postęp na przycisku paska zadań</value>
   </data>
@@ -342,17 +327,11 @@
   <data name="tpTheme.Text" xml:space="preserve">
     <value>Motyw</value>
   </data>
-  <data name="cbChromeExtensionSupport.Text" xml:space="preserve">
-    <value>Włącz obsługę rozszerzenia Chrome</value>
-  </data>
   <data name="cbDontShowPrintSettingDialog.Text" xml:space="preserve">
     <value>Nie pokazuj okna dialogowego ustawień drukowania obrazu</value>
   </data>
   <data name="cbEditWithShareX.Text" xml:space="preserve">
     <value>Pokaż przycisk "Edytuj za pomocą ShareY" w menu kontekstowym Eksploratora Windows</value>
-  </data>
-  <data name="cbFirefoxAddonSupport.Text" xml:space="preserve">
-    <value>Włącz obsługę dodatku do Firefoksa</value>
   </data>
   <data name="lblBufferSize.Text" xml:space="preserve">
     <value>Rozmiar bufora:</value>

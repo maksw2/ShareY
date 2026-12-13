@@ -221,9 +221,6 @@ Premi "No" per annullare il caricamento e disabilitare il caricamento automatico
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>Condividi URL ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Riavviare ShareY da Steam per applicare i cambiamenti.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL da Scaricare e Caricare</value>
   </data>
@@ -279,9 +276,6 @@ Sei sicuro di voler continuare?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Tedesco</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Supporto Chrome Disabilitato</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Prova Caricamento Testo</value>
   </data>
@@ -308,9 +302,6 @@ Sei sicuro di voler continuare?</value>
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Avvia</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Supporto Chrome abilitato.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Operazione completata</value>

@@ -126,9 +126,6 @@
   <data name="cbShellContextMenuButton.Text" xml:space="preserve">
     <value>Pokaż przycisk "Prześlij za pomocą ShareX" w menu kontekstowym Eksploratora Windows</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Gdy ShareX jest otwarty, pokaż status "W aplikacji" na Steamie</value>
-  </data>
   <data name="lblNote.Text" xml:space="preserve">
     <value>Możesz znaleźć te ustawienia w "Ustawieniach aplikacji -&gt; "Zakładka integracji".</value>
   </data>

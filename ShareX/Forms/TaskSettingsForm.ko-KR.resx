@@ -246,23 +246,11 @@
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>다른 시간대 사용:</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>GIF 초당 프레임 수:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>지정된 길이만큼 녹화:</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FFmpeg 초당 프레임 수:</value>
-  </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>초</value>
   </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>초</value>
-  </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>FFmpeg 설정하기...</value>
   </data>
   <data name="lblThumbnailWidth.Text" xml:space="preserve">
     <value>너비:</value>
@@ -293,9 +281,6 @@
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>효과</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>JPEG 품질:</value>
   </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>GIF 품질:</value>
@@ -411,12 +396,6 @@
   <data name="cbRegionCaptureIsFixedSize.Text" xml:space="preserve">
     <value>고정 크기 영역 모드:</value>
   </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>이미지 파일 용량이 지정된 값보다 크면 이미지 포맷으로 JPEG 사용하기:</value>
-  </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="btnWatchFolderEdit.Text" xml:space="preserve">
     <value>편집...</value>
   </data>
@@ -452,9 +431,6 @@
   </data>
   <data name="cbRegionCaptureMultiRegionMode.Text" xml:space="preserve">
     <value>영역 크기 조절과 이동을 할 수 있는 멀티 영역 모드를 사용함</value>
-  </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>PNG 비트 깊이:</value>
   </data>
   <data name="lblCaptureCustomRegion.Text" xml:space="preserve">
     <value>미리 설정된 영역:</value>
@@ -573,9 +549,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>알림</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>이미지 크기가 지정한 크기에 가깝도록 JPEG 품질 자동 조정</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>이미지 설정 재정의</value>
   </data>
@@ -612,14 +585,8 @@
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>투명한 영역 선택 사용</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>무손실 인코딩으로 녹화한 후 사용자 인코딩 옵션 적용</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>중단 시 확인 요청</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>다음 시간 후 녹화 시작:</value>
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>서비스 링크를 연 후 OCR 창 닫기</value>
@@ -641,9 +608,6 @@
   </data>
   <data name="cbClipboardUploadURLContents.Text" xml:space="preserve">
     <value>클립보드에 파일 URL이 있으면 다운로드 후 업로드</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>기존 이미지 편집기 사용</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>화면 색상 선택기 형식(Ctrl + 클릭):</value>

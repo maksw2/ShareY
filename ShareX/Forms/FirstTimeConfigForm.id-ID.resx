@@ -126,9 +126,6 @@
   <data name="cbSendToMenu.Text" xml:space="preserve">
     <value>Tampilkan ShareX di menu "Kirim ke"</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>Saat ShareX terbuka, tampilkan "In-App" di Steam</value>
-  </data>
   <data name="btnOK.Text" xml:space="preserve">
     <value>Oke</value>
   </data>

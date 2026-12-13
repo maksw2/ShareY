@@ -135,7 +135,4 @@
   <data name="btnOK.Text" xml:space="preserve">
     <value>확인</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>ShareX가 열려 있을 때 스팀에서 실행 중이라고 띄우기</value>
-  </data>
 </root>

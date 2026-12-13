@@ -687,16 +687,6 @@ namespace ShareX.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to For settings to take effect ShareX needs to be reopened from Steam..
-        /// </summary>
-        internal static string ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_ {
-            get {
-                return ResourceManager.GetString("ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effe" +
-                        "ct_ShareX_needs_to_be_reopened_from_Steam_", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap arrow_090 {
@@ -946,24 +936,6 @@ namespace ShareX.Properties {
             get {
                 object obj = ResourceManager.GetObject("checkbox_uncheck", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chrome support enabled..
-        /// </summary>
-        internal static string ChromeForm_btnRegister_Click_Chrome_support_enabled_ {
-            get {
-                return ResourceManager.GetString("ChromeForm_btnRegister_Click_Chrome_support_enabled_", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Chrome support disabled..
-        /// </summary>
-        internal static string ChromeForm_btnUnregister_Click_Chrome_support_disabled_ {
-            get {
-                return ResourceManager.GetString("ChromeForm_btnUnregister_Click_Chrome_support_disabled_", resourceCulture);
             }
         }
         

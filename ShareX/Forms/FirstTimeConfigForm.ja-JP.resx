@@ -129,9 +129,6 @@
   <data name="cbSendToMenu.Text" xml:space="preserve">
     <value>「送る」メニューにShareXを表示</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>ShareX起動中は、Steamの「ゲーム中」に表示</value>
-  </data>
   <data name="lblNote.Text" xml:space="preserve">
     <value>これらの設定は「アプリの設定 -&gt; シェル統合」タブで変更できます。</value>
   </data>

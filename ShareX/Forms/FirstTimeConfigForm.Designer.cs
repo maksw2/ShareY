@@ -32,7 +32,6 @@
             this.cbRunStartup = new System.Windows.Forms.CheckBox();
             this.cbShellContextMenuButton = new System.Windows.Forms.CheckBox();
             this.cbSendToMenu = new System.Windows.Forms.CheckBox();
-            this.cbSteamInApp = new System.Windows.Forms.CheckBox();
             this.btnOK = new System.Windows.Forms.Button();
             this.lblNote = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -59,12 +58,6 @@
             this.cbSendToMenu.UseVisualStyleBackColor = false;
             this.cbSendToMenu.CheckedChanged += new System.EventHandler(this.cbSendToMenu_CheckedChanged);
             // 
-            // cbSteamInApp
-            // 
-            resources.ApplyResources(this.cbSteamInApp, "cbSteamInApp");
-            this.cbSteamInApp.Name = "cbSteamInApp";
-            this.cbSteamInApp.UseVisualStyleBackColor = false;
-            this.cbSteamInApp.CheckedChanged += new System.EventHandler(this.cbSteamInApp_CheckedChanged);
             // 
             // btnOK
             // 
@@ -89,7 +82,6 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.lblNote);
             this.Controls.Add(this.btnOK);
-            this.Controls.Add(this.cbSteamInApp);
             this.Controls.Add(this.cbSendToMenu);
             this.Controls.Add(this.cbShellContextMenuButton);
             this.Controls.Add(this.cbRunStartup);
@@ -107,7 +99,6 @@
         private System.Windows.Forms.CheckBox cbRunStartup;
         private System.Windows.Forms.CheckBox cbShellContextMenuButton;
         private System.Windows.Forms.CheckBox cbSendToMenu;
-        private System.Windows.Forms.CheckBox cbSteamInApp;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Label lblNote;
         private System.Windows.Forms.Label lblTitle;

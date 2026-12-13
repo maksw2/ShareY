@@ -120,9 +120,6 @@
   <data name="btnOK.Text" xml:space="preserve">
     <value>אישור</value>
   </data>
-  <data name="cbSteamInApp.Text" xml:space="preserve">
-    <value>בזמן ש-ShareX פתוח, הצג את "In-app" ב-Steam</value>
-  </data>
   <data name="cbRunStartup.Text" xml:space="preserve">
     <value>הפעל את ShareX עם עליית Windows</value>
   </data>

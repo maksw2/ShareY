@@ -168,26 +168,14 @@
   <data name="tpGeneral.Text" xml:space="preserve">
     <value>Umum</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Kedalaman bit PNG:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Bila ukuran gambar lebih besar dari yang ditentukan maka gunakan JPEG sebagai format gambar:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>Format gambar:</value>
   </data>
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>Bila file ada:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>kB</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Kualitas GIF:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Kualitas JPEG:</value>
   </data>
   <data name="lblImageEffectsNote.Text" xml:space="preserve">
     <value>Anda bisa aktif/nonaktifkan efek Gambar dari "Tugas setelah mengambil -&gt; Tambah efek gambar"</value>
@@ -288,9 +276,6 @@
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>detik</value>
   </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>FPS GIF:</value>
-  </data>
   <data name="tpScreenRecorder.Text" xml:space="preserve">
     <value>Perekam layar</value>
   </data>
@@ -300,14 +285,8 @@
   <data name="lblAutoIncrementNumber.Text" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opsi perekaman layar...</value>
-  </data>
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Tampilkan penunjuk dalam perekaman</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>FPS perekaman layar:</value>
   </data>
   <data name="cbNameFormatCustomTimeZone.Text" xml:space="preserve">
     <value>Gunakan zona waktu khusus:</value>
@@ -410,9 +389,6 @@
   </data>
   <data name="lblNameFormatPatternActiveWindow.Text" xml:space="preserve">
     <value>Pola nama untuk pengambilan jendela:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Durasi tetap:</value>
   </data>
   <data name="cbRegionCaptureIsFixedSize.Text" xml:space="preserve">
     <value>Mode area ukuran tetap:</value>
@@ -558,9 +534,6 @@
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notifikasi</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Sesuaikan kualitas JPEG secara otomatis agar ukuran gambar mendekati ukuran yang ditentukan</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Timpa pengaturan gambar</value>
   </data>
@@ -597,14 +570,8 @@
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Gunakan pemilihan wilayah transparan</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Rekam menggunakan encoding lossless lalu terapkan opsi encoding pengguna</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Minta konfirmasi saat membatalkan</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Mulai merekam setelah:</value>
   </data>
   <data name="cbCaptureOCRAutoCopy.Text" xml:space="preserve">
     <value>Salin hasil ke clipboard secara otomatis</value>
@@ -641,9 +608,6 @@
   </data>
   <data name="cbClipboardUploadURLContents.Text" xml:space="preserve">
     <value>Jika clipboard berisi URL file, unduh lalu unggah</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Gunakan editor gambar lama</value>
   </data>
   <data name="lblToolsScreenColorPickerFormatCtrl.Text" xml:space="preserve">
     <value>Format pemilih warna layar (Ctrl + klik):</value>

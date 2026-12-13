@@ -249,9 +249,6 @@ Apăsați "Nu" pentru a anula încărcarea și pentru a dezactiva încărcarea a
   <data name="UploadTask_CreateShareURLTask_Share_URL___0__" xml:space="preserve">
     <value>URL de distribuire ({0})</value>
   </data>
-  <data name="ApplicationSettingsForm_cbSteamShowInApp_CheckedChanged_For_settings_to_take_effect_ShareX_needs_to_be_reopened_from_Steam_" xml:space="preserve">
-    <value>Pentru ca setările să aibă efect, ShareY trebuie redeschis din Steam.</value>
-  </data>
   <data name="UploadManager_UploadURL_URL_to_download_from_and_upload" xml:space="preserve">
     <value>URL pentru a descărca și încărca</value>
   </data>
@@ -328,9 +325,6 @@ Sunteți sigur că doriți să continuați?</value>
   <data name="AboutForm_AboutForm_Language_de" xml:space="preserve">
     <value>Germană</value>
   </data>
-  <data name="ChromeForm_btnUnregister_Click_Chrome_support_disabled_" xml:space="preserve">
-    <value>Suport pentru Chrome dezactivat.</value>
-  </data>
   <data name="MainForm_tsmiTestTextUpload_Click_Text_upload_test" xml:space="preserve">
     <value>Test de încărcare text</value>
   </data>
@@ -377,9 +371,6 @@ Puteți să le dezactivați ulterior din meniul "Sarcini după captură".</value
   </data>
   <data name="AutoCaptureForm_Execute_Start" xml:space="preserve">
     <value>Pornire</value>
-  </data>
-  <data name="ChromeForm_btnRegister_Click_Chrome_support_enabled_" xml:space="preserve">
-    <value>Suport pentru Chrome activat.</value>
   </data>
   <data name="TaskManager_task_UploadCompleted_ShareX___Task_completed" xml:space="preserve">
     <value>Sarcină finalizată</value>

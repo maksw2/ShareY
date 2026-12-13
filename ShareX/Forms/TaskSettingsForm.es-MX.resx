@@ -189,26 +189,14 @@
   <data name="cbPlaySoundAfterCapture.Text" xml:space="preserve">
     <value>Reproducir sonido al realizar una captura</value>
   </data>
-  <data name="lblImagePNGBitDepth.Text" xml:space="preserve">
-    <value>Profundidad de bits de PNG:</value>
-  </data>
-  <data name="cbImageAutoUseJPEG.Text" xml:space="preserve">
-    <value>Usar formato JPEG si la imagen sobrepasa el tamaño especificado:</value>
-  </data>
   <data name="lblImageFormat.Text" xml:space="preserve">
     <value>Formato de imagen:</value>
   </data>
   <data name="lblImageFileExist.Text" xml:space="preserve">
     <value>Si ya existe el archivo:</value>
   </data>
-  <data name="lblImageSizeLimitHint.Text" xml:space="preserve">
-    <value>KB</value>
-  </data>
   <data name="lblImageGIFQuality.Text" xml:space="preserve">
     <value>Calidad de GIF:</value>
-  </data>
-  <data name="lblImageJPEGQuality.Text" xml:space="preserve">
-    <value>Calidad de JPEG:</value>
   </data>
   <data name="tpEffects.Text" xml:space="preserve">
     <value>Efectos</value>
@@ -351,23 +339,11 @@
   <data name="cbScreenRecorderShowCursor.Text" xml:space="preserve">
     <value>Incluir puntero del ratón en la grabación</value>
   </data>
-  <data name="btnScreenRecorderFFmpegOptions.Text" xml:space="preserve">
-    <value>Opciones de grabación de pantalla...</value>
-  </data>
   <data name="lblScreenRecorderStartDelay.Text" xml:space="preserve">
     <value>segundos</value>
   </data>
   <data name="lblScreenRecorderFixedDuration.Text" xml:space="preserve">
     <value>segundos</value>
-  </data>
-  <data name="lblScreenRecordFPS.Text" xml:space="preserve">
-    <value>Fotogramas por segundo:</value>
-  </data>
-  <data name="cbScreenRecorderFixedDuration.Text" xml:space="preserve">
-    <value>Duración fija:</value>
-  </data>
-  <data name="lblGIFFPS.Text" xml:space="preserve">
-    <value>FPS del GIF:</value>
   </data>
   <data name="tpFileNaming.Text" xml:space="preserve">
     <value>Nombres de archivos</value>
@@ -493,9 +469,6 @@ en el portapapeles</value>
   <data name="lblScreenshotDelay.Text" xml:space="preserve">
     <value>Aplazar captura:</value>
   </data>
-  <data name="cbScreenRecordTwoPassEncoding.Text" xml:space="preserve">
-    <value>Grabar en formato sin pérdida para luego aplicar la opción de formato de usuario</value>
-  </data>
   <data name="cbScreenRecordConfirmAbort.Text" xml:space="preserve">
     <value>Confirmar antes de interrumpir</value>
   </data>
@@ -586,9 +559,6 @@ en el portapapeles</value>
   <data name="tpNotifications.Text" xml:space="preserve">
     <value>Notificaciones</value>
   </data>
-  <data name="cbImageAutoJPEGQuality.Text" xml:space="preserve">
-    <value>Ajustar calidad de JPEG automáticamente para mantener el tamaño de la imagen más cerca al tamaño especificado</value>
-  </data>
   <data name="cbOverrideImageSettings.Text" xml:space="preserve">
     <value>Sobreescribir ajustes de imagen</value>
   </data>
@@ -609,9 +579,6 @@ en el portapapeles</value>
   </data>
   <data name="cbScreenRecordTransparentRegion.Text" xml:space="preserve">
     <value>Usar región de selección transparente</value>
-  </data>
-  <data name="cbScreenRecordAutoStart.Text" xml:space="preserve">
-    <value>Iniciar grabación luego de:</value>
   </data>
   <data name="cbOverrideUploadSettings.Text" xml:space="preserve">
     <value>Sobreescribir ajustes de carga</value>
@@ -663,9 +630,6 @@ en el portapapeles</value>
   </data>
   <data name="cbCloseWindowAfterOpenServiceLink.Text" xml:space="preserve">
     <value>Close OCR ventana after opening service link</value>
-  </data>
-  <data name="cbImageEditorUseLegacyImageEditor.Text" xml:space="preserve">
-    <value>Usar editor de imágenes heredado</value>
   </data>
   <data name="ImageEncoder.PNGCompression" xml:space="preserve">
     <value>Nivel de compresión PNG:</value>

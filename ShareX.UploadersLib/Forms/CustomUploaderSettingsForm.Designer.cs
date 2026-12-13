@@ -175,7 +175,7 @@
             // cmsHelp
             // 
             cmsHelp.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { tsmiCustomUploaderGuide, tsmiClearUploaders, tsmiExportAll, tsmiUpdateFolder });
-            cmsHelp.Name = "cmsCustomUploaderHelp";
+            cmsHelp.Name = "cmsHelp";
             cmsHelp.ShowImageMargin = false;
             resources.ApplyResources(cmsHelp, "cmsHelp");
             // 
@@ -647,7 +647,7 @@
             // cmsDestinationType
             // 
             cmsDestinationType.ImageScalingSize = new System.Drawing.Size(24, 24);
-            cmsDestinationType.Name = "cmsCustomUploaderDestinationType";
+            cmsDestinationType.Name = "cmsDestinationType";
             cmsDestinationType.ShowCheckMargin = true;
             cmsDestinationType.ShowImageMargin = false;
             resources.ApplyResources(cmsDestinationType, "cmsDestinationType");

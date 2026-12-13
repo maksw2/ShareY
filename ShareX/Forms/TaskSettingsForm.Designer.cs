@@ -350,7 +350,7 @@
             // 
             // cmsAfterUpload
             // 
-            cmsAfterUpload.Name = "cmsAfterCapture";
+            cmsAfterUpload.Name = "cmsAfterUpload";
             resources.ApplyResources(cmsAfterUpload, "cmsAfterUpload");
             // 
             // cbOverrideAfterCaptureSettings
@@ -387,7 +387,7 @@
             // 
             // cmsTask
             // 
-            cmsTask.Name = "cmsAfterCapture";
+            cmsTask.Name = "cmsTask";
             resources.ApplyResources(cmsTask, "cmsTask");
             // 
             // tcTaskSettings

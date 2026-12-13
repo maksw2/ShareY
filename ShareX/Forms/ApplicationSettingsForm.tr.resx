@@ -246,9 +246,6 @@
   <data name="cbTrayIconProgressEnabled.Text" xml:space="preserve">
     <value>Tepsi simgesinde durum göster</value>
   </data>
-  <data name="cbSteamShowInApp.Text" xml:space="preserve">
-    <value>ShareY açık iken Steam de "Uygulamada" olarak göster</value>
-  </data>
   <data name="tpGeneral.Text" xml:space="preserve">
     <value>Genel</value>
   </data>
@@ -294,9 +291,6 @@
   <data name="btnCheckDevBuild.Text" xml:space="preserve">
     <value>Geliştirici sürümünü kur...</value>
   </data>
-  <data name="gbFirefox.Text" xml:space="preserve">
-    <value>Firefox eklentisi</value>
-  </data>
   <data name="btnResetSettings.Text" xml:space="preserve">
     <value>Ayarları sıfırla...</value>
   </data>
@@ -308,21 +302,6 @@
   </data>
   <data name="lblTrayMiddleClickAction.Text" xml:space="preserve">
     <value>Tepsi simgesi orta tuş ile tıklandığında:</value>
-  </data>
-  <data name="gbChrome.Text" xml:space="preserve">
-    <value>Chrome uzantısı</value>
-  </data>
-  <data name="cbChromeExtensionSupport.Text" xml:space="preserve">
-    <value>Chrome uzantı desteğini aktif et</value>
-  </data>
-  <data name="cbFirefoxAddonSupport.Text" xml:space="preserve">
-    <value>Firefox eklenti desteğini aktif et</value>
-  </data>
-  <data name="btnChromeOpenExtensionPage.Text" xml:space="preserve">
-    <value>ShareY Chrome uzantısını indir...</value>
-  </data>
-  <data name="btnFirefoxOpenAddonPage.Text" xml:space="preserve">
-    <value>ShareY Firefox eklentisini indir...</value>
   </data>
   <data name="cbEditWithShareX.Text" xml:space="preserve">
     <value>"ShareY ile düzenle" tuşunu Windows sağ tık menüsünde göster</value>

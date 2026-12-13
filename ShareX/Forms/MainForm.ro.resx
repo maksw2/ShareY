@@ -717,9 +717,6 @@
   <data name="tsmiPinToScreen.Text" xml:space="preserve">
     <value>Fixează pe ecran...</value>
   </data>
-  <data name="tsmiImageComparer.Text" xml:space="preserve">
-    <value>Comparator de imagini...</value>
-  </data>
   <data name="tsmiImageBeautifier.Text" xml:space="preserve">
     <value>Îmbunătățitor de imagini...</value>
   </data>
@@ -753,9 +750,6 @@
   <data name="tsmiTrayPinToScreen.Text" xml:space="preserve">
     <value>Fixează pe ecran...</value>
   </data>
-  <data name="tsmiTrayImageComparer.Text" xml:space="preserve">
-    <value>Comparator de imagini...</value>
-  </data>
   <data name="tsmiTrayImageBeautifier.Text" xml:space="preserve">
     <value>Îmbunătățitor de imagini...</value>
   </data>
@@ -773,11 +767,5 @@
   </data>
   <data name="cDescription.HeaderText" xml:space="preserve">
     <value>Descriere</value>
-  </data>
-  <data name="tsmiBackgroundRemover.Text" xml:space="preserve">
-    <value>Eliminare fundal...</value>
-  </data>
-  <data name="tsmiTrayBackgroundRemover.Text" xml:space="preserve">
-    <value>Eliminare fundal...</value>
   </data>
 </root>
