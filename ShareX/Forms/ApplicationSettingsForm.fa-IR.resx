@@ -547,4 +547,7 @@
   <data name="lblDefaultPrinterOverride.Text" xml:space="preserve">
     <value>جایگزینی چاپگر پیش‌فرض:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>تاییدیه حذف فایل</value>
+  </data>
 </root>

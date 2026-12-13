@@ -426,4 +426,7 @@
   <data name="cbAutoCheckUpdate.Text" xml:space="preserve">
     <value>自动检查更新</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>文件删除确认</value>
+  </data>
 </root>

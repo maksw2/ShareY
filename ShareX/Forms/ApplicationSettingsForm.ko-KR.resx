@@ -426,4 +426,7 @@
   <data name="lblDefaultPrinterOverride.Text" xml:space="preserve">
     <value>기본 프린터 재정의:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>파일 제거 확인</value>
+  </data>
 </root>

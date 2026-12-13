@@ -426,4 +426,7 @@
   <data name="cbAutoCheckUpdate.Text" xml:space="preserve">
     <value>Verifică automat actualizările</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Confirmare ștergere fișier</value>
+  </data>
 </root>

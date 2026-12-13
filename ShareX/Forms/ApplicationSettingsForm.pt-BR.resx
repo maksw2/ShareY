@@ -426,4 +426,7 @@
   <data name="cbAutoCheckUpdate.Text" xml:space="preserve">
     <value>Verificar atualizações automaticamente</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Confirmação para excluir arquivo</value>
+  </data>
 </root>

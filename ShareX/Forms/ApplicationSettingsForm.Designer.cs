@@ -52,6 +52,7 @@ namespace ShareX
             this.cbRememberMainFormPosition = new System.Windows.Forms.CheckBox();
             this.cbSilentRun = new System.Windows.Forms.CheckBox();
             this.cbTaskbarProgressEnabled = new System.Windows.Forms.CheckBox();
+            this.cbShowFileDeleteConfirmation = new System.Windows.Forms.CheckBox();
             this.cbRememberMainFormSize = new System.Windows.Forms.CheckBox();
             this.lblLanguage = new System.Windows.Forms.Label();
             this.tpTheme = new System.Windows.Forms.TabPage();
@@ -228,6 +229,7 @@ namespace ShareX
             // 
             // tpGeneral
             // 
+            this.tpGeneral.AutoScroll = true;
             this.tpGeneral.BackColor = System.Drawing.SystemColors.Window;
             this.tpGeneral.Controls.Add(this.cbUpdateChannel);
             this.tpGeneral.Controls.Add(this.lblUpdateChannel);
@@ -247,6 +249,7 @@ namespace ShareX
             this.tpGeneral.Controls.Add(this.cbRememberMainFormPosition);
             this.tpGeneral.Controls.Add(this.cbSilentRun);
             this.tpGeneral.Controls.Add(this.cbTaskbarProgressEnabled);
+            this.tpGeneral.Controls.Add(this.cbShowFileDeleteConfirmation);
             this.tpGeneral.Controls.Add(this.cbRememberMainFormSize);
             this.tpGeneral.Controls.Add(this.lblLanguage);
             resources.ApplyResources(this.tpGeneral, "tpGeneral");
@@ -379,6 +382,16 @@ namespace ShareX
             this.cbTaskbarProgressEnabled.UseVisualStyleBackColor = true;
             this.cbTaskbarProgressEnabled.CheckedChanged += new System.EventHandler(this.cbTaskbarProgressEnabled_CheckedChanged);
             // 
+            // cbShowFileDeleteConfirmation
+            //
+            resources.ApplyResources(this.cbShowFileDeleteConfirmation, "cbShowFileDeleteConfirmation");
+            this.cbShowFileDeleteConfirmation.AutoSize = true;
+            this.cbShowFileDeleteConfirmation.Location = new System.Drawing.Point(16, 344);
+            this.cbShowFileDeleteConfirmation.Name = "cbShowFileDeleteConfirmation";
+            this.cbShowFileDeleteConfirmation.TabIndex = 19;
+            this.cbShowFileDeleteConfirmation.UseVisualStyleBackColor = true;
+            this.cbShowFileDeleteConfirmation.CheckedChanged += new System.EventHandler(this.cbShowFileDeleteConfirmation_CheckedChanged);
+            //
             // cbRememberMainFormSize
             // 
             resources.ApplyResources(this.cbRememberMainFormSize, "cbRememberMainFormSize");
@@ -1476,6 +1489,7 @@ namespace ShareX
         private System.Windows.Forms.PropertyGrid pgSettings;
         private System.Windows.Forms.CheckBox cbTaskbarProgressEnabled;
         private System.Windows.Forms.CheckBox cbTrayIconProgressEnabled;
+        private System.Windows.Forms.CheckBox cbShowFileDeleteConfirmation;
         private System.Windows.Forms.CheckBox cbRememberMainFormSize;
         private System.Windows.Forms.Label lblPreviewPersonalFolderPath;
         private System.Windows.Forms.Button btnBrowsePersonalFolderPath;

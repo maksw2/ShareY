@@ -426,4 +426,7 @@
   <data name="lblSaveImageSubFolderPatternWindow.Text" xml:space="preserve">
     <value>Unterordnermuster für Fenster:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Dateilöschung bestätigen</value>
+  </data>
 </root>

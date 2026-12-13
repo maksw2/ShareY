@@ -426,4 +426,7 @@
   <data name="lblUpdateChannel.Text" xml:space="preserve">
     <value>更新するバージョン:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>ファイル削除の確認</value>
+  </data>
 </root>

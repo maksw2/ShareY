@@ -425,4 +425,7 @@
   <data name="lblUpdateChannel.Text" xml:space="preserve">
     <value>更新通道：</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>檔案刪除確認</value>
+  </data>
 </root>

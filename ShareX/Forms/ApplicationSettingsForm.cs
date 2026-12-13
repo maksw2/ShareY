@@ -113,6 +113,7 @@ namespace ShareX
             cbUseWhiteShareXIcon.Checked = Program.Settings.UseWhiteShareXIcon;
             cbRememberMainFormPosition.Checked = Program.Settings.RememberMainFormPosition;
             cbRememberMainFormSize.Checked = Program.Settings.RememberMainFormSize;
+            cbShowFileDeleteConfirmation.Checked = Program.Settings.ShowFileDeleteConfirmation;
 
             cbTrayLeftDoubleClickAction.SelectedIndex = (int)Program.Settings.TrayLeftDoubleClickAction;
             cbTrayLeftClickAction.SelectedIndex = (int)Program.Settings.TrayLeftClickAction;
@@ -415,6 +416,14 @@ namespace ShareX
         private void cbRememberMainFormPosition_CheckedChanged(object sender, EventArgs e)
         {
             Program.Settings.RememberMainFormPosition = cbRememberMainFormPosition.Checked;
+        }
+
+        private void cbShowFileDeleteConfirmation_CheckedChanged(object sender, EventArgs e)
+        {
+            if (ready)
+            {
+                Program.Settings.ShowFileDeleteConfirmation = cbShowFileDeleteConfirmation.Checked;
+            }
         }
 
         private void cbRememberMainFormSize_CheckedChanged(object sender, EventArgs e)

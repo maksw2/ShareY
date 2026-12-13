@@ -426,4 +426,7 @@
   <data name="lblThumbnailViewTitleLocation.Text" xml:space="preserve">
     <value>Розташування заголовка:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Підтвердження видалення файла</value>
+  </data>
 </root>

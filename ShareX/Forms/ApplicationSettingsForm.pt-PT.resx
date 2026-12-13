@@ -426,4 +426,7 @@
   <data name="lblDefaultPrinterOverride.Text" xml:space="preserve">
     <value>Substituição da impressora predefinida:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Confirmação de eliminação de ficheiro</value>
+  </data>
 </root>

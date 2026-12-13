@@ -426,4 +426,7 @@
   <data name="cbAutoCheckUpdate.Text" xml:space="preserve">
     <value>Tự động kiểm tra bản cập nhật</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Xác nhận xóa tệp tin</value>
+  </data>
 </root>

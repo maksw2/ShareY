@@ -426,4 +426,7 @@
   <data name="lblUpdateChannel.Text" xml:space="preserve">
     <value>Canal de actualización:</value>
   </data>
+  <data name="cbShowFileDeleteConfirmation.Text" xml:space="preserve">
+    <value>Confirmación de eliminación de archivo</value>
+  </data>
 </root>
